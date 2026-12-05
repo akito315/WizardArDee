@@ -50,6 +50,47 @@ const stages=[
  ['逆火孤城','守住基地，擊退三輪攻勢'],['黑鐵破門','空、上路可攻城，護槌抵城門'],['魔翼王座','拆翼塔、攻城，引魔后落地'],
  ...chapterEncounters.map(e=>[e.name,e.goal])
 ];
+// A healthy starter swordswoman contributes one point. Wounded units contribute less.
+function enemyPressure(){
+ const starterPower=Math.sqrt(120*18*1.1);
+ let power=0;
+ for(const u of g.units){
+   if(u.hp<=0||u.familiar)continue;
+   power+=Math.sqrt(u.hp*u.atk*u.rate)/starterPower;
+ }
+ const budget=3+.45*g.wave;
+ return Math.min(1,Math.max(0,(power-budget)/(budget*2)));
+}
+function reinforceOrders(orders){
+ const extra=[];
+ let index=0;
+ for(const order of orders){
+   if(order.commander)continue;
+   if(index++%3===1)extra.push({...order,time:order.time+1.15});
+ }
+ return orders.concat(extra).sort((a,b)=>a.time-b.time);
+}
+function drawRamField(c){
+ const castle=g.structures.find(v=>v.structure==='castle');
+ if(!castle||castle.hp<=0)return;
+ const active=g.structures.some(v=>v.structure==='tower'&&v.hp>0);
+ const fade=active?1:Math.max(0,1-(g.elapsed-(g.ramFieldDownAt??-1))/.6);
+ if(!fade)return;
+ const pulse=(Math.sin(g.elapsed*3)+1)/2;
+ c.save();c.translate(castle.x-60,0);c.globalAlpha=fade;
+ const glow=c.createLinearGradient(-32,0,18,0);
+ glow.addColorStop(0,'#57d1f300');glow.addColorStop(.6,'#53dff53b');glow.addColorStop(1,'#538bff06');
+ c.beginPath();c.moveTo(15,54);c.bezierCurveTo(-35,94,-38,219,8,266);
+ c.quadraticCurveTo(-15,160,15,54);c.fillStyle=glow;c.fill();
+ c.beginPath();c.moveTo(15,54);c.bezierCurveTo(-35,94,-38,219,8,266);
+ c.strokeStyle='#208fbd99';c.lineWidth=6;c.stroke();
+ c.strokeStyle='#bafaff';c.lineWidth=1.5+pulse;c.stroke();
+ for(let j=0;j<4;j++){
+   const t=(g.elapsed*.22+j/4)%1,y=58+t*202,x=11-37*Math.sin(t*Math.PI);
+   c.fillStyle='#c7ffff';c.fillRect(x-2,y-2,4,4);
+ }
+ c.restore();
+}
 function placeLaneDefenses(){
  const towers=g.structures.filter(t=>t.structure==='tower');
  if(towers.length===2)towers.forEach((t,i)=>{t.lane=i;t.name=i?'下路箭塔':'上路箭塔'});
@@ -57,7 +98,7 @@ function placeLaneDefenses(){
 }
 function setupStage(){
  const spec=encounter(g.wave),w=stageType(g.wave),scale=1+.14*(g.wave-1);
- Object.assign(g,{mode:'battle',elapsed:0,enemies:[],spawn:[],structures:[],fallen:[],shots:[],fx:[],bolts:[],spellImpact:null,reserve:'ready',reserveClock:0,route:null,cart:null,boss:null,pulse:8,warning:null,warningCount:0,barrackReward:false,pendingReward:false,reinforce:7});
+ Object.assign(g,{mode:'battle',elapsed:0,enemies:[],spawn:[],structures:[],fallen:[],shots:[],fx:[],bolts:[],spellImpact:null,reserve:'ready',reserveClock:0,route:null,cart:null,boss:null,ramFieldDownAt:null,pulse:8,warning:null,warningCount:0,barrackReward:false,pendingReward:false,reinforce:7});
  function add(type,name,x,hp,lane=-1){const t=structure(name,x,hp*scale,type==='tower'?17*scale:0,165,type);t.lane=lane;g.structures.push(t);return t}
  if(!spec?.duel&&![4,7].includes(w))add('castle',w===9?'魔翼王座':'敵方主城',916,950);
  if(!spec?.duel&&[1,2,3,8,9].includes(w))add('tower',w===9?'西翼塔':'前線箭塔',685,440);
@@ -78,6 +119,7 @@ function setupStage(){
      g.spawn.push({time:time+i*.9,type,lane,ambush,commander:commander?(g.wave===10?'玄甲虎將':'斷橋蛇將'):null});
    }));
  }else for(let band=0;band<waves;band++)for(let i=0;i<6+w;i++)g.spawn.push({time:2+band*(w===7?24:13)+i*.72,type:(i+band)%((w<3)?3:4)});
+ g.spawn=reinforceOrders(g.spawn);
  g.units.forEach((u,i)=>{u.x=85+Math.min(100,i*7);u.lane=flying(u)?2:u.lane===1?1:0;u.route=u.lane});g.base.hp=g.hp;
  placeLaneDefenses();renderFlags();$('overlay').hidden=true;
  log(stages[g.wave-1].join(' · '));ui()
@@ -146,7 +188,7 @@ function canSiegeCastle(attacker){
 }
 function ramObjective(cart){
  if(cart.x<ramGateX)return g.units.some(u=>u.hp>0&&Math.abs(u.x-cart.x)<150)?'護送攻城槌':'派兵靠近攻城槌';
- if(g.structures.some(t=>t.structure==='tower'&&t.hp>0))return '拆除箭塔，再撞城門';
+ if(g.structures.some(t=>t.structure==='tower'&&t.hp>0))return '力場展開 · 拆塔破盾';
  return g.structures.some(t=>t.structure==='castle'&&t.hp>0)?'攻城槌撞門中':'擊退城門守軍';
 }
 function stageWon(){const w=stageType(g.wave);if(encounter(g.wave)?.duel)return !g.spawn.length&&g.boss?.hp<=0&&!g.enemies.some(u=>u.hp>0);
@@ -243,7 +285,7 @@ function drawSiegeRam(c,cart){
 
 function stageDraw(c){
  if(g.cart&&stageType(g.wave)===4)drawSupplyWagon(c,g.cart);
- else if(g.cart&&stageType(g.wave)===8)drawSiegeRam(c,g.cart);
+ else if(g.cart&&stageType(g.wave)===8){drawRamField(c);drawSiegeRam(c,g.cart)}
  if(g.warning){let h=g.warning;c.fillStyle='rgba(242,85,64,.23)';c.fillRect(h.at-110,95,220,173);c.fillStyle='#ffe0a1';c.textAlign='center';c.fillText((h.altar?h.altar.name+' · ':'')+h.kind+' '+Math.ceil(h.time),h.at,92)}
  for(let bolt of g.bolts||[]){let t=1-bolt.life/.65;c.strokeStyle=t<.6?'#b7fdff':'#fff8ab';c.lineWidth=3;c.beginPath();for(let j=0;j<=10;j++){let f=j/10,x=bolt.x+(bolt.to-bolt.x)*f,y=bolt.y+(bolt.ty-bolt.y)*f+(j%2?8:-5)*Math.sin(Math.PI*f);if(j)c.lineTo(x,y);else c.moveTo(x,y)}c.stroke()}
 }
