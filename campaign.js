@@ -98,6 +98,41 @@ function placeLaneDefenses(){
  if(towers.length===2)towers.forEach((t,i)=>{t.lane=i;t.name=i?'下路箭塔':'上路箭塔'});
  for(const altar of g.structures.filter(t=>t.structure==='altar'))altar.name=altar.lane===1?'下路祭壇':'上路祭壇';
 }
+// Battlefield coordinates of the keep's doorways, from the left edge of the field.
+const homeGate={left:82,top:61,width:104,height:136,upperExit:197,airExit:198};
+function deployX(lane,offset){
+ return (lane===0?homeGate.upperExit:lane===2?homeGate.airExit:65)+offset;
+}
+const keepDefence={boundary:480,interval:4,damage:18,flight:.32,duration:.70};
+function defendHome(dt){
+ const base=g.base;
+ if(base.hp<=0)return;
+ base.cd=Math.max(0,(base.cd||0)-dt);
+ const volley=base.volley;
+ if(volley){
+   const age=g.elapsed-volley.at;
+   if(!volley.impacts&&age>=keepDefence.flight){
+     volley.impacts=[];
+     for(const enemy of g.enemies){
+       if(enemy.hp<=0||enemy.x>=keepDefence.boundary)continue;
+       volley.impacts.push({x:enemy.x,y:bodyY(enemy)});
+       harm(enemy,keepDefence.damage,base);
+     }
+   }
+   if(age>=keepDefence.duration)delete base.volley;
+ }
+ if(base.cd||base.volley)return;
+ const aim=[null,null,null];
+ for(const enemy of g.enemies){
+   if(enemy.hp<=0||enemy.x>=keepDefence.boundary)continue;
+   const lane=flying(enemy)?2:enemy.lane;
+   if(aim[lane]===null||enemy.x<aim[lane])aim[lane]=enemy.x;
+ }
+ if(aim.every(x=>x===null))return;
+ base.volley={at:g.elapsed,aim:aim.map(x=>x??keepDefence.boundary-20)};
+ base.cd=keepDefence.interval;
+ soundStage.tone(125,49,.18,.06);
+}
 function setupStage(){
  const spec=encounter(g.wave),w=stageType(g.wave),scale=1+.14*(g.wave-1);
  Object.assign(g,{mode:'battle',elapsed:0,enemies:[],spawn:[],structures:[],fallen:[],shots:[],fx:[],bolts:[],spellImpact:null,reserve:'ready',reserveClock:0,route:null,cart:null,boss:null,ramFieldDownAt:null,pulse:8,warning:null,warningCount:0,barrackReward:false,pendingReward:false,reinforce:7});
@@ -126,7 +161,10 @@ function setupStage(){
    }));
  }else for(let band=0;band<waves;band++)for(let i=0;i<6+w;i++)g.spawn.push({time:2+band*(w===7?24:13)+i*.72,type:(i+band)%((w<3)?3:4)});
  g.spawn=reinforceOrders(g.spawn);
- g.units.forEach((u,i)=>{u.x=85+Math.min(100,i*7);u.lane=flying(u)?2:u.lane===1?1:0;u.route=u.lane});g.base.hp=g.hp;
+ g.units.forEach((u,i)=>{
+   u.lane=flying(u)?2:u.lane===1?1:0;u.route=u.lane;
+   u.x=deployX(u.lane,(u.lane===1?20:0)+Math.min(100,i*7));
+ });g.base.hp=g.hp;g.base.cd=0;delete g.base.volley;
  placeLaneDefenses();renderFlags();$('overlay').hidden=true;
  log(stages[g.wave-1].join(' · '));ui()
 }
