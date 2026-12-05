@@ -121,15 +121,15 @@ header .stat{color:#c7c4b6}header .stat strong{color:#fff2d8;font-variant-numeri
 .gallery>div:first-child{background:radial-gradient(ellipse at 50% 25%,#ac91512e,#10212ac4 70%);padding:10px;color:#f2dfb6}
 @media(max-height:500px){#screen:has(.runeLayout) h1,#screen:has(.gallery) h1{font-size:25px}#app{grid-template-rows:30px minmax(0,1fr) clamp(85px,25vh,102px)}}
 .runeList .motionPortrait.still{margin:0;flex:none}.runeList .portrait{flex:none}
-#app footer{grid-template-columns:clamp(100px,15vw,180px) minmax(0,1fr) clamp(62px,9vw,132px) clamp(90px,13vw,175px);gap:6px}
-footer #flags{position:static;display:flex;flex-direction:row;align-items:center;align-self:center;justify-content:space-evenly;width:100%;height:auto;border-right:1px solid #b8ae8559}
-footer #flags button,footer #flags button[aria-pressed=true]{width:33%;min-width:0;height:clamp(38px,12vh,65px)}
-#flags #air{--banner:url(art/sky-lantern.webp);--still:url(art/sky-lantern-still.webp)}
-#app:has(#fieldbox.paused) #flags .flagMark{background-image:var(--still);animation-play-state:paused}
 
-.fusionFilters{position:sticky;top:0;z-index:1;grid-column:1/-1;display:flex;gap:8px;padding:5px;background:#11232a}
-.fusionFilters select{min-width:0;flex:1;padding:7px;background:#1c3033;color:#ffe6b6;border:1px solid #857b63;font:inherit}
-.fusionList .fusionPortraits{display:flex;align-items:center;gap:4px;margin:4px 0;color:#d7bd88}
-.fusionPortraits .portrait{width:36px;height:36px;min-width:0;margin:0;flex:none}
-.fusionPortraits .missing{opacity:.4}
-.fusionList>p{grid-column:1/-1;text-align:center}
+/* Route standards sit in the battlefield coordinate space. */
+#fieldbox #flags{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;z-index:2}
+#fieldbox #flags button{position:absolute;display:flex;align-items:center;justify-content:center;width:clamp(44px,9%,95px);height:24%;min-height:36px;border:0;padding:0;background:none;box-shadow:none;transform:translate(-50%,-50%);pointer-events:auto}
+#fieldbox #air{left:37%;top:17%}
+#fieldbox #route{left:24%;top:46%}
+#fieldbox #lower{left:31%;top:75%}
+#flags picture,#flags .fieldStandard{display:block;width:100%;height:100%;object-fit:contain}
+#fieldbox #flags button span{position:absolute;bottom:0;left:50%;transform:translateX(-50%);padding:1px 5px;color:#fcebc5;background:#172126ed;border:1px solid #bd996d;border-radius:4px;font:600 clamp(10px,1.2vw,14px) system-ui}
+#fieldbox #flags button[aria-pressed=true] picture{filter:drop-shadow(0 0 4px #59e6fd)}
+#fieldbox #flags button[aria-pressed=true] span{color:#102430;background:#8defff;border-color:#bcf8ff}
+#fieldbox:has(#overlay:not([hidden])) #flags{visibility:hidden}

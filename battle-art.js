@@ -9,7 +9,7 @@ function loadSprite(path) {
   return sheetCache.get(path);
 }
 function sheetRow(id) { return id >= 48 && id < 136 ? (id - 48) % 8 : 0; }
-const unitSheets = voiceCues.map((_, id) => {
+const unitSheets = Array.from({length:141}, (_, id) => {
   if (id === 12) return loadSprite('catapult34.webp');
   if (id >= 48 && id < 136) return loadSprite('fusion' + Math.floor((id-48)/8) + '.webp');
   const fileId = id >= 136 ? id - 88 : id;
