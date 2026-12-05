@@ -161,7 +161,8 @@ function stageTick(dt){
  if(cart&&cart.hp>0){
  const escorted=g.units.some(u=>u.hp>0&&Math.abs(u.x-cart.x)<150);
  if(w===4){
-   cart.speed=escorted?Math.min(12.5,cart.speed+6.25*dt):0;
+   const maxSpeed=g.wave===4?11.25:12.5;
+   cart.speed=escorted?Math.min(maxSpeed,(cart.speed||0)+maxSpeed*dt/2):0;
    cart.x=Math.min(900,cart.x+cart.speed*dt);
  }else advanceRam(cart,escorted,dt);
  }
