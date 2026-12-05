@@ -5,7 +5,7 @@ const stages=[
 ];
 function setupStage(){
  const w=g.wave, scale=1+.14*(w-1);
- Object.assign(g,{mode:'battle',elapsed:0,enemies:[],spawn:[],structures:[],fallen:[],shots:[],fx:[],bolts:[],reserve:'ready',reserveClock:0,route:g.route===1?1:0,cart:null,boss:null,pulse:8,warning:null,warningCount:0,barrackReward:false,pendingReward:false,reinforce:7});
+ Object.assign(g,{mode:'battle',elapsed:0,enemies:[],spawn:[],structures:[],fallen:[],shots:[],fx:[],bolts:[],spellImpact:null,reserve:'ready',reserveClock:0,route:g.route===1?1:0,cart:null,boss:null,pulse:8,warning:null,warningCount:0,barrackReward:false,pendingReward:false,reinforce:7});
  function add(type,name,x,hp,lane=-1){const t=structure(name,x,hp*scale,type==='tower'?17*scale:0,165,type);t.lane=lane;g.structures.push(t);return t}
  if(![4,7].includes(w))add('castle',w===9?'魔翼王座':'敵方主城',916,950);
  if([1,2,3,8,9].includes(w))add('tower',w===9?'西翼塔':'前線箭塔',685,440);
@@ -31,6 +31,7 @@ function releaseReserve(){
  log('城門開啟 · '+types.length+' 名守軍出擊')
 }
 function stageTick(dt){
+ if(g.spellImpact&&(g.spellImpact.life-=dt)<=0)g.spellImpact=null;
  if(g.reserve==='warning'&&(g.reserveClock-=dt)<=0)releaseReserve();
  if(g.wave===5){g.reinforce-=dt;if(g.reinforce<=0){g.reinforce=7;for(let t of g.structures.filter(t=>t.structure==='barracks'&&t.hp>0)){let u=enemy(t.lane===0?1:0);u.x=t.x;u.lane=t.lane;g.enemies.push(u)}}}
  if(g.wave===7){const band=Math.min(3,1+Math.floor(g.elapsed/24));if(g.band!==band){g.band=band;pop(720,1,'第 '+band+' 輪攻勢','#ffdd9b',2)}}
@@ -38,6 +39,7 @@ function stageTick(dt){
  if(cart&&cart.hp>0){if(g.units.some(u=>u.hp>0&&Math.abs(u.x-cart.x)<150))cart.x=Math.min(g.wave===4?900:871,cart.x+24*dt);
  if(g.wave===8&&cart.x>=870&&(cart.ramCd-=dt)<=0){const door=g.structures.find(t=>t.structure==='castle');if(!g.structures.some(t=>t.structure==='tower'&&t.hp>0)){cart.ramCd=2;harm(door,door.max*.26,cart);pop(cart.x,2,'撞門！','#ffcb65',1)}}}
  let hazard=g.wave===2?'箭雨':g.wave===6?'毒霧':g.boss?.hp>0?(g.wave===3?'衝鋒':'翼掃'):null;
+ if(g.warning?.altar&&g.warning.altar.hp<=0){pop(g.warning.at,0,'咒印破除','#d5ffa1',.8);g.warning=null;}
  if(hazard&&!g.warning&&(g.pulse-=dt)<=0){
  let altars=g.structures.filter(v=>v.structure==='altar'&&v.hp>0);
  if(hazard==='毒霧'&&!altars.length)return;
@@ -45,9 +47,9 @@ function stageTick(dt){
  g.warning={kind:hazard,time:2,at:g.boss?g.boss.x-60:front,altar:altars[g.warningCount++%Math.max(1,altars.length)]};g.pulse=8
  }
  if(g.warning&&(g.warning.time-=dt)<=0){let h=g.warning;g.warning=null;
- if(!h.altar||h.altar.hp>0){let targets=g.units.filter(u=>Math.abs(u.x-h.at)<110);
- if(h.kind==='衝鋒'&&targets.some(u=>u.max>=160)){g.boss.cd=3;pop(g.boss.x,2,'失衡','#ffe695',1.2)}
- else {targets.forEach(u=>harm(u,36+g.wave*3));pop(h.at,2,h.kind,'#ff947e',1)}}
+ if(!h.altar||h.altar.hp>0){g.spellImpact={...h,life:.65};soundStage.tone(h.kind==='毒霧'?660:160,45,.45,.09);let targets=g.units.filter(u=>Math.abs(u.x-h.at)<110);
+ if(h.kind==='毒霧')targets.forEach(u=>{u.bleed=2;u.bleedD=4});if(h.kind==='衝鋒'&&targets.some(u=>u.max>=160)){g.boss.cd=3;pop(g.boss.x,2,'失衡','#ffe695',1.2)}
+ else {targets.forEach(u=>{harm(u,36+g.wave*3);if(h.kind==='衝鋒'||h.kind==='翼掃')u.x=Math.max(42,u.x-20)});pop(h.at,2,h.kind,'#ff947e',1)}}
  }
 }
 function stageWon(){if(g.wave===4)return g.cart.x>=899&&g.cart.hp>0;

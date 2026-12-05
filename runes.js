@@ -34,7 +34,7 @@ function runeBoard(tab='星盤',selected=0,suit=0){
  const equipped=q.equipped.includes(i),equipMode=tab==='星盤'&&known;
  const btn=button(equipMode?(equipped?'卸下天賦':q.equipped.length>=2?'先卸下一項天賦':'裝備天賦'):known?'已解鎖':!eligible?'需要前置符文':'解鎖　'+cost+' AP',action);
  btn.disabled=equipMode?!equipped&&q.equipped.length>=2:known||!eligible||q.ap<cost;
- card.append(head,desc,meta,btn);field.querySelectorAll('button').forEach(el=>el.classList.toggle('equipped',+el.value===i))}
+ if(tab==='星盤')head.prepend(runeIcon(i));card.append(head,desc,meta,btn);field.querySelectorAll('button').forEach(el=>el.classList.toggle('equipped',+el.value===i))}
  if(tab==='星盤'){
  field.className='skyMap';let drag=null;pane.onpointerdown=e=>{if(e.pointerType==='mouse'&&e.target.tagName!=='BUTTON'){drag=[e.clientX,e.clientY,pane.scrollLeft,pane.scrollTop];pane.setPointerCapture(e.pointerId)}};pane.onpointermove=e=>{if(drag){pane.scrollLeft=drag[2]+drag[0]-e.clientX;pane.scrollTop=drag[3]+drag[1]-e.clientY}};pane.onpointerup=pane.onpointercancel=()=>{drag=null};const centre=[340,250],coords=[],dirs=[[0,-1],[1,0],[0,1],[-1,0]];
  dirs.forEach(([x,y],s)=>{coords[s]=[340+x*95,250+y*65];for(let k=0;k<4;k++){let len=k%2?196:130,off=k<2?-52:52;coords[4+4*s+k]=[340+x*len+y*off,250+y*len+x*off]}});
@@ -42,7 +42,7 @@ function runeBoard(tab='星盤',selected=0,suit=0){
  const canvas=document.createElement('canvas');canvas.width=680;canvas.height=500;field.append(canvas);let c=canvas.getContext('2d');
  coords.forEach(([x,y],i)=>{for(let parent of requirements(i).length?requirements(i):[-1]){let [a,b]=parent<0?centre:coords[parent];c.strokeStyle=p.owned.includes(i)?'#f5c879':'#4c6986';c.beginPath();c.moveTo(a,b);c.lineTo(x,y);c.stroke()}});
  const core=document.createElement('b');core.textContent='博弈思維';core.className='mapCore';field.append(core);
- coords.forEach(([x,y],i)=>{let n=button(starNames[i],()=>detail(i));n.value=i;n.style.left=x+'px';n.style.top=y+'px';if(p.owned.includes(i))n.className='lit';field.append(n)});
+ coords.forEach(([x,y],i)=>{let n=button(starNames[i],()=>detail(i));n.prepend(runeIcon(i));n.title=starText[i];n.setAttribute('aria-label',starNames[i]);n.value=i;n.style.left=x+'px';n.style.top=y+'px';if(p.owned.includes(i))n.className='lit';field.append(n)});
  requestAnimationFrame(()=>{pane.scrollLeft=coords[selected][0]-pane.clientWidth/2;pane.scrollTop=coords[selected][1]-pane.clientHeight/2})
  }else{
  field.className='runeList';const basic=tab==='基礎兵';const ids=basic?[0,1,2,3].map(k=>suit*4+k):ADV.map((a,i)=>a[2]===suit?i:-1).filter(i=>i>=0);
@@ -79,4 +79,10 @@ function damageGuard(v,n,attacker){
  if(hasStar(4)&&!g.usedTalents.has('guard')){const guard=g.units.find(u=>u!==v&&u.s===0&&u.hp>0&&u.x>=v.x&&u.x-v.x<65);if(guard){g.usedTalents.add('guard');harm(guard,n,attacker);return 0}}
  if(hasStar(20)&&v.s===0&&!g.usedTalents.has('volley')){const archer=g.units.find(u=>u.s===1&&u.hp>0&&u.x<=v.x&&Math.abs(u.x-attacker.x)<=u.range);if(archer){g.usedTalents.add('volley');harm(attacker,archer.atk,archer)}}
  }return n
+}
+
+function runeIcon(i){
+ const icons=['⚑','➶','✧','⚒','⛨','⚕','♞','⚔','◎','➷','➳','✥','☾','✶','⬡','☀','⚙','⚒','⚜','✚','➴','✷','♘','✵','⌖','ϟ'];
+ const badge=document.createElement('i');badge.className='runeIcon';badge.textContent=icons[i];
+ const suit=i<4?i:i<20?(i-4)>>2:links[i-20][0];badge.style.setProperty('--sigil',['#ec887d','#efc778','#c4a6f3','#90d1b3'][suit]);return badge;
 }
