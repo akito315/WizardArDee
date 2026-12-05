@@ -248,3 +248,17 @@ header .stat{color:#c7c4b6}header .stat strong{color:#fff2d8;font-variant-numeri
 @keyframes menuScenery {from{background-position:center,48% 35%}to{background-position:center,53% 48%}}
 #routeReadout span[data-level="0"] {background:transparent}
 @media(prefers-reduced-motion:reduce){#screen.arcade,#screen.panelScreen{animation:none}}
+
+#pauseAugments {
+  position:absolute;z-index:3;right:5px;top:5px;width:min(42%,330px);max-height:calc(100% - 10px);
+  display:flex;flex-direction:column;box-sizing:border-box;overflow:hidden;
+  color:#fff1d7;background:#152329f2;border-inline-start:2px solid #c8a86a;
+}
+#pauseAugments[hidden]{display:none}
+#pauseAugments summary{display:list-item;cursor:pointer;padding:7px 10px;color:#ffdf9e;font:700 14px var(--display)}
+#augmentCount{margin-inline-start:.35em;font:12px system-ui;color:#d2cfbd}
+#augmentList{max-height:calc(min(31.25cqw,100cqh) - 48px);overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;padding:0 10px 7px;font:12px/1.35 system-ui}
+#augmentList div{padding:5px 0;border-top:1px solid #b49c693e}
+#augmentList b{font-size:13px}
+#augmentList small{margin-inline-start:.55em;color:#e2c48b;font-size:11px}
+#augmentList p{margin:2px 0 0;color:#d2dcd9}
