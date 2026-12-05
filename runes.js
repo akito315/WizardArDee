@@ -30,7 +30,7 @@ function advancedRoles(i){
  return advancedFilters.filter(role=>tags.has(role));
 }
 function runeBoard(tab='星盤',selected=0,suit=0,role='全部',trail=[]){
- const p=profile(),b=shell('軍團符文','Lv.'+p.level+'　'+p.xp+'/'+threshold(p.level)+' EXP　｜　'+p.ap+' AP　｜　天賦 '+p.equipped.length+'/2',titleScreen);
+ const p=profile(),b=shell('軍團符文','Lv.'+p.level+'　'+p.xp+'/'+threshold(p.level)+' EXP　｜　'+p.ap+' AP　｜　常駐天賦 '+p.owned.length+' / '+starNames.length,titleScreen);
  b.className='runeLayout';const nav=document.createElement('div');nav.className='runeTabs';b.append(nav);
  function option(parent,label,pressed,onClick){
    const el=button(label,onClick);el.setAttribute('aria-pressed',String(pressed));parent.append(el);return el;
@@ -51,7 +51,11 @@ function runeBoard(tab='星盤',selected=0,suit=0,role='全部',trail=[]){
  function detail(i){selected=i;const q=profile();card.replaceChildren();let head=document.createElement('h2'),desc=document.createElement('p'),meta=document.createElement('p');
  let known,eligible,cost,action;
  if(tab==='星盤'){known=q.owned.includes(i);eligible=requirements(i).every(n=>q.owned.includes(n));cost=starCost(i);head.textContent=starNames[i];desc.textContent=starText[i];meta.textContent='前置　'+(requirements(i).map(n=>starNames[n]).join('＋')||'中央軍旗');
- action=now=>{if(!now.owned.includes(i)){if(now.ap<cost||!requirements(i).every(n=>now.owned.includes(n)))return false;now.ap-=cost;now.owned.push(i);if(now.equipped.length<2)now.equipped.push(i)}else if(now.equipped.includes(i))now.equipped=now.equipped.filter(n=>n!==i);else if(now.equipped.length<2)now.equipped.push(i);else return false;}}
+ action=now=>{
+   if(now.owned.includes(i)||now.ap<cost||!requirements(i).every(n=>now.owned.includes(n)))return false;
+   now.ap-=cost;now.owned.push(i);
+ };
+ }
  else {const basic=tab==='基礎兵',id=basic?i:i+16,arr=basic?q.basics:q.recipes;known=arr.includes(i);eligible=basic||readyRecipe(i,q);cost=basic?1:2;card.append(portrait(id));head.textContent=basic?N.flat()[i]:ADV[i][0];if(!basic){const tags=document.createElement('small');tags.className='roleTags';tags.textContent=advancedRoles(i).join(' · ');head.append(tags)}desc.textContent=(basic?baseSkills[i]:ADV[i][5])+'\n\n'+statLine(id);meta.textContent=basic?'永久加入該花色召兵池':'3★ '+recipeMaterials(i).map(k=>N.flat()[k]).join(' ＋ 3★ ')+' → 0★ '+ADV[i][0];
  action=now=>{const arr=basic?now.basics:now.recipes;if(arr.includes(i)||now.ap<cost||(!basic&&!readyRecipe(i,now)))return false;arr.push(i);now.ap-=cost;}}
  async function save(){
@@ -61,9 +65,9 @@ function runeBoard(tab='星盤',selected=0,suit=0,role='全部',trail=[]){
    if(!ok){meta.textContent=saveWarning;btn.disabled=false;return}
    runeBoard(tab,i,suit,role,trail);
  }
- const equipped=q.equipped.includes(i),equipMode=tab==='星盤'&&known;
- const btn=button(equipMode?(equipped?'卸下天賦':q.equipped.length>=2?'先卸下一項天賦':'裝備天賦'):known?(tab==='基礎兵'&&freeBasics.includes(i)?'初始開放':'已解鎖'):!eligible?'需要前置符文':'解鎖　'+cost+' AP',save);
- btn.disabled=equipMode?!equipped&&q.equipped.length>=2:known||!eligible||q.ap<cost;
+ const unlocked=tab==='星盤'?'已生效 · 常駐被動':tab==='基礎兵'&&freeBasics.includes(i)?'初始開放':'已解鎖';
+ const btn=button(known?unlocked:!eligible?'需要前置符文':'解鎖　'+cost+' AP',save);
+ btn.disabled=known||!eligible||q.ap<cost;
  if(!known&&eligible&&q.ap<cost)meta.textContent+='　｜　尚欠 '+(cost-q.ap)+' AP，戰役結算升級可獲 AP。';
  if(tab==='星盤')head.prepend(runeIcon(i));
  card.append(head,desc,meta);

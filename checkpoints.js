@@ -49,7 +49,9 @@ const runSaves=(()=>{
  function restore(row){
    g=row.state;sel=row.selected;first=row.first;uid=row.uid;g.dealing=false;
    $('screen').hidden=true;$('overlay').hidden=true;$('flags').hidden=false;
-   $('hint').hidden=!profile().hint;$('speed').textContent=g.speed+'×';
+   const p=profile();
+   g.talents=[...new Set([...(g.talents||[]),...p.owned])];
+   $('hint').hidden=!p.hint;$('speed').textContent=g.speed+'×';
    if(g.wave===3||g.wave===4){wagonArt.src='art/grain-wagon.webp';horseArt.src='art/draft-horse.webp'}
    renderHand();renderFlags();
    if(g.mode==='reward')showReward(g.rewardOffer);
