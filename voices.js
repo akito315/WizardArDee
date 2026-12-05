@@ -2,7 +2,7 @@ const voiceCues = [
  {
   "line": "守る！",
   "start": 0.0,
-  "duration": 0.629,
+  "duration": 0.72675,
   "cast": [
    "jf_alpha",
    "jf_alpha",
@@ -11,8 +11,8 @@ const voiceCues = [
  },
  {
   "line": "貫け！",
-  "start": 0.829,
-  "duration": 0.912875,
+  "start": 0.92675,
+  "duration": 0.93425,
   "cast": [
    "af_river",
    "hf_beta",
@@ -21,8 +21,8 @@ const voiceCues = [
  },
  {
   "line": "駆ける！",
-  "start": 1.941875,
-  "duration": 0.6172916666666667,
+  "start": 2.061,
+  "duration": 0.6377083333333333,
   "cast": [
    "af_heart",
    "af_kore",
@@ -31,8 +31,8 @@ const voiceCues = [
  },
  {
   "line": "一撃！",
-  "start": 2.7591666666666668,
-  "duration": 0.8727916666666666,
+  "start": 2.8987083333333334,
+  "duration": 0.9452083333333333,
   "cast": [
    "af_sky",
    "zf_xiaoyi",
@@ -41,8 +41,8 @@ const voiceCues = [
  },
  {
   "line": "狙う！",
-  "start": 3.831958333333333,
-  "duration": 0.7204583333333333,
+  "start": 4.043916666666667,
+  "duration": 0.7664583333333334,
   "cast": [
    "af_nova",
    "if_sara",
@@ -51,8 +51,8 @@ const voiceCues = [
  },
  {
   "line": "そこだ！",
-  "start": 4.752416666666667,
-  "duration": 0.8820416666666666,
+  "start": 5.010375,
+  "duration": 0.8800416666666667,
   "cast": [
    "bf_alice",
    "jf_nezumi",
@@ -61,8 +61,8 @@ const voiceCues = [
  },
  {
   "line": "射抜く！",
-  "start": 5.834458333333333,
-  "duration": 0.7131666666666666,
+  "start": 6.090416666666667,
+  "duration": 0.7739583333333333,
   "cast": [
    "bf_isabella",
    "ff_siwis",
@@ -71,8 +71,8 @@ const voiceCues = [
  },
  {
   "line": "追うよ！",
-  "start": 6.747625,
-  "duration": 0.5758333333333333,
+  "start": 7.064375,
+  "duration": 0.72425,
   "cast": [
    "if_sara",
    "zf_xiaoni",
@@ -81,8 +81,8 @@ const voiceCues = [
  },
  {
   "line": "癒しを。",
-  "start": 7.523458333333333,
-  "duration": 0.8705833333333334,
+  "start": 7.988625,
+  "duration": 0.96,
   "cast": [
    "af_nicole",
    "jf_gongitsune",
@@ -91,8 +91,8 @@ const voiceCues = [
  },
  {
   "line": "闇よ。",
-  "start": 8.594041666666667,
-  "duration": 0.7405833333333334,
+  "start": 9.148625,
+  "duration": 0.8850416666666666,
   "cast": [
    "af_sarah",
    "bf_emma",
@@ -101,8 +101,8 @@ const voiceCues = [
  },
  {
   "line": "燃えて！",
-  "start": 9.534625,
-  "duration": 0.7391666666666666,
+  "start": 10.233666666666666,
+  "duration": 0.7494583333333333,
   "cast": [
    "ef_dora",
    "jf_tebukuro",
@@ -111,8 +111,8 @@ const voiceCues = [
  },
  {
   "line": "おいで。",
-  "start": 10.473791666666667,
-  "duration": 0.7955,
+  "start": 11.183125,
+  "duration": 0.8180833333333334,
   "cast": [
    "bf_lily",
    "zf_xiaoyi",
@@ -121,8 +121,8 @@ const voiceCues = [
  },
  {
   "line": "放て！",
-  "start": 11.469291666666667,
-  "duration": 0.6982083333333333,
+  "start": 12.201208333333334,
+  "duration": 0.80125,
   "cast": [
    "af_jessica",
    "af_kore",
@@ -131,8 +131,8 @@ const voiceCues = [
  },
  {
   "line": "砕け！",
-  "start": 12.3675,
-  "duration": 0.7910833333333334,
+  "start": 13.202458333333333,
+  "duration": 0.733625,
   "cast": [
    "jf_gongitsune",
    "zf_xiaobei",
@@ -141,8 +141,8 @@ const voiceCues = [
  },
  {
   "line": "飛ぶよ！",
-  "start": 13.358583333333334,
-  "duration": 0.795875,
+  "start": 14.136083333333334,
+  "duration": 0.8342083333333333,
   "cast": [
    "pf_dora",
    "zf_xiaobei",
@@ -151,8 +151,8 @@ const voiceCues = [
  },
  {
   "line": "翼よ！",
-  "start": 14.354458333333334,
-  "duration": 0.9855833333333334,
+  "start": 15.170291666666667,
+  "duration": 0.9919583333333334,
   "cast": [
    "hf_alpha",
    "if_sara",
@@ -161,8 +161,8 @@ const voiceCues = [
  },
  {
   "line": "道を開け！",
-  "start": 15.540041666666667,
-  "duration": 0.9995416666666667,
+  "start": 16.36225,
+  "duration": 1.0526666666666666,
   "cast": [
    "af_aoede",
    "bf_emma",
@@ -171,8 +171,8 @@ const voiceCues = [
  },
  {
   "line": "突破する！",
-  "start": 16.739583333333332,
-  "duration": 0.8185416666666666,
+  "start": 17.614916666666666,
+  "duration": 0.8160833333333334,
   "cast": [
    "ff_siwis",
    "jf_tebukuro",
@@ -181,8 +181,8 @@ const voiceCues = [
  },
  {
   "line": "逃がさない！",
-  "start": 17.758125,
-  "duration": 0.8077916666666667,
+  "start": 18.631,
+  "duration": 0.8793333333333333,
   "cast": [
    "af_bella",
    "hf_alpha",
@@ -191,8 +191,8 @@ const voiceCues = [
  },
  {
   "line": "光あれ。",
-  "start": 18.765916666666666,
-  "duration": 0.8789166666666667,
+  "start": 19.710333333333335,
+  "duration": 0.9438333333333333,
   "cast": [
    "af_bella",
    "af_river",
@@ -201,8 +201,8 @@ const voiceCues = [
  },
  {
   "line": "焼き払え！",
-  "start": 19.844833333333334,
-  "duration": 0.9500833333333333,
+  "start": 20.854166666666668,
+  "duration": 1.0042916666666666,
   "cast": [
    "af_alloy",
    "ff_siwis",
@@ -211,8 +211,8 @@ const voiceCues = [
  },
  {
   "line": "天を裂け！",
-  "start": 20.994916666666665,
-  "duration": 0.7725416666666667,
+  "start": 22.058458333333334,
+  "duration": 0.834375,
   "cast": [
    "af_aoede",
    "zf_xiaoyi",
@@ -221,8 +221,8 @@ const voiceCues = [
  },
  {
   "line": "風に乗れ！",
-  "start": 21.967458333333333,
-  "duration": 0.8606666666666667,
+  "start": 23.092833333333335,
+  "duration": 0.8690416666666667,
   "cast": [
    "af_bella",
    "if_sara",
@@ -231,8 +231,8 @@ const voiceCues = [
  },
  {
   "line": "任せて。",
-  "start": 23.028125,
-  "duration": 0.9579583333333334,
+  "start": 24.161875,
+  "duration": 1.0463333333333333,
   "cast": [
    "bf_emma",
    "jf_tebukuro",
@@ -241,8 +241,8 @@ const voiceCues = [
  },
  {
   "line": "竜よ！",
-  "start": 24.186083333333332,
-  "duration": 0.6112916666666667,
+  "start": 25.408208333333334,
+  "duration": 0.6610833333333334,
   "cast": [
    "af_nova",
    "zf_xiaoxiao",
@@ -251,8 +251,8 @@ const voiceCues = [
  },
  {
   "line": "見えた。",
-  "start": 24.997375,
-  "duration": 0.6714166666666667,
+  "start": 26.269291666666668,
+  "duration": 0.72625,
   "cast": [
    "af_river",
    "zf_xiaoxiao",
@@ -261,8 +261,8 @@ const voiceCues = [
  },
  {
   "line": "星を撃て！",
-  "start": 25.868791666666667,
-  "duration": 0.8602916666666667,
+  "start": 27.195541666666667,
+  "duration": 0.899625,
   "cast": [
    "af_aoede",
    "jf_nezumi",
@@ -271,8 +271,8 @@ const voiceCues = [
  },
  {
   "line": "集え！",
-  "start": 26.929083333333335,
-  "duration": 0.6919166666666666,
+  "start": 28.295166666666667,
+  "duration": 0.7283333333333334,
   "cast": [
    "bf_alice",
    "bf_isabella",
@@ -281,8 +281,8 @@ const voiceCues = [
  },
  {
   "line": "拳よ！",
-  "start": 27.821,
-  "duration": 0.6930416666666667,
+  "start": 29.2235,
+  "duration": 0.76175,
   "cast": [
    "af_heart",
    "zf_xiaoxiao",
@@ -291,8 +291,8 @@ const voiceCues = [
  },
  {
   "line": "月よ。",
-  "start": 28.714041666666667,
-  "duration": 0.835375,
+  "start": 30.18525,
+  "duration": 0.889875,
   "cast": [
    "af_aoede",
    "hf_alpha",
@@ -301,8 +301,8 @@ const voiceCues = [
  },
  {
   "line": "宵闇よ。",
-  "start": 29.749416666666665,
-  "duration": 0.9032083333333333,
+  "start": 31.275125,
+  "duration": 1.0179166666666666,
   "cast": [
    "ef_dora",
    "zf_xiaoxiao",
@@ -311,8 +311,8 @@ const voiceCues = [
  },
  {
   "line": "狙い撃ち！",
-  "start": 30.852625,
-  "duration": 0.8654166666666666,
+  "start": 32.49304166666667,
+  "duration": 0.893125,
   "cast": [
    "af_nicole",
    "pf_dora",
@@ -321,8 +321,8 @@ const voiceCues = [
  },
  {
   "line": "凍れ！",
-  "start": 31.918041666666667,
-  "duration": 0.6016666666666667,
+  "start": 33.586166666666664,
+  "duration": 0.688875,
   "cast": [
    "bf_emma",
    "hf_alpha",
@@ -331,8 +331,8 @@ const voiceCues = [
  },
  {
   "line": "刃よ！",
-  "start": 32.71970833333334,
-  "duration": 0.6672083333333333,
+  "start": 34.47504166666667,
+  "duration": 0.6429583333333333,
   "cast": [
    "bf_isabella",
    "zf_xiaoyi",
@@ -341,8 +341,8 @@ const voiceCues = [
  },
  {
   "line": "舞い上がれ！",
-  "start": 33.58691666666667,
-  "duration": 0.8276666666666667,
+  "start": 35.318,
+  "duration": 0.847875,
   "cast": [
    "af_alloy",
    "af_aoede",
@@ -351,8 +351,8 @@ const voiceCues = [
  },
  {
   "line": "雷よ！",
-  "start": 34.614583333333336,
-  "duration": 1.031875,
+  "start": 36.365875,
+  "duration": 1.0517916666666667,
   "cast": [
    "jf_gongitsune",
    "pf_dora",
@@ -361,8 +361,8 @@ const voiceCues = [
  },
  {
   "line": "息吹よ。",
-  "start": 35.84645833333333,
-  "duration": 0.8449583333333334,
+  "start": 37.617666666666665,
+  "duration": 0.948875,
   "cast": [
    "hf_beta",
    "zf_xiaoyi",
@@ -371,8 +371,8 @@ const voiceCues = [
  },
  {
   "line": "天まで！",
-  "start": 36.891416666666665,
-  "duration": 0.8098333333333333,
+  "start": 38.76654166666667,
+  "duration": 0.829625,
   "cast": [
    "af_heart",
    "bf_alice",
@@ -381,8 +381,8 @@ const voiceCues = [
  },
  {
   "line": "響け！",
-  "start": 37.90125,
-  "duration": 0.80325,
+  "start": 39.796166666666664,
+  "duration": 0.8545833333333334,
   "cast": [
    "af_jessica",
    "jf_tebukuro",
@@ -391,8 +391,8 @@ const voiceCues = [
  },
  {
   "line": "先に行く！",
-  "start": 38.9045,
-  "duration": 0.999125,
+  "start": 40.85075,
+  "duration": 1.1190416666666667,
   "cast": [
    "af_jessica",
    "zf_xiaoyi",
@@ -401,8 +401,8 @@ const voiceCues = [
  },
  {
   "line": "崩れよ！",
-  "start": 40.103625,
-  "duration": 0.76725,
+  "start": 42.16979166666667,
+  "duration": 0.8287083333333334,
   "cast": [
    "af_nicole",
    "ff_siwis",
@@ -411,8 +411,8 @@ const voiceCues = [
  },
  {
   "line": "盾よ！",
-  "start": 41.070875,
-  "duration": 0.7215,
+  "start": 43.1985,
+  "duration": 0.7325,
   "cast": [
    "af_jessica",
    "ff_siwis",
@@ -421,8 +421,8 @@ const voiceCues = [
  },
  {
   "line": "眠れ。",
-  "start": 41.992375,
-  "duration": 0.6061666666666666,
+  "start": 44.131,
+  "duration": 0.7447916666666666,
   "cast": [
    "af_kore",
    "af_sky",
@@ -431,8 +431,8 @@ const voiceCues = [
  },
  {
   "line": "導いて。",
-  "start": 42.798541666666665,
-  "duration": 0.979125,
+  "start": 45.07579166666667,
+  "duration": 1.0415416666666666,
   "cast": [
    "af_sarah",
    "ef_dora",
@@ -441,8 +441,8 @@ const voiceCues = [
  },
  {
   "line": "弾けろ！",
-  "start": 43.977666666666664,
-  "duration": 0.7375,
+  "start": 46.31733333333333,
+  "duration": 0.77975,
   "cast": [
    "af_heart",
    "af_nova",
@@ -451,8 +451,8 @@ const voiceCues = [
  },
  {
   "line": "叩き割る！",
-  "start": 44.915166666666664,
-  "duration": 1.0315,
+  "start": 47.29708333333333,
+  "duration": 0.9710416666666667,
   "cast": [
    "af_nicole",
    "if_sara",
@@ -461,8 +461,8 @@ const voiceCues = [
  },
  {
   "line": "紅蓮よ！",
-  "start": 46.14666666666667,
-  "duration": 0.851625,
+  "start": 48.468125,
+  "duration": 0.8607083333333333,
   "cast": [
    "af_sky",
    "jf_nezumi",
@@ -471,8 +471,8 @@ const voiceCues = [
  },
  {
   "line": "参る！",
-  "start": 47.19829166666667,
-  "duration": 0.7697916666666667,
+  "start": 49.52883333333333,
+  "duration": 0.7932916666666666,
   "cast": [
    "af_alloy",
    "af_river",
@@ -481,8 +481,8 @@ const voiceCues = [
  },
  {
   "line": "この盾で！",
-  "start": 48.168083333333335,
-  "duration": 1.184,
+  "start": 50.522125,
+  "duration": 1.1326666666666667,
   "cast": [
    "af_alloy",
    "zf_xiaobei",
@@ -491,8 +491,8 @@ const voiceCues = [
  },
  {
   "line": "一矢、届け！",
-  "start": 49.552083333333336,
-  "duration": 0.9163333333333333,
+  "start": 51.854791666666664,
+  "duration": 1.3461666666666667,
   "cast": [
    "af_bella",
    "jf_alpha",
@@ -501,8 +501,8 @@ const voiceCues = [
  },
  {
   "line": "槍を貸して！",
-  "start": 50.668416666666666,
-  "duration": 1.0870416666666667,
+  "start": 53.400958333333335,
+  "duration": 1.0753333333333333,
   "cast": [
    "af_kore",
    "if_sara",
@@ -511,8 +511,8 @@ const voiceCues = [
  },
  {
   "line": "装填完了！",
-  "start": 51.95545833333333,
-  "duration": 1.1145416666666668,
+  "start": 54.676291666666664,
+  "duration": 1.14825,
   "cast": [
    "af_nicole",
    "hf_beta",
@@ -521,8 +521,8 @@ const voiceCues = [
  },
  {
   "line": "手綱は任せて！",
-  "start": 53.27,
-  "duration": 1.2960833333333333,
+  "start": 56.024541666666664,
+  "duration": 1.2822916666666666,
   "cast": [
    "af_heart",
    "bf_emma",
@@ -531,8 +531,8 @@ const voiceCues = [
  },
  {
   "line": "五色の刃！",
-  "start": 54.766083333333334,
-  "duration": 1.032875,
+  "start": 57.50683333333333,
+  "duration": 1.0449583333333334,
   "cast": [
    "af_sky",
    "bf_emma",
@@ -541,8 +541,8 @@ const voiceCues = [
  },
  {
   "line": "霊剣、抜刀！",
-  "start": 55.998958333333334,
-  "duration": 1.1831666666666667,
+  "start": 58.75179166666667,
+  "duration": 1.6958333333333333,
   "cast": [
    "af_alloy",
    "jf_tebukuro",
@@ -551,8 +551,8 @@ const voiceCues = [
  },
  {
   "line": "石よ、飛べ！",
-  "start": 57.382125,
-  "duration": 1.1100416666666666,
+  "start": 60.647625,
+  "duration": 1.5136666666666667,
   "cast": [
    "af_alloy",
    "bf_isabella",
@@ -561,8 +561,8 @@ const voiceCues = [
  },
  {
   "line": "門を開く！",
-  "start": 58.692166666666665,
-  "duration": 1.035125,
+  "start": 62.361291666666666,
+  "duration": 1.0442916666666666,
   "cast": [
    "bf_isabella",
    "jf_nezumi",
@@ -571,8 +571,8 @@ const voiceCues = [
  },
  {
   "line": "蒼竜、行くよ！",
-  "start": 59.92729166666667,
-  "duration": 1.1091666666666666,
+  "start": 63.605583333333335,
+  "duration": 1.5475,
   "cast": [
    "jf_nezumi",
    "pf_dora",
@@ -581,8 +581,8 @@ const voiceCues = [
  },
  {
   "line": "暁を切る！",
-  "start": 61.23645833333333,
-  "duration": 1.032125,
+  "start": 65.35308333333333,
+  "duration": 1.049,
   "cast": [
    "ff_siwis",
    "zf_xiaoni",
@@ -591,8 +591,8 @@ const voiceCues = [
  },
  {
   "line": "槍騎、前へ！",
-  "start": 62.468583333333335,
-  "duration": 1.263625,
+  "start": 66.60208333333334,
+  "duration": 1.8474166666666667,
   "cast": [
    "af_nicole",
    "bf_lily",
@@ -601,8 +601,8 @@ const voiceCues = [
  },
  {
   "line": "拳を重ねて！",
-  "start": 63.932208333333335,
-  "duration": 1.2100416666666667,
+  "start": 68.6495,
+  "duration": 1.2419166666666666,
   "cast": [
    "af_bella",
    "ef_dora",
@@ -611,8 +611,8 @@ const voiceCues = [
  },
  {
   "line": "弦を引け！",
-  "start": 65.34225,
-  "duration": 1.0951666666666666,
+  "start": 70.09141666666666,
+  "duration": 1.0962083333333332,
   "cast": [
    "bf_alice",
    "hf_alpha",
@@ -621,8 +621,8 @@ const voiceCues = [
  },
  {
   "line": "二本で決める！",
-  "start": 66.63741666666667,
-  "duration": 1.1677916666666666,
+  "start": 71.387625,
+  "duration": 1.2255833333333332,
   "cast": [
    "hf_alpha",
    "jf_tebukuro",
@@ -631,8 +631,8 @@ const voiceCues = [
  },
  {
   "line": "照準よし！",
-  "start": 68.00520833333333,
-  "duration": 1.1704166666666667,
+  "start": 72.81320833333334,
+  "duration": 1.1410833333333332,
   "cast": [
    "bf_lily",
    "if_sara",
@@ -641,8 +641,8 @@ const voiceCues = [
  },
  {
   "line": "風を追って！",
-  "start": 69.375625,
-  "duration": 0.8984583333333334,
+  "start": 74.15429166666667,
+  "duration": 0.9347083333333334,
   "cast": [
    "jf_tebukuro",
    "zf_xiaoni",
@@ -651,8 +651,8 @@ const voiceCues = [
  },
  {
   "line": "祈りを槍に。",
-  "start": 70.47408333333334,
-  "duration": 1.0369166666666667,
+  "start": 75.289,
+  "duration": 1.1359166666666667,
   "cast": [
    "jf_nezumi",
    "zf_xiaoni",
@@ -661,8 +661,8 @@ const voiceCues = [
  },
  {
   "line": "影を縫え！",
-  "start": 71.711,
-  "duration": 1.0296666666666667,
+  "start": 76.62491666666666,
+  "duration": 1.0090833333333333,
   "cast": [
    "bf_alice",
    "zf_xiaobei",
@@ -671,8 +671,8 @@ const voiceCues = [
  },
  {
   "line": "蛟よ、来て！",
-  "start": 72.94066666666667,
-  "duration": 1.3202916666666666,
+  "start": 77.834,
+  "duration": 1.831875,
   "cast": [
    "af_sarah",
    "bf_lily",
@@ -681,8 +681,8 @@ const voiceCues = [
  },
  {
   "line": "地を揺らせ！",
-  "start": 74.46095833333334,
-  "duration": 0.8396666666666667,
+  "start": 79.865875,
+  "duration": 0.863125,
   "cast": [
    "af_kore",
    "jf_tebukuro",
@@ -691,8 +691,8 @@ const voiceCues = [
  },
  {
   "line": "雲を越えて！",
-  "start": 75.500625,
-  "duration": 1.1106666666666667,
+  "start": 80.929,
+  "duration": 1.1022916666666667,
   "cast": [
    "bf_emma",
    "zf_xiaobei",
@@ -701,8 +701,8 @@ const voiceCues = [
  },
  {
   "line": "燕のように！",
-  "start": 76.81129166666666,
-  "duration": 0.8185416666666666,
+  "start": 82.23129166666666,
+  "duration": 0.860625,
   "cast": [
    "af_sarah",
    "jf_gongitsune",
@@ -711,8 +711,8 @@ const voiceCues = [
  },
  {
   "line": "走り撃ち！",
-  "start": 77.82983333333334,
-  "duration": 1.0355,
+  "start": 83.29191666666667,
+  "duration": 0.9960416666666667,
   "cast": [
    "af_sky",
    "jf_tebukuro",
@@ -721,8 +721,8 @@ const voiceCues = [
  },
  {
   "line": "朝陽の加護を。",
-  "start": 79.06533333333333,
-  "duration": 1.131625,
+  "start": 84.48795833333334,
+  "duration": 1.2715416666666666,
   "cast": [
    "if_sara",
    "zf_xiaoxiao",
@@ -731,8 +731,8 @@ const voiceCues = [
  },
  {
   "line": "夜道は得意よ。",
-  "start": 80.39695833333333,
-  "duration": 1.32775,
+  "start": 85.9595,
+  "duration": 1.4052083333333334,
   "cast": [
    "af_aoede",
    "bf_lily",
@@ -741,8 +741,8 @@ const voiceCues = [
  },
  {
   "line": "炎をまとえ！",
-  "start": 81.92470833333333,
-  "duration": 1.1379583333333334,
+  "start": 87.56470833333333,
+  "duration": 1.1732083333333334,
   "cast": [
    "if_sara",
    "zf_xiaobei",
@@ -751,8 +751,8 @@ const voiceCues = [
  },
  {
   "line": "並んで走ろう！",
-  "start": 83.26266666666666,
-  "duration": 1.2512083333333333,
+  "start": 88.93791666666667,
+  "duration": 1.1629166666666666,
   "cast": [
    "af_heart",
    "bf_lily",
@@ -761,8 +761,8 @@ const voiceCues = [
  },
  {
   "line": "車輪よ、唸れ！",
-  "start": 84.713875,
-  "duration": 1.025125,
+  "start": 90.30083333333333,
+  "duration": 1.633875,
   "cast": [
    "hf_beta",
    "jf_nezumi",
@@ -771,8 +771,8 @@ const voiceCues = [
  },
  {
   "line": "関を破る！",
-  "start": 85.939,
-  "duration": 1.1832083333333334,
+  "start": 92.13470833333334,
+  "duration": 1.125875,
   "cast": [
    "af_river",
    "jf_gongitsune",
@@ -781,8 +781,8 @@ const voiceCues = [
  },
  {
   "line": "竜の背へ！",
-  "start": 87.32220833333334,
-  "duration": 0.8782916666666667,
+  "start": 93.46058333333333,
+  "duration": 0.8962916666666667,
   "cast": [
    "af_heart",
    "zf_xiaobei",
@@ -791,8 +791,8 @@ const voiceCues = [
  },
  {
   "line": "空を駆けよう！",
-  "start": 88.4005,
-  "duration": 1.0782083333333334,
+  "start": 94.556875,
+  "duration": 1.0534583333333334,
   "cast": [
    "af_nicole",
    "zf_xiaoni",
@@ -801,8 +801,8 @@ const voiceCues = [
  },
  {
   "line": "拳で射抜く！",
-  "start": 89.67870833333333,
-  "duration": 1.3501666666666667,
+  "start": 95.81033333333333,
+  "duration": 1.3242916666666666,
   "cast": [
    "af_nova",
    "hf_beta",
@@ -811,8 +811,8 @@ const voiceCues = [
  },
  {
   "line": "風切り一閃！",
-  "start": 91.228875,
-  "duration": 1.3535833333333334,
+  "start": 97.334625,
+  "duration": 1.29275,
   "cast": [
    "af_jessica",
    "af_sky",
@@ -821,8 +821,8 @@ const voiceCues = [
  },
  {
   "line": "連射、開始！",
-  "start": 92.78245833333334,
-  "duration": 1.1179583333333334,
+  "start": 98.827375,
+  "duration": 1.7281666666666666,
   "cast": [
    "if_sara",
    "jf_gongitsune",
@@ -831,8 +831,8 @@ const voiceCues = [
  },
  {
   "line": "脈を診せて。",
-  "start": 94.10041666666666,
-  "duration": 1.261875,
+  "start": 100.75554166666667,
+  "duration": 1.329625,
   "cast": [
    "af_jessica",
    "jf_alpha",
@@ -841,8 +841,8 @@ const voiceCues = [
  },
  {
   "line": "火花よ、踊れ！",
-  "start": 95.56229166666667,
-  "duration": 0.9861666666666666,
+  "start": 102.28516666666667,
+  "duration": 1.56225,
   "cast": [
    "af_aoede",
    "af_sarah",
@@ -851,8 +851,8 @@ const voiceCues = [
  },
  {
   "line": "虎よ、共に！",
-  "start": 96.74845833333333,
-  "duration": 1.0909583333333333,
+  "start": 104.04741666666666,
+  "duration": 1.6684166666666667,
   "cast": [
    "af_nova",
    "jf_nezumi",
@@ -861,8 +861,8 @@ const voiceCues = [
  },
  {
   "line": "山をも砕く！",
-  "start": 98.03941666666667,
-  "duration": 1.1290833333333334,
+  "start": 105.91583333333334,
+  "duration": 1.071125,
   "cast": [
    "af_bella",
    "af_sky",
@@ -871,8 +871,8 @@ const voiceCues = [
  },
  {
   "line": "爪を見せて！",
-  "start": 99.3685,
-  "duration": 1.1684166666666667,
+  "start": 107.18695833333334,
+  "duration": 1.2007916666666667,
   "cast": [
    "bf_emma",
    "jf_gongitsune",
@@ -881,8 +881,8 @@ const voiceCues = [
  },
  {
   "line": "羽ばたくよ！",
-  "start": 100.73691666666667,
-  "duration": 0.9609166666666666,
+  "start": 108.58775,
+  "duration": 1.0041666666666667,
   "cast": [
    "ef_dora",
    "zf_xiaoyi",
@@ -891,8 +891,8 @@ const voiceCues = [
  },
  {
   "line": "二の矢、続け！",
-  "start": 101.89783333333334,
-  "duration": 1.082625,
+  "start": 109.79191666666667,
+  "duration": 1.5980833333333333,
   "cast": [
    "af_sarah",
    "if_sara",
@@ -901,8 +901,8 @@ const voiceCues = [
  },
  {
   "line": "影よ、止まれ！",
-  "start": 103.18045833333333,
-  "duration": 1.1290416666666667,
+  "start": 111.59,
+  "duration": 1.5601666666666667,
   "cast": [
    "af_aoede",
    "bf_alice",
@@ -911,8 +911,8 @@ const voiceCues = [
  },
  {
   "line": "虹を放つ！",
-  "start": 104.5095,
-  "duration": 1.1790416666666668,
+  "start": 113.35016666666667,
+  "duration": 1.1624166666666667,
   "cast": [
    "af_sky",
    "hf_beta",
@@ -921,8 +921,8 @@ const voiceCues = [
  },
  {
   "line": "鷹よ、探して！",
-  "start": 105.88854166666667,
-  "duration": 1.4210833333333333,
+  "start": 114.71258333333333,
+  "duration": 1.9764166666666667,
   "cast": [
    "af_alloy",
    "hf_alpha",
@@ -931,8 +931,8 @@ const voiceCues = [
  },
  {
   "line": "城壁を狙え！",
-  "start": 107.509625,
-  "duration": 1.12525,
+  "start": 116.889,
+  "duration": 1.1794166666666666,
   "cast": [
    "ff_siwis",
    "if_sara",
@@ -941,8 +941,8 @@ const voiceCues = [
  },
  {
   "line": "竜と射る！",
-  "start": 108.834875,
-  "duration": 0.80875,
+  "start": 118.26841666666667,
+  "duration": 0.8975833333333333,
   "cast": [
    "af_heart",
    "af_jessica",
@@ -951,8 +951,8 @@ const voiceCues = [
  },
  {
   "line": "羽根の矢よ！",
-  "start": 109.843625,
-  "duration": 1.1628333333333334,
+  "start": 119.366,
+  "duration": 1.11225,
   "cast": [
    "af_river",
    "zf_xiaobei",
@@ -961,8 +961,8 @@ const voiceCues = [
  },
  {
   "line": "引き金よし！",
-  "start": 111.20645833333333,
-  "duration": 1.206125,
+  "start": 120.67825,
+  "duration": 1.212875,
   "cast": [
    "af_sky",
    "if_sara",
@@ -971,8 +971,8 @@ const voiceCues = [
  },
  {
   "line": "振り向きざまに！",
-  "start": 112.61258333333333,
-  "duration": 1.235875,
+  "start": 122.091125,
+  "duration": 1.2203333333333333,
   "cast": [
    "hf_beta",
    "jf_alpha",
@@ -981,8 +981,8 @@ const voiceCues = [
  },
  {
   "line": "恵みの雨を。",
-  "start": 114.04845833333333,
-  "duration": 1.13125,
+  "start": 123.51145833333334,
+  "duration": 1.1944583333333334,
   "cast": [
    "af_sky",
    "ff_siwis",
@@ -991,8 +991,8 @@ const voiceCues = [
  },
  {
   "line": "棘よ、刺され！",
-  "start": 115.37970833333334,
-  "duration": 1.1167083333333334,
+  "start": 124.90591666666667,
+  "duration": 1.7388333333333332,
   "cast": [
    "af_nicole",
    "jf_alpha",
@@ -1001,8 +1001,8 @@ const voiceCues = [
  },
  {
   "line": "氷の槍よ！",
-  "start": 116.69641666666666,
-  "duration": 1.159125,
+  "start": 126.84475,
+  "duration": 1.158125,
   "cast": [
    "bf_alice",
    "zf_xiaoxiao",
@@ -1011,8 +1011,8 @@ const voiceCues = [
  },
  {
   "line": "雷光、発射！",
-  "start": 118.05554166666667,
-  "duration": 1.0220416666666667,
+  "start": 128.202875,
+  "duration": 1.41525,
   "cast": [
    "ef_dora",
    "jf_alpha",
@@ -1021,8 +1021,8 @@ const voiceCues = [
  },
  {
   "line": "鉄を投げる！",
-  "start": 119.27758333333334,
-  "duration": 0.76025,
+  "start": 129.818125,
+  "duration": 0.8581666666666666,
   "cast": [
    "af_bella",
    "zf_xiaoyi",
@@ -1031,8 +1031,8 @@ const voiceCues = [
  },
  {
   "line": "緋槍、投擲！",
-  "start": 120.23783333333333,
-  "duration": 1.4499583333333332,
+  "start": 130.87629166666667,
+  "duration": 1.9332916666666666,
   "cast": [
    "bf_lily",
    "jf_gongitsune",
@@ -1041,8 +1041,8 @@ const voiceCues = [
  },
  {
   "line": "星を追え！",
-  "start": 121.88779166666667,
-  "duration": 0.9349166666666666,
+  "start": 133.00958333333332,
+  "duration": 0.9798333333333333,
   "cast": [
    "af_jessica",
    "af_sarah",
@@ -1051,8 +1051,8 @@ const voiceCues = [
  },
  {
   "line": "光の矢を。",
-  "start": 123.02270833333333,
-  "duration": 1.1700833333333334,
+  "start": 134.18941666666666,
+  "duration": 1.2313333333333334,
   "cast": [
    "af_alloy",
    "jf_alpha",
@@ -1061,8 +1061,8 @@ const voiceCues = [
  },
  {
   "line": "精霊、援護を！",
-  "start": 124.39279166666667,
-  "duration": 1.2005833333333333,
+  "start": 135.62075,
+  "duration": 1.64725,
   "cast": [
    "hf_alpha",
    "pf_dora",
@@ -1071,8 +1071,8 @@ const voiceCues = [
  },
  {
   "line": "門ごと抜く！",
-  "start": 125.793375,
-  "duration": 1.053375,
+  "start": 137.468,
+  "duration": 1.0854583333333334,
   "cast": [
    "af_kore",
    "bf_isabella",
@@ -1081,8 +1081,8 @@ const voiceCues = [
  },
  {
   "line": "竜炎を撃つ！",
-  "start": 127.04675,
-  "duration": 0.9612083333333333,
+  "start": 138.75345833333333,
+  "duration": 1.0354166666666667,
   "cast": [
    "af_kore",
    "af_nicole",
@@ -1091,8 +1091,8 @@ const voiceCues = [
  },
  {
   "line": "翼を広げて！",
-  "start": 128.20795833333332,
-  "duration": 1.3494583333333334,
+  "start": 139.988875,
+  "duration": 1.3705416666666668,
   "cast": [
    "bf_emma",
    "zf_xiaoxiao",
@@ -1101,8 +1101,8 @@ const voiceCues = [
  },
  {
   "line": "白鹿の導きを。",
-  "start": 129.75741666666667,
-  "duration": 1.6663333333333334,
+  "start": 141.55941666666666,
+  "duration": 1.8110833333333334,
   "cast": [
    "af_jessica",
    "bf_emma",
@@ -1111,8 +1111,8 @@ const voiceCues = [
  },
  {
   "line": "夜を渡る！",
-  "start": 131.62375,
-  "duration": 0.9849166666666667,
+  "start": 143.5705,
+  "duration": 1.0039166666666666,
   "cast": [
    "ef_dora",
    "ff_siwis",
@@ -1121,8 +1121,8 @@ const voiceCues = [
  },
  {
   "line": "虹の軌跡よ！",
-  "start": 132.80866666666665,
-  "duration": 1.4169166666666666,
+  "start": 144.77441666666667,
+  "duration": 1.4052083333333334,
   "cast": [
    "bf_isabella",
    "hf_beta",
@@ -1131,8 +1131,8 @@ const voiceCues = [
  },
  {
   "line": "壁を崩せ！",
-  "start": 134.42558333333332,
-  "duration": 0.970625,
+  "start": 146.379625,
+  "duration": 1.019875,
   "cast": [
    "af_aoede",
    "ff_siwis",
@@ -1141,8 +1141,8 @@ const voiceCues = [
  },
  {
   "line": "蒼天へ！",
-  "start": 135.59620833333332,
-  "duration": 0.699125,
+  "start": 147.5995,
+  "duration": 0.7864166666666667,
   "cast": [
    "af_kore",
    "zf_xiaoni",
@@ -1151,8 +1151,8 @@ const voiceCues = [
  },
  {
   "line": "霞に隠れて。",
-  "start": 136.49533333333332,
-  "duration": 1.270625,
+  "start": 148.58591666666666,
+  "duration": 1.387375,
   "cast": [
    "af_kore",
    "jf_alpha",
@@ -1161,8 +1161,8 @@ const voiceCues = [
  },
  {
   "line": "白沢よ、癒して。",
-  "start": 137.96595833333333,
-  "duration": 1.4442916666666668,
+  "start": 150.17329166666667,
+  "duration": 2.1304583333333333,
   "cast": [
    "af_alloy",
    "af_sarah",
@@ -1171,8 +1171,8 @@ const voiceCues = [
  },
  {
   "line": "聖石に祈りを。",
-  "start": 139.61025,
-  "duration": 1.4587083333333333,
+  "start": 152.50375,
+  "duration": 1.5445833333333334,
   "cast": [
    "af_jessica",
    "jf_nezumi",
@@ -1181,8 +1181,8 @@ const voiceCues = [
  },
  {
   "line": "鐘よ、鳴れ！",
-  "start": 141.26895833333333,
-  "duration": 0.975375,
+  "start": 154.24833333333333,
+  "duration": 1.6155,
   "cast": [
    "bf_isabella",
    "zf_xiaobei",
@@ -1191,8 +1191,8 @@ const voiceCues = [
  },
  {
   "line": "白竜の息吹を。",
-  "start": 142.44433333333333,
-  "duration": 1.2630416666666666,
+  "start": 156.06383333333332,
+  "duration": 1.4355416666666667,
   "cast": [
    "af_nicole",
    "jf_tebukuro",
@@ -1201,8 +1201,8 @@ const voiceCues = [
  },
  {
   "line": "夜明けの光を。",
-  "start": 143.907375,
-  "duration": 1.21075,
+  "start": 157.699375,
+  "duration": 1.3429166666666668,
   "cast": [
    "af_kore",
    "hf_beta",
@@ -1211,8 +1211,8 @@ const voiceCues = [
  },
  {
   "line": "月を覆え！",
-  "start": 145.318125,
-  "duration": 1.00375,
+  "start": 159.24229166666666,
+  "duration": 1.0402083333333334,
   "cast": [
    "bf_alice",
    "ff_siwis",
@@ -1221,8 +1221,8 @@ const voiceCues = [
  },
  {
   "line": "影よ、形を！",
-  "start": 146.521875,
-  "duration": 1.2452916666666667,
+  "start": 160.4825,
+  "duration": 1.7500416666666667,
   "cast": [
    "bf_emma",
    "ff_siwis",
@@ -1231,8 +1231,8 @@ const voiceCues = [
  },
  {
   "line": "冥火を降らせ！",
-  "start": 147.96716666666666,
-  "duration": 1.3137916666666667,
+  "start": 162.43254166666668,
+  "duration": 1.2478333333333333,
   "cast": [
    "bf_lily",
    "ef_dora",
@@ -1241,8 +1241,8 @@ const voiceCues = [
  },
  {
   "line": "封を砕こう。",
-  "start": 149.48095833333332,
-  "duration": 1.29675,
+  "start": 163.880375,
+  "duration": 1.3170416666666667,
   "cast": [
    "af_alloy",
    "bf_alice",
@@ -1251,8 +1251,8 @@ const voiceCues = [
  },
  {
   "line": "黒竜、目覚めて！",
-  "start": 150.97770833333334,
-  "duration": 1.5297083333333332,
+  "start": 165.39741666666666,
+  "duration": 1.98025,
   "cast": [
    "hf_alpha",
    "zf_xiaobei",
@@ -1261,8 +1261,8 @@ const voiceCues = [
  },
  {
   "line": "夕闇に舞え！",
-  "start": 152.70741666666666,
-  "duration": 1.0219583333333333,
+  "start": 167.57766666666666,
+  "duration": 1.03225,
   "cast": [
    "af_aoede",
    "ef_dora",
@@ -1271,8 +1271,8 @@ const voiceCues = [
  },
  {
   "line": "四象よ、応えて！",
-  "start": 153.929375,
-  "duration": 1.2602916666666666,
+  "start": 168.80991666666668,
+  "duration": 1.8484583333333333,
   "cast": [
    "jf_alpha",
    "zf_xiaoni",
@@ -1281,8 +1281,8 @@ const voiceCues = [
  },
  {
   "line": "火の雨よ！",
-  "start": 155.38966666666667,
-  "duration": 0.8430416666666667,
+  "start": 170.858375,
+  "duration": 0.8790833333333333,
   "cast": [
    "af_kore",
    "jf_gongitsune",
@@ -1291,8 +1291,8 @@ const voiceCues = [
  },
  {
   "line": "鉄よ、溶けろ！",
-  "start": 156.43270833333332,
-  "duration": 1.0465833333333334,
+  "start": 171.93745833333332,
+  "duration": 1.2414583333333333,
   "cast": [
    "ef_dora",
    "zf_xiaoni",
@@ -1301,8 +1301,8 @@ const voiceCues = [
  },
  {
   "line": "結晶よ、輝け！",
-  "start": 157.67929166666667,
-  "duration": 1.307,
+  "start": 173.37891666666667,
+  "duration": 1.7990416666666667,
   "cast": [
    "af_kore",
    "af_river",
@@ -1311,8 +1311,8 @@ const voiceCues = [
  },
  {
   "line": "傀儡、起動！",
-  "start": 159.18629166666668,
-  "duration": 1.1064166666666666,
+  "start": 175.37795833333334,
+  "duration": 1.6069583333333333,
   "cast": [
    "af_kore",
    "af_nova",
@@ -1321,8 +1321,8 @@ const voiceCues = [
  },
  {
   "line": "巨人よ、押して！",
-  "start": 160.49270833333333,
-  "duration": 1.172625,
+  "start": 177.18491666666668,
+  "duration": 1.7774166666666666,
   "cast": [
    "bf_isabella",
    "jf_alpha",
@@ -1331,8 +1331,8 @@ const voiceCues = [
  },
  {
   "line": "機関、全開！",
-  "start": 161.86533333333333,
-  "duration": 1.0341666666666667,
+  "start": 179.16233333333332,
+  "duration": 1.55725,
   "cast": [
    "af_alloy",
    "af_bella",
@@ -1341,8 +1341,8 @@ const voiceCues = [
  },
  {
   "line": "空を割る！",
-  "start": 163.0995,
-  "duration": 0.9457916666666667,
+  "start": 180.91958333333332,
+  "duration": 0.912625,
   "cast": [
    "af_sky",
    "jf_alpha",
@@ -1351,8 +1351,8 @@ const voiceCues = [
  },
  {
   "line": "竜鳳、翔べ！",
-  "start": 164.24529166666667,
-  "duration": 1.1305833333333333,
+  "start": 182.03220833333333,
+  "duration": 1.484,
   "cast": [
    "bf_lily",
    "ff_siwis",
@@ -1361,8 +1361,8 @@ const voiceCues = [
  },
  {
   "line": "追い込め！",
-  "start": 165.575875,
-  "duration": 0.6683333333333333,
+  "start": 183.71620833333333,
+  "duration": 0.7250416666666667,
   "cast": [
    "af_kore",
    "zf_xiaobei",
@@ -1371,8 +1371,8 @@ const voiceCues = [
  },
  {
   "line": "地を砕け！",
-  "start": 166.44420833333334,
-  "duration": 0.9750416666666667,
+  "start": 184.64125,
+  "duration": 1.0260416666666667,
   "cast": [
    "af_nova",
    "zf_xiaoni",
@@ -1381,8 +1381,8 @@ const voiceCues = [
  },
  {
   "line": "矢の雨よ！",
-  "start": 167.61925,
-  "duration": 0.7979166666666667,
+  "start": 185.86729166666666,
+  "duration": 0.8256666666666667,
   "cast": [
    "af_sarah",
    "zf_xiaoni",
@@ -1391,8 +1391,8 @@ const voiceCues = [
  },
  {
   "line": "毒に沈め。",
-  "start": 168.61716666666666,
-  "duration": 1.0145416666666667,
+  "start": 186.89295833333333,
+  "duration": 1.1029583333333333,
   "cast": [
    "af_heart",
    "jf_gongitsune",
@@ -1401,8 +1401,8 @@ const voiceCues = [
  },
  {
   "line": "我が翼に伏せよ！",
-  "start": 169.83170833333332,
-  "duration": 1.5661666666666667,
+  "start": 188.19591666666668,
+  "duration": 1.6260416666666666,
   "cast": [
    "af_nova",
    "af_sky",

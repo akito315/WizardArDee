@@ -5,7 +5,7 @@ const soundStage=(()=>{
   function activate(){
     if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();window.battleAudio=ctx;}
     ctx.resume().catch(()=>{});
-    if(!loading)loading=fetch('art/voices34.mp3').then(r=>r.arrayBuffer()).then(b=>ctx.decodeAudioData(b)).then(b=>bank=b).catch(()=>{loading=null;});
+    if(!loading)loading=fetch('art/voices34.mp3?v=344').then(r=>r.arrayBuffer()).then(b=>ctx.decodeAudioData(b)).then(b=>bank=b).catch(()=>{loading=null;});
     if(profile().sound)tracks[scene].play().catch(()=>{});
   }
   function tone(f,to,len,volume,wave='triangle'){

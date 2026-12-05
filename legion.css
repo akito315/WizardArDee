@@ -80,3 +80,49 @@ header b,#preview,.reserve b{color:#f3d59a}header button,#actions button,.reserv
 .roleTags{display:block;color:#dfc291;font:600 12px system-ui;margin-top:3px}
 .prerequisitePaths{display:flex;flex-wrap:wrap;gap:5px}
 .runeDetail button:not(:disabled){margin:3px 4px 3px 0}
+
+/* Campaign title and the command desk */
+#screen.arcade{justify-content:center;align-items:flex-start;padding:3vh 7vw;background:linear-gradient(90deg,#091820ed 0%,#0d1a26bb 23%,#14213212 62%),url(art/court34.webp) center 40%/cover}
+#screen.arcade .screenHead{padding:0;margin:0 0 4vh}
+#screen.arcade h1{line-height:.98;filter:drop-shadow(1px 3px 1px #130f16);text-shadow:none!important;letter-spacing:-.055em!important}
+#screen.arcade h1 span{display:block;width:fit-content;background:linear-gradient(173deg,#fff4cd 12%,#f9db93 43%,#c9a161 61%,#ffe0a0 81%);background-clip:text;color:transparent;font-size:clamp(42px,min(6.7vw,16vh),95px)}
+#screen.arcade h1 span:first-child{font-size:clamp(22px,6.7vh,44px);letter-spacing:.18em;margin-bottom:1vh}
+#screen.arcade .screenHead>button{position:absolute;right:4vw;top:4vh;border:0;border-bottom:1px solid #b9a376;background:#121d24bf;color:#f4e4bc}
+#screen.arcade .panelBody{display:flex;flex-direction:column;width:min(36vw,350px);gap:0}
+#screen.arcade .panelBody button{display:flex;flex-direction:row;align-items:center;justify-content:space-between;min-height:36px;height:clamp(40px,11vh,65px);padding:0 15px!important;border:0!important;border-bottom:1px solid #cfb77e52!important;border-radius:0;background:linear-gradient(90deg,#0e1b24ac,transparent);color:#fff2d2;box-shadow:none;text-shadow:0 1px 2px #12131a;font-size:clamp(16px,5vh,26px)!important;letter-spacing:.09em}
+#screen.arcade .panelBody button:first-child{background:linear-gradient(100deg,#ffe2a4,#c8a168);color:#332319;text-shadow:none;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+#screen.arcade small{color:inherit;opacity:.82;letter-spacing:0;font-size:12px;margin:0}
+#app{background:#101b21;padding-inline:max(4px,env(safe-area-inset-left));gap:2px}
+#app header{justify-content:flex-start;gap:clamp(6px,1.3vw,20px);background:linear-gradient(100deg,#152b31,#101922);border:0;border-bottom:1px solid #8d7958;border-radius:0}
+#mission{font-family:var(--display);color:#ffdea3}
+header .stat{color:#c7c4b6}header .stat strong{color:#fff2d8;font-variant-numeric:tabular-nums}
+#app header button{background:transparent;border:0;border-left:1px solid #a6a48a4f;border-radius:0;padding:3px 8px}
+#app header #pause{margin-left:auto}
+#app footer{background:linear-gradient(100deg,#1b3033 0%,#142427 55%,#101a21);border:0;border-top:1px solid #a99065;border-radius:0;grid-template-columns:minmax(0,1fr) clamp(70px,10vw,132px) clamp(100px,14vw,175px);align-items:stretch;gap:10px}
+#preview{font-size:clamp(10px,1.3vw,14px);color:#e0d2ad;font-weight:500}
+#cards .hand{align-items:center}
+#slots button{background:#0c1a20;color:#beaa80;border:1px dashed #a99874}
+#actions #play{border-radius:2px;background:linear-gradient(105deg,#ffe2ab,#d9b573);font-family:var(--display);letter-spacing:.16em}
+#actions #clear,#actions #hint{border:0;background:transparent;color:#d1c6b3}
+.moraleRail{background:#384547;height:3px}
+#screen:not(.arcade) .screenHead{border-bottom:1px solid #b7a07670}
+#screen:has(.runeLayout),#screen:has(.gallery){padding:3vh 4vw}
+#screen:has(.runeLayout)>p,#screen:has(.gallery)>p{margin:4px 0 9px;font-size:13px;font-variant-numeric:tabular-nums}
+.runeViewport,.runeDetail{background:#0b1b24e8;border-color:#93866962}
+.runeTabs{gap:2px}.runeTabs button{border:0!important;border-radius:0;background:#13242bbb!important}
+.runeTabs button[aria-pressed=true]{color:#ffe3a3!important;background:#36413c!important}
+.runeLayout{height:calc(100dvh - 105px);gap:8px}
+.runeList{gap:0}
+#screen .runeList button{display:flex;align-items:center;gap:8px;background:transparent;border:0;border-bottom:1px solid #8c806648;border-radius:0;padding:5px 9px;color:#f0e4ce;font-size:14px!important}
+#screen .runeList button.equipped{background:#344741;outline:0;box-shadow:inset 3px 0 #eac987}
+.runeList button small{margin-left:auto;color:#bdac8f;font-size:11px}
+.runeDetail{padding:12px 16px}.runeDetail h2{color:#ffe3ae}
+#screen .galleryList button{border:0;border-bottom:1px solid #92856965;background:#102029e0;border-radius:0}
+.gallery>div:first-child{background:radial-gradient(ellipse at 50% 25%,#ac91512e,#10212ac4 70%);padding:10px;color:#f2dfb6}
+@media(max-height:500px){#screen:has(.runeLayout) h1,#screen:has(.gallery) h1{font-size:25px}#app{grid-template-rows:30px minmax(0,1fr) clamp(85px,25vh,102px)}}
+.runeList .motionPortrait.still{margin:0;flex:none}.runeList .portrait{flex:none}
+#app footer{grid-template-columns:clamp(100px,15vw,180px) minmax(0,1fr) clamp(62px,9vw,132px) clamp(90px,13vw,175px);gap:6px}
+footer #flags{position:static;display:flex;flex-direction:row;align-items:center;align-self:center;justify-content:space-evenly;width:100%;height:auto;border-right:1px solid #b8ae8559}
+footer #flags button,footer #flags button[aria-pressed=true]{width:33%;min-width:0;height:clamp(38px,12vh,65px)}
+#flags #air{--banner:url(art/sky-lantern.webp);--still:url(art/sky-lantern-still.webp)}
+#app:has(#fieldbox.paused) #flags .flagMark{background-image:var(--still);animation-play-state:paused}

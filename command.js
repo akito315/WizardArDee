@@ -28,8 +28,17 @@ function settle(){if(g.practice)return '練習戰 · 不計軍團經驗';const p
 function button(label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;return b}
 function shell(title,subtitle='',back=null){const screen=$('screen');screen.hidden=false;screen.className='panelScreen';screen.scrollTop=0;screen.replaceChildren();const head=document.createElement('div');head.className='screenHead';const h=document.createElement('h1');h.textContent=title;head.append(h);if(back)head.append(button('返回',back));screen.append(head);if(subtitle){const p=document.createElement('p');p.textContent=subtitle;screen.append(p)}const body=document.createElement('div');body.className='panelBody';screen.append(body);return body}
 function titleScreen(){g.mode='title';const p=profile(),b=shell('少女唔鋤鋤大DEE');$('screen').className='arcade';
+ const heading=$('screen').querySelector('h1');
+ heading.replaceChildren();
+ for(const text of ['少女唔','鋤鋤大DEE']){
+   const line=document.createElement('span');line.textContent=text;heading.append(line);
+ }
  const actions=[()=>launch(false),()=>runeBoard(),()=>gallery(titleScreen)];
- ['出陣','軍團符文','武將圖鑑'].forEach((n,i)=>{const k=button(n,actions[i]);k.style.backgroundImage='linear-gradient(0deg,#0b1022ed,transparent 58%),url(menu'+i+'.webp)';const small=document.createElement('small');small.textContent=['九關戰役','Lv.'+p.level+'　'+p.ap+' AP','136 位女將'][i];k.append(small);b.append(k)});
+ ['出陣','軍團符文','武將圖鑑'].forEach((name,i)=>{
+   const entry=button(name,actions[i]),meta=document.createElement('small');
+   meta.textContent=['九關戰役','Lv.'+p.level+'　'+p.ap+' AP','136 位女將'][i];
+   entry.append(meta);b.append(entry);
+ });
  $('screen').querySelector('.screenHead').append(button('⚙ 設定',settings))}
 function launch(practice){reset();const p=profile();g.practice=practice;g.basics=p.basics;g.recipes=p.recipes;g.runId=crypto.randomUUID();g.talents=practice?[]:p.equipped.slice();g.interval=practice?1.5:2;g.charge=5;g.speed=p.speed;$('speed').textContent=g.speed+'×';$('hint').hidden=!p.hint;beginWave();$('screen').hidden=true;if(practice){[[0,0],[0,1],[1,2],[3,0]].forEach(([s,k])=>make(s,k,3))}ui()}
 function talents(){const p=profile(),b=shell('軍團天賦','軍團 Lv.'+p.level+'　　'+p.xp+' / '+threshold(p.level)+' EXP　　可用 '+p.ap+' AP　　已裝備 '+p.equipped.length+'/2',titleScreen);b.className='talentBoard';talentList.forEach(([s,n,desc],i)=>{let unlocked=p.owned.includes(i),on=p.equipped.includes(i);let node=button(s+' · '+n+'\n'+desc+'\n'+(on?'已裝備 · 點擊卸下':unlocked?'裝備':'解鎖 · 1 AP'),()=>{const q=profile();if(!q.owned.includes(i)){if(q.ap<1)return;q.ap--;q.owned.push(i);if(q.equipped.length<2)q.equipped.push(i)}else if(q.equipped.includes(i))q.equipped=q.equipped.filter(v=>v!==i);else if(q.equipped.length<2)q.equipped.push(i);persist(q);talents()});node.style.backgroundImage='url(crest'+i+'.webp)';node.className=on?'equipped':'';node.disabled=(!unlocked&&!p.ap)||(unlocked&&!on&&p.equipped.length===2);b.append(node)})}

@@ -36,10 +36,12 @@ function runeBoard(tab='星盤',selected=0,suit=0,role='全部',trail=[]){
    const el=button(label,onClick);el.setAttribute('aria-pressed',String(pressed));nav.append(el);return el;
  }
  function chooseTab(name){
-   const first=name==='基礎兵'?4*suit:name==='進階兵'?-1:suit;
-   option(name,tab===name,()=>runeBoard(name,first,suit));
+   const targetSuit=name==='進階兵'?-1:Math.max(0,suit);
+   const first=name==='基礎兵'?4*targetSuit:name==='進階兵'?-1:targetSuit;
+   option(name,tab===name,()=>runeBoard(name,first,targetSuit));
  }
  chooseTab('星盤');chooseTab('基礎兵');
+ if(tab==='進階兵')option('全花色',suit===-1,()=>runeBoard(tab,-1,-1,role));
  for(let i=0;i<4;i++){
    const first=tab==='星盤'?i:tab==='基礎兵'?i*4:-1;
    option(S[i],suit===i,()=>runeBoard(tab,first,i,role)).classList.toggle('redSuit',i<2);
@@ -60,6 +62,7 @@ function runeBoard(tab='星盤',selected=0,suit=0,role='全部',trail=[]){
  const equipped=q.equipped.includes(i),equipMode=tab==='星盤'&&known;
  const btn=button(equipMode?(equipped?'卸下天賦':q.equipped.length>=2?'先卸下一項天賦':'裝備天賦'):known?(tab==='基礎兵'&&freeBasics.includes(i)?'初始開放':'已解鎖'):!eligible?'需要前置符文':'解鎖　'+cost+' AP',action);
  btn.disabled=equipMode?!equipped&&q.equipped.length>=2:known||!eligible||q.ap<cost;
+ if(!known&&eligible&&q.ap<cost)meta.textContent+='　｜　尚欠 '+(cost-q.ap)+' AP，戰役結算升級可獲 AP。';
  if(tab==='星盤')head.prepend(runeIcon(i));
  card.append(head,desc,meta);
  const here=[tab,i,suit,role];
@@ -93,9 +96,20 @@ function runeBoard(tab='星盤',selected=0,suit=0,role='全部',trail=[]){
  coords.forEach(([x,y],i)=>{let n=button(starNames[i],()=>detail(i));n.prepend(runeIcon(i));n.title=starText[i];n.setAttribute('aria-label',starNames[i]);n.value=i;n.style.left=x+'px';n.style.top=y+'px';if(p.owned.includes(i))n.className='lit';field.append(n)});
  requestAnimationFrame(()=>{pane.scrollLeft=coords[selected][0]-pane.clientWidth/2;pane.scrollTop=coords[selected][1]-pane.clientHeight/2})
  }else{
- field.className='runeList';const basic=tab==='基礎兵';const ids=basic?[0,1,2,3].map(k=>suit*4+k):ADV.map((a,i)=>a[2]===suit&&(role==='全部'||advancedRoles(i).includes(role))?i:-1).filter(i=>i>=0);
+ field.className='runeList';const basic=tab==='基礎兵';const ids=basic?[0,1,2,3].map(k=>suit*4+k):ADV.map((a,i)=>(suit===-1||recipeMaterials(i).some(id=>(id>>2)===suit))&&(role==='全部'||advancedRoles(i).includes(role))?i:-1).filter(i=>i>=0);
+ if(!basic){
+   const canBuy=i=>!p.recipes.includes(i)&&readyRecipe(i,p);
+   ids.sort((a,b)=>Number(canBuy(b))-Number(canBuy(a))||a-b);
+   b.previousElementSibling.textContent='已學 '+p.recipes.length+' / '+ADV.length+'　｜　顯示 '+ids.length+' 款　｜　'+p.ap+' AP';
+ }
  if(!ids.length){field.textContent='呢個花色暫時冇'+role+'進階兵';card.hidden=true;return}
- if(!ids.includes(selected))selected=ids[0];ids.forEach(i=>{let known=(basic?p.basics:p.recipes).includes(i),desc=basic?baseSkills[i]:ADV[i][5],n=button((basic?N.flat()[i]:ADV[i][0])+'　'+(basic&&freeBasics.includes(i)?'初始開放':known?'已解鎖':'未解鎖')+'\n'+desc,()=>detail(i));n.prepend(portrait(basic?i:i+16));n.value=i;field.append(n)})}
+ if(!ids.includes(selected))selected=ids[0];ids.forEach(i=>{
+   const known=(basic?p.basics:p.recipes).includes(i);
+   const n=button(basic?N.flat()[i]:ADV[i][0],()=>detail(i));
+   const status=document.createElement('small');
+   status.textContent=basic&&freeBasics.includes(i)?'初始開放':known?'已解鎖':basic?'1 AP':readyRecipe(i,p)?'2 AP':'欠前置';
+   n.prepend(portrait(basic?i:i+16));n.append(status);n.value=i;field.append(n);
+ })}
  detail(selected)
 }
 const moraleCost={'單張':1,'對子':2,'三條':3,'順子':4,'同花':5,'俘虜':6,'四條':7,'同花順':8};
