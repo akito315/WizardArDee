@@ -73,6 +73,7 @@ async function settle(){
 }
 function button(label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;return b}
 function shell(title,subtitle='',back=null){const screen=$('screen');screen.hidden=false;screen.className='panelScreen';screen.scrollTop=0;screen.replaceChildren();const head=document.createElement('div');head.className='screenHead';const h=document.createElement('h1');h.textContent=title;head.append(h);if(back)head.append(button('返回',back));screen.append(head);if(subtitle){const p=document.createElement('p');p.textContent=subtitle;screen.append(p)}const body=document.createElement('div');body.className='panelBody';screen.append(body);return body}
+let selectedMode=0;
 function titleScreen(){g.mode='title';const p=profile(),b=shell('少女唔鋤鋤大DEE');$('screen').className='arcade';
  const heading=$('screen').querySelector('h1');
  const logo=new Image(1440,617);
@@ -81,11 +82,47 @@ function titleScreen(){g.mode='title';const p=profile(),b=shell('少女唔鋤鋤
  logo.alt=heading.textContent;
  heading.replaceChildren(logo);
  const actions=[()=>runSaves.enter(false),()=>runeBoard(),()=>gallery(titleScreen)];
- ['出陣','軍團符文','武將圖鑑'].forEach((name,i)=>{
-   const entry=button(name,actions[i]),meta=document.createElement('small');
+ b.id='modeDeck';b.setAttribute('aria-label','主選單');
+ const cards=['出陣','軍團符文','武將圖鑑'].map((name,i)=>{
+   const entry=button(name,()=>{if(i===selectedMode)actions[i]();else select(i)}),meta=document.createElement('small');
+   entry.className='modeCard';entry.style.setProperty('--art','url(menu'+i+'.webp)');
    meta.textContent=['九關戰役',saveWarning||('Lv.'+p.level+'　'+p.ap+' AP'),'136 位女將'][i];
    entry.append(meta);b.append(entry);if(i===0)runSaves.label(meta,false);
+   return entry;
  });
+ function select(index){
+   selectedMode=(index+cards.length)%cards.length;
+   cards.forEach((card,i)=>{
+     const offset=(i-selectedMode+cards.length)%cards.length;
+     card.dataset.place=['front','right','left'][offset];
+     card.tabIndex=offset===0?0:-1;
+     card.setAttribute('aria-current',String(offset===0));
+   });
+ }
+ for(const [step,name] of [[-1,'上一個選項'],[1,'下一個選項']]){
+   const arrow=button('',()=>select(selectedMode+step));arrow.className='modeArrow';
+   arrow.dataset.side=step===1?'right':'left';arrow.setAttribute('aria-label',name);b.append(arrow);
+ }
+ select(selectedMode);
+ b.onkeydown=e=>{
+   const step={ArrowLeft:-1,ArrowRight:1}[e.key];
+   if(step){e.preventDefault();select(selectedMode+step);cards[selectedMode].focus()}
+ };
+ let start=null,skipClick=false;
+ b.onpointerdown=e=>{
+   if(!e.isPrimary||e.button!==0)return;
+   skipClick=false;start={id:e.pointerId,x:e.clientX,y:e.clientY};
+ };
+ b.onpointermove=e=>{
+   if(start?.id===e.pointerId&&Math.abs(e.clientX-start.x)>12)b.setPointerCapture(e.pointerId);
+ };
+ b.onpointercancel=()=>{start=null};
+ b.onpointerup=e=>{
+   if(start?.id!==e.pointerId)return;
+   const dx=e.clientX-start.x,dy=e.clientY-start.y;start=null;
+   if(Math.abs(dx)>=35&&Math.abs(dx)>Math.abs(dy)){skipClick=true;select(selectedMode+(dx<0?1:-1))}
+ };
+ b.addEventListener('click',e=>{if(skipClick&&e.detail){skipClick=false;e.stopPropagation();e.preventDefault()}},true);
  $('screen').querySelector('.screenHead').append(button('⚙ 設定',settings))}
 function launch(practice){reset();const p=profile();g.practice=practice;g.basics=p.basics;g.recipes=p.recipes;g.runId=crypto.randomUUID();g.talents=practice?[]:p.equipped.slice();g.interval=practice?1.5:2;g.charge=5;g.speed=p.speed;$('speed').textContent=g.speed+'×';$('hint').hidden=!p.hint;beginWave();$('screen').hidden=true;if(practice){[[0,0],[0,1],[1,2],[3,0]].forEach(([s,k])=>make(s,k,3))}ui()}
 function settings(){const p=profile(),b=shell('設定','',titleScreen);function opt(label,key,val){b.append(button(label,async()=>{if(await updateProfile(now=>{now[key]=val}))settings();else b.append(document.createTextNode(saveWarning))}))}opt('遊戲聲音　'+(p.sound?'開':'關'),'sound',!p.sound);opt('找牌型輔助　'+(p.hint?'開':'關'),'hint',!p.hint);opt('起始戰速　'+p.speed+'×','speed',3-p.speed);const practice=button('融合練習',()=>runSaves.enter(true));b.append(practice);runSaves.label(practice,true);const credit=document.createElement('small');credit.textContent='日語演出　音枝優日、藤堂れんげ、IC、瀬戸ちとせ、アズミ（効果音ラボ）';b.append(credit)}
