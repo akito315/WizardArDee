@@ -86,7 +86,7 @@ function titleScreen(){g.mode='title';const p=profile(),b=shell('少女唔鋤鋤
  const cards=['出陣','軍團符文','武將圖鑑'].map((name,i)=>{
    const entry=button(name,()=>{if(i===selectedMode)actions[i]();else select(i)}),meta=document.createElement('small');
    entry.className='modeCard';entry.style.setProperty('--art','url(menu'+i+'.webp)');
-   meta.textContent=['九關戰役',saveWarning||('Lv.'+p.level+'　'+p.ap+' AP'),'136 位女將'][i];
+   meta.textContent=['第一章 · 20 關',saveWarning||('Lv.'+p.level+'　'+p.ap+' AP'),'136 位女將'][i];
    entry.append(meta);b.append(entry);if(i===0)runSaves.label(meta,false);
    return entry;
  });

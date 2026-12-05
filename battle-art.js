@@ -151,6 +151,7 @@ function drawKillChain(c,count,remaining) {
 const realmAtlas = loadSprite('nine-realms.webp');
 const weatherAtlas = loadSprite('atmosphere.webp');
 function paintRealm(c,w,h,wave,time) {
+  wave=encounter(wave)?.realm??wave;
   if(!realmAtlas.naturalWidth)return;
   const rowH = realmAtlas.height/9;
   const cropWidth=Math.min(realmAtlas.width, rowH*w/h*1.25);
