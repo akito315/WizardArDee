@@ -149,7 +149,7 @@ function stageTick(dt){
      const flyer=enemy(2);flyer.x=fort.x-30;g.enemies.push(flyer);fort.sortieIn+=10;
    }
    if(fort.pulseIn<=0){
-     for(const u of g.units)if(u.hp>0)harm(u,g.wave===11?14:21,fort);
+     for(const u of legionSquads.targets(g.units))if(u.hp>0)harm(u,g.wave===11?14:21,fort);
      fort.pulseIn+=12;fort.lastPulse=g.elapsed;soundStage.tone(260,65,.35,.06);
    }
  }
@@ -175,7 +175,7 @@ function stageTick(dt){
  g.warning={kind:hazard,time:2,at:g.boss?g.boss.x-60:front,altar:altars[g.warningCount++%Math.max(1,altars.length)]};g.pulse=g.wave===15?6:8
  }
  if(g.warning&&(g.warning.time-=dt)<=0){let h=g.warning;g.warning=null;
- if(!h.altar||h.altar.hp>0){g.spellImpact={...h,life:.65};soundStage.tone(h.kind==='毒霧'?660:160,45,.45,.09);let targets=g.units.filter(u=>Math.abs(u.x-h.at)<110&&(h.kind!=='翼掃'||withinAirReach(g.boss,u)));
+ if(!h.altar||h.altar.hp>0){g.spellImpact={...h,life:.65};soundStage.tone(h.kind==='毒霧'?660:160,45,.45,.09);let targets=legionSquads.targets(g.units.filter(u=>Math.abs(u.x-h.at)<110&&(h.kind!=='翼掃'||withinAirReach(g.boss,u))));
  if(h.kind==='毒霧')targets.forEach(u=>{u.bleed=2;u.bleedD=4});if(h.kind==='衝鋒'&&targets.some(u=>u.max>=160)){g.boss.cd=3;pop(g.boss.x,2,'失衡','#ffe695',1.2)}
  else {targets.forEach(u=>{harm(u,36+g.wave*3);if(h.kind==='衝鋒'||h.kind==='翼掃')u.x=Math.max(42,u.x-20)});pop(h.at,2,h.kind,'#ff947e',1)}}
  }

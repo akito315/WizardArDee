@@ -29,7 +29,7 @@ function updateRouteReadout() {
 const tagWidths = new Map();
 function fitTag(group, context, fieldWidth) {
   const solo = group.count === 1;
-  const name = group.sameName ? group.name : group.bossName || (group.enemy ? '敵軍' : '友軍');
+  const name = group.teams>1 && group.sameName ? group.teams+'隊' : group.sameName ? group.name : group.bossName || (group.enemy ? '敵軍' : '友軍');
   const star = group.sameStar && group.star ? ' '+group.star+'★' : '';
   const text = (group.elite && solo ? '✦ ' : '') + name + star + (solo ? '' : ' ×'+group.count);
   let width = tagWidths.get(text);
@@ -47,10 +47,12 @@ function groupUnitTags(sorted, context, fieldWidth) {
   const rows = Array.from({length:6}, () => []);
   for (const [unit, enemy] of sorted) {
     if (unit.hp <= 0 || unit.death) continue;
+    const team=legionSquads.of(unit);
+    if(team&&team.front!==unit)continue;
     const lane = flying(unit) ? 2 : unit.lane;
     const row = rows[lane*2+Number(enemy)];
-    let group = {firstX:unit.x, lastX:unit.x, name:unit.name, star:unit.star||0,
-      sameName:true, sameStar:true, count:1, hp:unit.hp, max:unit.max, enemy,
+    let group = {firstX:unit.x, lastX:unit.x, name:team?'小隊':unit.name, star:unit.star||0,
+      teams:team?1:0, sameName:true, sameStar:true, count:team?.members.length||1, hp:team?team.members.reduce((sum,m)=>sum+m.hp,0):unit.hp, max:team?team.members.reduce((sum,m)=>sum+m.max,0):unit.max, enemy,
       elite:unit.elite, bossName:unit===g.boss ? unit.name : ''};
     fitTag(group,context,fieldWidth);
     while (row.length && row[row.length-1].left+row[row.length-1].width+4 > group.left) {
@@ -60,6 +62,7 @@ function groupUnitTags(sorted, context, fieldWidth) {
       group.sameStar = group.sameStar && prev.sameStar && group.star===prev.star;
       group.bossName ||= prev.bossName;
       group.count += prev.count;
+      group.teams += prev.teams;
       group.hp += prev.hp;
       group.max += prev.max;
       fitTag(group,context,fieldWidth);
