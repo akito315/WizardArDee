@@ -27,12 +27,44 @@ const runSaves=(()=>{
    return structuredClone({format:1,owner,state:g,selected:sel,first,uid});
  }
  const midpointKey='chapter1-after-10';
- async function enter(practice,choice){
-   const slot=key(practice);
+ const replayKey='chapter1-replay';
+ let entering=false;
+ async function campaign(){
+   if(!profile().chapter1Cleared)return enter(false);
+   const b=shell('第一章 · 自由選關','揀關後重新派牌，部隊要重新召喚。上一局嘅增幅會清空，永久符文同已解鎖兵種照用。',titleScreen);
+   const actions=document.createElement('div');actions.className='chapterChoices';b.append(actions);
+   actions.append(button('原戰役存檔',()=>enter(false)));
+   let replay;
+   try{replay=await access(replayKey,'readonly',row=>row&&({id:row.state.runId,wave:row.state.wave}))}
+   catch{b.append(document.createTextNode('未能讀取重玩存檔，請返回再試。'));return}
+   if(!b.isConnected)return;
+   if(replay)actions.append(button('繼續重玩 · 第 '+replay.wave+' 關',()=>enter(false,'resumeReplay')));
+   const list=document.createElement('div');list.className='chapterStages';b.append(list);
+   stages.forEach(([name],i)=>{
+     const wave=i+1;
+     const pick=button(name,()=>{
+       if(replay&&!confirm('由第 '+wave+' 關重新出陣，取代第 '+replay.wave+' 關嘅重玩進度？'))return;
+       enter(false,'newReplay',wave,replay?.id);
+     });
+     const number=document.createElement('strong');number.textContent=String(wave).padStart(2,'0');
+     pick.prepend(number);pick.setAttribute('aria-label','第 '+wave+' 關 '+name);list.append(pick);
+   });
+ }
+ async function enter(practice,choice,wave=1,previousId){
+   if(entering)return;
+   const replay=choice==='newReplay'||choice==='resumeReplay';
+   if(replay&&(!profile().chapter1Cleared||!Number.isInteger(wave)||wave<1||wave>stages.length))return;
+   entering=true;
+   const slot=replay?replayKey:key(practice);
    try{
-     const midpoint=practice?null:await access(midpointKey,'readonly',saved=>saved);
+     const midpoint=practice||replay?null:await access(midpointKey,'readonly',saved=>saved);
      const row=await access(slot,'readwrite',(old,store)=>{
        if(old && old.format!==1)throw new Error('Unsupported run format');
+       if(choice==='newReplay'){
+         if(old&&old.state.runId!==previousId)return 'refresh';
+         launch(false,wave);store.put(snapshot(),slot);return null;
+       }
+       if(choice==='resumeReplay'&&!old)return 'refresh';
        if(old){old.owner=owner;store.put(old,slot);return old}
        if(midpoint&&!choice)return 'choose';
        if(midpoint&&choice==='midpoint'){
@@ -44,6 +76,7 @@ const runSaves=(()=>{
        store.put(snapshot(),slot);
        return null;
      });
+     if(row==='refresh'){await campaign();return}
      if(row==='choose'){
        const b=shell('第一章 · 中途存檔','玄甲虎將已擊破。可從戰後選增幅、帶先鋒進入第 11 關。',titleScreen);
        b.append(button('繼續 · 第 10 關戰後',()=>enter(false,'midpoint')),button('由第 1 關重新出陣',()=>enter(false,'fresh')));
@@ -54,10 +87,10 @@ const runSaves=(()=>{
    }catch{
      if(!g.runId||g.mode==='title'){
        const b=shell('無法開啟戰役存檔','請檢查瀏覽器儲存空間後再試。',titleScreen);
-       b.append(button('今局暫不儲存',()=>{activeSlot=null;launch(practice)}));
+       b.append(button('今局暫不儲存',()=>{activeSlot=null;launch(practice,wave)}));
      }
      else failed();
-   }
+   }finally{entering=false}
  }
  function restore(row){
    g=row.state;sel=row.selected;first=row.first;uid=row.uid;g.dealing=false;legionSquads.clear();placeLaneDefenses();restoreSeventhOrders();
@@ -111,5 +144,5 @@ const runSaves=(()=>{
  document.addEventListener('click',()=>save(true));
  document.addEventListener('visibilitychange',()=>{if(document.hidden)save(true)});
  window.addEventListener('pagehide',()=>save(true));
- return {enter,save,finish,label};
+ return {campaign,enter,save,finish,label};
 })();

@@ -344,8 +344,19 @@ header .stat{color:#c7c4b6}header .stat strong{color:#fff2d8;font-variant-numeri
   border-radius:12%;filter:saturate(.72) brightness(.85);
 }
 #playerSkills #fuse i{background-position:right}
-#playerSkills #merge:enabled i,#playerSkills .ready:enabled i{filter:none;box-shadow:0 0 0 1px #fadc91,0 0 8px #e7ab55}
-#playerSkills #fuse.ready:enabled i{box-shadow:0 0 0 1px #8ee7db,0 0 8px #60bcdb}
+#playerSkills #merge{--skill-rim:#fff0ad;--skill-glow:#ffb943;--skill-bed:#604014}
+#playerSkills #fuse{--skill-rim:#c1fff5;--skill-glow:#49e2dc;--skill-bed:#174b51}
+#playerSkills #merge:enabled,#playerSkills #fuse.ready:enabled{
+  border-radius:7px;color:#fff9dc;background:var(--skill-bed);
+  outline:2px solid var(--skill-rim);outline-offset:0;
+  box-shadow:0 0 6px 1px var(--skill-glow);
+  animation:skillReady 1.6s ease-in-out infinite alternate;
+}
+#playerSkills #merge:enabled i,#playerSkills .ready:enabled i{filter:none}
+@keyframes skillReady{to{box-shadow:0 0 11px 3px var(--skill-glow),inset 0 0 5px var(--skill-glow)}}
+@media(prefers-reduced-motion:reduce){
+  #playerSkills #merge:enabled,#playerSkills #fuse.ready:enabled{animation:none}
+}
 #playerSkills button:disabled{opacity:1;color:#c3aca6}
 #playerSkills button:disabled i{filter:grayscale(.82) brightness(.58)}
 #playerSkills button:focus-visible{outline:2px solid #fff1ad;outline-offset:2px}
@@ -359,3 +370,8 @@ header .stat{color:#c7c4b6}header .stat strong{color:#fff2d8;font-variant-numeri
   #playerSkills{gap:3px;padding-right:4px}
   #cards .hand .card{margin-left:-6px}#cards .hand .card:first-child{margin-left:0}
 }
+
+.chapterChoices{display:flex;flex-wrap:wrap;gap:8px}
+#screen .chapterStages{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:6px}
+#screen .chapterStages button{display:flex;align-items:center;gap:9px;min-height:44px;padding:6px 10px;text-align:left}
+.chapterStages strong{font-family:Georgia,serif;color:#ffdf9f;font-variant-numeric:tabular-nums}
