@@ -24,18 +24,18 @@ const legionSquads=(()=>{
   function sync(){
     const units=g.units;
     if(g.wave===lastWave&&signature.length===units.length&&signature.every((s,i)=>
-      s.unit===units[i]&&s.star===units[i].star&&s.lane===units[i].lane&&s.alive===(units[i].hp>0)&&s.familiar===!!units[i].familiar&&s.role===role(units[i])))return;
+      s.unit===units[i]&&s.star===units[i].star&&s.lane===units[i].lane&&s.alive===(units[i].hp>0)&&s.leaving===!!units[i].leavingGate&&s.familiar===!!units[i].familiar&&s.role===role(units[i])))return;
     const previous=g.wave===lastWave?byMember:new WeakMap();
     clear();lastWave=g.wave;
     const buckets=new Map();
     signature=units.map(unit=>{
       const type=role(unit);
-      if(unit.hp>0&&!unit.familiar){
+      if(unit.hp>0&&!unit.familiar&&!unit.leavingGate){
         const key=[unit.lane,unit.star,type].join('/');
         if(!buckets.has(key))buckets.set(key,[]);
         buckets.get(key).push(unit);
       }
-      return {unit,star:unit.star,lane:unit.lane,alive:unit.hp>0,familiar:!!unit.familiar,role:type};
+      return {unit,leaving:!!unit.leavingGate,star:unit.star,lane:unit.lane,alive:unit.hp>0,familiar:!!unit.familiar,role:type};
     });
     for(const bucket of buckets.values()){
       let offset=0;

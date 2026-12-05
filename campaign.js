@@ -39,7 +39,8 @@ function fieldObjective(){
 function spawnArrival(order){
  const u=enemy(order.type);
  if(order.lane!==undefined)u.lane=order.lane;
- if(order.ambush&&g.cart)u.x=Math.min(870,g.cart.x+185);
+ leaveGate(u,u.lane);
+ if(order.ambush&&g.cart)u.rallyX=Math.min(870,g.cart.x+185);
  if(order.commander){
    u.name=order.commander;u.elite=true;u.hp=u.max=Math.round(u.max*5);
    u.atk*=1.2;g.boss=u;soundStage.enemyCue(u.t);log(u.name+' 出陣');
@@ -98,40 +99,61 @@ function placeLaneDefenses(){
  if(towers.length===2)towers.forEach((t,i)=>{t.lane=i;t.name=i?'下路箭塔':'上路箭塔'});
  for(const altar of g.structures.filter(t=>t.structure==='altar'))altar.name=altar.lane===1?'下路祭壇':'上路祭壇';
 }
-// Battlefield coordinates of the keep's doorways, from the left edge of the field.
-const homeGate={left:82,top:61,width:104,height:136,upperExit:197,airExit:198};
-function deployX(lane,offset){
- return (lane===0?homeGate.upperExit:lane===2?homeGate.airExit:65)+offset;
+// Coordinates measured from each side's edge. The body sits 21px above the road.
+const gateFork=153, upperRoad=227, airDeck=148,enemyAirDeck=105;
+function leaveGate(u,route){
+ const enemySide=u.t!==undefined;
+ u.route=flying(u)?2:route===1?1:0;
+ u.lane=u.route===2?2:1;
+ const start=u.route===2?(enemySide?enemyAirDeck:airDeck):enemySide?116:95;
+ u.x=enemySide?960-start:start;
+ u.leavingGate=true;
+}
+function gateBodyY(u){
+ const x=u.t===undefined?u.x:960-u.x;
+ if(u.route===2)return 109-17*Math.min(1,Math.max(0,(x-(u.t===undefined?airDeck:enemyAirDeck))/45));
+ if(u.route===0&&x>gateFork)return 244-70*Math.min(1,(x-gateFork)/(upperRoad-gateFork));
+ return 244;
+}
+function marchFromGate(u,dt){
+ const enemySide=u.t!==undefined,x=enemySide?960-u.x:u.x;
+ const end=u.route===2?(enemySide?enemyAirDeck:airDeck)+45:u.route===0?upperRoad:gateFork;
+ const climbing=u.route===0&&x>=gateFork;
+ const next=Math.min(end,x+u.spd*.70*dt*(climbing?.73:1));
+ u.x=enemySide?960-next:next;u.moving=true;
+ if(u.route===0&&next>=(gateFork+upperRoad)/2)u.lane=0;
+ if(next>=end){u.lane=u.route;delete u.leavingGate}
 }
 const keepDefence={boundary:480,interval:4,damage:18,flight:.32,duration:.70};
-function defendHome(dt){
- const base=g.base;
- if(base.hp<=0)return;
+function defendKeep(base,troops,dt,hostile){
+ if(base.hp<=0){delete base.volley;return}
+ const localX=u=>hostile?960-u.x:u.x;
+ const limit=hostile?960-base.x+140:keepDefence.boundary;
+ const inRange=u=>u.hp>0&&(hostile?localX(u)<=limit:localX(u)<limit);
  base.cd=Math.max(0,(base.cd||0)-dt);
  const volley=base.volley;
  if(volley){
    const age=g.elapsed-volley.at;
    if(!volley.impacts&&age>=keepDefence.flight){
-     volley.impacts=[];
-     for(const enemy of g.enemies){
-       if(enemy.hp<=0||enemy.x>=keepDefence.boundary)continue;
-       volley.impacts.push({x:enemy.x,y:bodyY(enemy)});
-       harm(enemy,keepDefence.damage,base);
-     }
+     const inside=troops.filter(inRange);
+     volley.impacts=inside.map(u=>({x:localX(u),y:bodyY(u)}));
+     for(const u of legionSquads.targets(inside))harm(u,hostile?42:keepDefence.damage,base);
+     if(hostile)for(const u of inside)if(u.hp>0)u.x=Math.max(42,u.x-30);
    }
    if(age>=keepDefence.duration)delete base.volley;
  }
  if(base.cd||base.volley)return;
  const aim=[null,null,null];
- for(const enemy of g.enemies){
-   if(enemy.hp<=0||enemy.x>=keepDefence.boundary)continue;
-   const lane=flying(enemy)?2:enemy.lane;
-   if(aim[lane]===null||enemy.x<aim[lane])aim[lane]=enemy.x;
+ for(const u of troops){
+   if(!inRange(u))continue;
+   const x=localX(u);
+   const lane=flying(u)?2:u.lane;
+   if(aim[lane]===null||x<aim[lane])aim[lane]=x;
  }
  if(aim.every(x=>x===null))return;
- base.volley={at:g.elapsed,aim:aim.map(x=>x??keepDefence.boundary-20)};
+ base.volley={at:g.elapsed,aim:aim.map(x=>x??limit-20)};
  base.cd=keepDefence.interval;
- soundStage.tone(125,49,.18,.06);
+ soundStage.tone(hostile?92:125,hostile?38:49,.18,.06);
 }
 function setupStage(){
  const spec=encounter(g.wave),w=stageType(g.wave),scale=1+.14*(g.wave-1);
@@ -146,7 +168,7 @@ function setupStage(){
  }
  if(w===5){add('barracks','上路牛魔營',688,650,0);add('barracks','下路赤羽營',809,650,1)}
  if(w===6){add('altar','西祭壇',665,430,0);add('altar','東祭壇',790,540,1)}
- if(w===6){let priest=enemy(3);priest.name='祭壇蛇后';priest.x=807;priest.hp=priest.max*=3;g.enemies.push(priest)}
+ if(w===6){let priest=enemy(3);priest.name='祭壇蛇后';leaveGate(priest,priest.lane);priest.hp=priest.max*=3;g.enemies.push(priest)}
  if(w===4||w===8){g.cart=structure(w===4?'糧車':'攻城槌',90,w===4?700:1200,0,0,'cart');g.cart.ramCd=0}
  if(w===3||w===4){
    if(!wagonArt.src)wagonArt.src='art/grain-wagon.webp';
@@ -161,10 +183,7 @@ function setupStage(){
    }));
  }else for(let band=0;band<waves;band++)for(let i=0;i<6+w;i++)g.spawn.push({time:2+band*(w===7?24:13)+i*.72,type:(i+band)%((w<3)?3:4)});
  g.spawn=reinforceOrders(g.spawn);
- g.units.forEach((u,i)=>{
-   u.lane=flying(u)?2:u.lane===1?1:0;u.route=u.lane;
-   u.x=deployX(u.lane,(u.lane===1?20:0)+Math.min(100,i*7));
- });g.base.hp=g.hp;g.base.cd=0;delete g.base.volley;
+ g.units.forEach(u=>{delete u.rallyX;leaveGate(u,u.route??u.lane)});g.base.hp=g.hp;g.base.cd=0;delete g.base.volley;
  placeLaneDefenses();renderFlags();$('overlay').hidden=true;
  log(stages[g.wave-1].join(' · '));ui()
 }
@@ -175,7 +194,7 @@ function callReserve(castle){
 }
 function releaseReserve(){
  g.reserve='deployed';const w=stageType(g.wave),types=g.wave===19?[1,3,2,3,1]:w===1?[0,0,0]:w===3?[1,1,1,1]:w===9?[1,2,3,4]:[1,0,2,0];
- types.forEach((type,i)=>{let u=enemy(type);u.x=896-i*4;u.reserve=true;if((w===3&&i===3)||type===4){u.name=w===3?'碎角守將':g.wave===20?'天門女皇':'魔翼女皇';u.hp=u.max*=w===3?4:1.15;g.boss=u;soundStage.enemyCue(u.t)}g.enemies.push(u)});
+ types.forEach((type,i)=>{let u=enemy(type);leaveGate(u,u.lane);u.reserve=true;if((w===3&&i===3)||type===4){u.name=w===3?'碎角守將':g.wave===20?'天門女皇':'魔翼女皇';u.hp=u.max*=w===3?4:1.15;g.boss=u;soundStage.enemyCue(u.t)}g.enemies.push(u)});
  log('城門開啟 · '+types.length+' 名守軍出擊')
 }
 function stageTick(dt){
@@ -193,7 +212,7 @@ function stageTick(dt){
  }
  if(g.spellImpact&&(g.spellImpact.life-=dt)<=0)g.spellImpact=null;
  if(g.reserve==='warning'&&(g.reserveClock-=dt)<=0)releaseReserve();
- if(w===5){g.reinforce-=dt;if(g.reinforce<=0){g.reinforce=7;for(let t of g.structures.filter(t=>t.structure==='barracks'&&t.hp>0)){let u=enemy(g.wave===19?(t.lane===0?2:3):(t.lane===0?1:0));u.x=t.x;u.lane=flying(u)?2:t.lane;g.enemies.push(u)}}}
+ if(w===5){g.reinforce-=dt;if(g.reinforce<=0){g.reinforce=7;for(let t of g.structures.filter(t=>t.structure==='barracks'&&t.hp>0)){let u=enemy(g.wave===19?(t.lane===0?2:3):(t.lane===0?1:0));leaveGate(u,t.lane);u.rallyX=t.x;g.enemies.push(u)}}}
  if(w===7){const plan=encounter(g.wave)?.attacks;const band=plan?Math.max(1,plan.filter(([t])=>g.elapsed>=t).length):Math.min(3,1+Math.floor(g.elapsed/24));if(g.band!==band){g.band=band;pop(720,1,'第 '+band+' 輪攻勢','#ffdd9b',2)}}
  const cart=g.cart;
  if(cart&&cart.hp>0){

@@ -213,7 +213,36 @@ function paintRealm(c,w,h,wave,time) {
   c.restore();
 }
 
-const homeGateArt=loadSprite('home-gatehouse.webp');
+let trailLayer;
+function paintGateRoads(c){
+  if(!trailLayer){
+    trailLayer=document.createElement('canvas');trailLayer.width=260;trailLayer.height=300;
+    const t=trailLayer.getContext('2d');
+    t.lineCap='round';t.beginPath();t.moveTo(gateFork-23,265);
+    t.bezierCurveTo(gateFork+9,265,upperRoad-12,195,upperRoad+5,195);t.lineTo(upperRoad+16,195);
+    for(const [width,color] of [[15,'#6b574738'],[10,'#bea48247'],[5,'#b8a07b52']]){
+      t.lineWidth=width;t.strokeStyle=color;t.stroke();
+    }
+  }
+  c.drawImage(trailLayer,0,0);c.save();c.translate(960,0);c.scale(-1,1);c.drawImage(trailLayer,0,0);c.restore();
+}
+function paintFlightDeck(c,hostile){
+  c.save();if(hostile){c.translate(960,0);c.scale(-1,1)}
+  c.translate(hostile?enemyAirDeck:airDeck,130);
+  c.strokeStyle='#443c34';c.lineWidth=4;
+  for(const x of [-23,-12]){c.beginPath();c.moveTo(x,0);c.lineTo(-34,hostile?38:18);c.stroke()}
+  c.fillStyle=hostile?'#834d42':'#496f77';
+  c.beginPath();c.moveTo(-38,-7);c.lineTo(-3,-7);c.lineTo(7,-2);c.lineTo(-32,-2);c.fill();
+  c.fillStyle='#ceab67';c.fillRect(-32,-2,39,3);
+  c.strokeStyle='#bc9451';c.lineWidth=2;c.beginPath();c.moveTo(-37,-6);c.lineTo(-37,-14);c.lineTo(-9,-14);c.lineTo(-9,-7);c.stroke();
+  c.restore();
+}
+function paintEnemyKeep(c,keep){
+  if(enemyKeeps.naturalWidth)c.drawImage(enemyKeeps,0,0,256,256,782,85,178,180);
+  else if(forts.naturalWidth){c.save();c.translate(960,85);c.scale(-1,1);c.drawImage(forts,256,0,256,256,0,0,178,180);c.restore()}
+  paintFlightDeck(c,true);
+  if(keep){c.save();c.translate(960,0);c.scale(-1,1);paintKeepGuns(c,keep.volley);c.restore()}
+}
 // Separate mounts let all three guns recoil and fire in the same frame.
 const keepGuns=[
   {x:52,y:156,aimY:174,arc:26},
@@ -246,9 +275,9 @@ function paintKeepGuns(c,volley){
     c.restore();
   });
 }
-function paintKeepVolley(c,volley){
+function paintKeepVolley(c,volley,hostile=false){
   const age=g.elapsed-volley.at;
-  c.save();c.lineCap='round';
+  c.save();if(hostile){c.translate(960,0);c.scale(-1,1)}c.lineCap='round';
   if(age<keepDefence.flight){
     const t=Math.max(0,age/keepDefence.flight),tail=Math.max(0,t-.12);
     keepGuns.forEach((gun,lane)=>{
@@ -257,7 +286,7 @@ function paintKeepVolley(c,volley){
       const y=p=>startY+(gun.aimY-startY)*p-gun.arc*Math.sin(Math.PI*p);
       const x=startX+(end-startX)*t;
       c.beginPath();c.moveTo(startX+(end-startX)*tail,y(tail));c.lineTo(x,y(t));
-      c.strokeStyle='#864b2c';c.lineWidth=4;c.stroke();c.strokeStyle='#ffd277';c.lineWidth=2;c.stroke();
+      c.strokeStyle='#864b2c';c.lineWidth=4;c.stroke();c.strokeStyle=hostile?'#ff8475':'#ffd277';c.lineWidth=2;c.stroke();
       c.fillStyle='#fff5be';c.beginPath();c.arc(x,y(t),2.7,0,2*Math.PI);c.fill();
     });
   }else{
@@ -313,9 +342,10 @@ function paintBuilding(c,v){
     c.fillStyle='#dfdacf';c.font='11px system-ui';c.fillText('已摧毀',x,foot-9);
   }else{
     if(k===0){
-      if(forts.naturalWidth)c.drawImage(forts,0,0,256,256,0,foot-198,151,198);
-      if(homeGateArt.naturalWidth)c.drawImage(homeGateArt,homeGate.left,homeGate.top,homeGate.width,homeGate.height);
+      if(forts.naturalWidth)c.drawImage(forts,0,0,256,256,0,85,180,180);
+      paintFlightDeck(c,false);
       paintKeepGuns(c,v.volley);
+    }else if(k===1){paintEnemyKeep(c,v)
     }else if(enemyKeeps.naturalWidth){
       c.drawImage(enemyKeeps,(k-1)*256,0,256,256,x-size/2,foot-size,size,size);
     }else if(forts.naturalWidth){

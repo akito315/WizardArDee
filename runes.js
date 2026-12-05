@@ -157,7 +157,7 @@ function runeBoard(tab='星盤',selected=0,suit=0,role='全部',trail=[]){
 const moraleCost={'單張':1,'對子':2,'三條':3,'順子':4,'同花':5,'俘虜':6,'四條':7,'同花順':8};
 const hasStar=i=>!!g.talents?.includes(i);
 function onDeploy(made,cards){for(const u of made){if(!u)continue;
- if(u.s===0&&g.relief){u.x=g.relief.x;u.lane=g.relief.lane;u.shield=(u.shield||0)+40;g.relief=null}
+ if(u.s===0&&g.relief){leaveGate(u,g.relief.lane);u.rallyX=g.relief.x;u.shield=(u.shield||0)+40;g.relief=null}
  if(u.s===0&&u.k===2&&!g.usedTalents.has('ride')){u.firstRider=true;g.usedTalents.add('ride')}
  const kept=cards.some(c=>c.s===u.s&&g.returning?.has(c.id));
  if(kept&&u.s===1){u.pierce=hasStar(10);u.ambush=hasStar(11)}
