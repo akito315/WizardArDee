@@ -179,3 +179,36 @@ function paintRealm(c,w,h,wave,time) {
   }
   c.restore();
 }
+
+const enemyKeeps=loadSprite('enemy-keeps.webp');
+function buildingFoot(v){
+  return v.lane===0?197:v.lane===1?264:253;
+}
+function buildingAimY(v){
+  return v.lane===0?164:v.lane===1?231:150;
+}
+function paintBuilding(c,v){
+  const k={base:0,castle:1,tower:2,barracks:3,altar:4}[v.structure];
+  const large=k<2, x=large?(k===0?63:897):v.x, foot=buildingFoot(v);
+  const size=large?215:v.lane>=0?82:k===2?107:94;
+  c.save();c.textAlign='center';
+  if(v.hp<=0){
+    c.fillStyle='#444854';c.fillRect(x-18,foot-7,36,7);
+    c.fillStyle='#dfdacf';c.font='11px system-ui';c.fillText('已摧毀',x,foot-9);
+  }else{
+    if(k>0&&enemyKeeps.naturalWidth){
+      c.drawImage(enemyKeeps,(k-1)*256,0,256,256,x-size/2,foot-size,size,size);
+    }else if(forts.naturalWidth){
+      c.save();c.translate(x,foot);if(k>0)c.scale(-1,1);
+      c.drawImage(forts,k*256,0,256,256,-size/2,-size,size,size);c.restore();
+    }
+    const hx=Math.max(40,Math.min(920,v.x)), hy=Math.max(12,foot-size-7);
+    c.fillStyle='#121b29';c.fillRect(hx-36,hy,72,5);
+    c.fillStyle=k===0?'#7be6a0':'#fc777f';c.fillRect(hx-36,hy,72*v.hp/v.max,5);
+    c.font='bold 11px system-ui';c.fillStyle='#fff4dc';c.strokeStyle='#242333';c.lineWidth=3;
+    const label=v.structure==='castle'&&g.reserve==='warning'?'⚑ 擂鼓':v.name;
+    c.strokeText(label,hx,hy-2);c.fillText(label,hx,hy-2);
+    if(large){c.font='11px system-ui';const hp=Math.ceil(v.hp)+'/'+Math.ceil(v.max);c.strokeText(hp,hx,hy+16);c.fillText(hp,hx,hy+16)}
+  }
+  c.restore();
+}

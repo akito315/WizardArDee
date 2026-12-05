@@ -50,6 +50,11 @@ const stages=[
  ['逆火孤城','守住基地，擊退三輪攻勢'],['黑鐵破門','空、上路可攻城，護槌抵城門'],['魔翼王座','拆翼塔、攻城，引魔后落地'],
  ...chapterEncounters.map(e=>[e.name,e.goal])
 ];
+function placeLaneDefenses(){
+ const towers=g.structures.filter(t=>t.structure==='tower');
+ if(towers.length===2)towers.forEach((t,i)=>{t.lane=i;t.name=i?'下路箭塔':'上路箭塔'});
+ for(const altar of g.structures.filter(t=>t.structure==='altar'))altar.name=altar.lane===1?'下路祭壇':'上路祭壇';
+}
 function setupStage(){
  const spec=encounter(g.wave),w=stageType(g.wave),scale=1+.14*(g.wave-1);
  Object.assign(g,{mode:'battle',elapsed:0,enemies:[],spawn:[],structures:[],fallen:[],shots:[],fx:[],bolts:[],spellImpact:null,reserve:'ready',reserveClock:0,route:null,cart:null,boss:null,pulse:8,warning:null,warningCount:0,barrackReward:false,pendingReward:false,reinforce:7});
@@ -74,7 +79,7 @@ function setupStage(){
    }));
  }else for(let band=0;band<waves;band++)for(let i=0;i<6+w;i++)g.spawn.push({time:2+band*(w===7?24:13)+i*.72,type:(i+band)%((w<3)?3:4)});
  g.units.forEach((u,i)=>{u.x=85+Math.min(100,i*7);u.lane=flying(u)?2:u.lane===1?1:0;u.route=u.lane});g.base.hp=g.hp;
- renderFlags();$('overlay').hidden=true;
+ placeLaneDefenses();renderFlags();$('overlay').hidden=true;
  log(stages[g.wave-1].join(' · '));ui()
 }
 function callReserve(castle){

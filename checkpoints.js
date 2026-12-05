@@ -60,7 +60,7 @@ const runSaves=(()=>{
    }
  }
  function restore(row){
-   g=row.state;sel=row.selected;first=row.first;uid=row.uid;g.dealing=false;
+   g=row.state;sel=row.selected;first=row.first;uid=row.uid;g.dealing=false;placeLaneDefenses();
    $('screen').hidden=true;$('overlay').hidden=true;$('flags').hidden=false;
    const p=profile();
    g.talents=[...new Set([...(g.talents||[]),...p.owned])];
