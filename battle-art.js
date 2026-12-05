@@ -171,22 +171,51 @@ function drawKillChain(c,count,remaining) {
 const realmAtlas = loadSprite('nine-realms.webp');
 const weatherAtlas = loadSprite('atmosphere.webp');
 const calmScenery=matchMedia('(prefers-reduced-motion: reduce)');
+// Two adjacent copies let a single source rectangle span a wrap, including the river strips.
+function loopStrip(source,top,height){
+  const blend=Math.round(source.width*.10),period=source.width-blend;
+  const strip=document.createElement('canvas');
+  strip.width=period*2;strip.height=Math.round(height);
+  const c=strip.getContext('2d');
+  c.drawImage(source,period,top,blend,height,0,0,blend,strip.height);
+  const fade=c.createLinearGradient(0,0,blend,0);
+  fade.addColorStop(0,'#000');fade.addColorStop(1,'transparent');
+  c.globalCompositeOperation='destination-in';c.fillStyle=fade;c.fillRect(0,0,blend,strip.height);
+  c.globalCompositeOperation='destination-over';
+  c.drawImage(source,0,top,period,height,0,0,period,strip.height);
+  c.globalCompositeOperation='source-over';
+  c.drawImage(strip,0,0,period,strip.height,period,0,period,strip.height);
+  return strip;
+}
+const wrapOffset=(x,period)=>((x%period)+period)%period;
+let horizonStrip,roadStrip,lastRealm;
 function paintRealm(c,w,h,wave,time) {
   if(calmScenery.matches)time=0;
   wave=encounter(wave)?.realm??wave;
   if(!realmAtlas.naturalWidth)return;
   const rowH = realmAtlas.height/9;
-  const cropWidth=Math.min(realmAtlas.width, rowH*w/h*1.25);
-  const cropX=(realmAtlas.width-cropWidth)*[.48,.25,.66,.49,.52,.77,.72,.52,.53][wave-1]+19*Math.sin(time*.21);
-  c.drawImage(realmAtlas,cropX,(wave-1)*rowH+2,cropWidth,rowH-4,0,0,w,158);
+  if(lastRealm!==wave){
+    horizonStrip=loopStrip(realmAtlas,(wave-1)*rowH+2,rowH-4);
+    lastRealm=wave;
+  }
+  const period=horizonStrip.width/2;
+  const cropWidth=Math.min(period,rowH*w/h*1.25);
+  const start=(period-cropWidth)*[.48,.25,.66,.49,.52,.77,.72,.52,.53][wave-1];
+  const cropX=wrapOffset(start-time*8*cropWidth/w,period);
+  c.drawImage(horizonStrip,cropX,0,cropWidth,horizonStrip.height,0,0,w,158);
   if(wave===4){
-    // Refract only the river below the horizon. Buildings and the moon stay solid.
     for(let y=99;y<148;y+=3){
-      const offset=Math.sin(y*.43+time*2.8)*3.4;
-      c.drawImage(realmAtlas,cropX+offset,(wave-1)*rowH+2+y*(rowH-4)/158,cropWidth,3*(rowH-4)/158,0,y,w,3);
+      const ripple=Math.sin(y*.43+time*2.8)*3.4;
+      const sy=y*horizonStrip.height/158;
+      c.drawImage(horizonStrip,wrapOffset(cropX+ripple,period),sy,cropWidth,3*horizonStrip.height/158,0,y,w,3);
     }
   }
-  if(roads.naturalWidth)c.drawImage(roads,0,148,w,h-148);
+  if(roads.naturalWidth){
+    if(!roadStrip)roadStrip=loopStrip(roads,0,roads.height);
+    const roadWidth=roadStrip.width/2;
+    const roadX=wrapOffset(-time*12*roadWidth/w,roadWidth);
+    c.drawImage(roadStrip,roadX,0,roadWidth,roadStrip.height,0,148,w,h-148);
+  }
   c.save();
   c.fillStyle='#10132438';c.fillRect(0,0,w,h);
   function effect(row,x,y,width,height,rate,offset,alpha) {
@@ -196,7 +225,7 @@ function paintRealm(c,w,h,wave,time) {
   }
   for(let i=0;i<4;i++)effect(0,(time*(18+i*4)+i*w/4)%(w+250)-200,8+15*i,255,61,4,i,.65);
   const type=[3,1,1,3,3,2,1,1,2][wave-1];
-  for(let i=0;i<3;i++)effect(type,210+i*233,104+(i%2)*11,70,49,type===1?8:6,i*2,.95);
+  for(let i=0;i<3;i++)effect(type,wrapOffset(280+i*233+8*time,w+70)-70,104+(i%2)*11,70,49,type===1?8:6,i*2,.95);
   const snow=wave===8,rain=wave===3;
   c.fillStyle=snow?'#effbff':wave===6||wave===9?'#dab2ff':'#ffca82';
   c.strokeStyle='#c4ddef';c.lineWidth=1;
