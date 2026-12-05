@@ -29,10 +29,11 @@ function button(label,fn){const b=document.createElement('button');b.textContent
 function shell(title,subtitle='',back=null){const screen=$('screen');screen.hidden=false;screen.className='panelScreen';screen.scrollTop=0;screen.replaceChildren();const head=document.createElement('div');head.className='screenHead';const h=document.createElement('h1');h.textContent=title;head.append(h);if(back)head.append(button('返回',back));screen.append(head);if(subtitle){const p=document.createElement('p');p.textContent=subtitle;screen.append(p)}const body=document.createElement('div');body.className='panelBody';screen.append(body);return body}
 function titleScreen(){g.mode='title';const p=profile(),b=shell('少女唔鋤鋤大DEE');$('screen').className='arcade';
  const heading=$('screen').querySelector('h1');
- heading.replaceChildren();
- for(const text of ['少女唔','鋤鋤大DEE']){
-   const line=document.createElement('span');line.textContent=text;heading.append(line);
- }
+ const logo=new Image(1440,617);
+ logo.className='titleLogo';
+ logo.src='art/title-gold.webp';
+ logo.alt=heading.textContent;
+ heading.replaceChildren(logo);
  const actions=[()=>launch(false),()=>runeBoard(),()=>gallery(titleScreen)];
  ['出陣','軍團符文','武將圖鑑'].forEach((name,i)=>{
    const entry=button(name,actions[i]),meta=document.createElement('small');

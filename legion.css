@@ -85,8 +85,6 @@ header b,#preview,.reserve b{color:#f3d59a}header button,#actions button,.reserv
 #screen.arcade{justify-content:center;align-items:flex-start;padding:3vh 7vw;background:linear-gradient(90deg,#091820ed 0%,#0d1a26bb 23%,#14213212 62%),url(art/court34.webp) center 40%/cover}
 #screen.arcade .screenHead{padding:0;margin:0 0 4vh}
 #screen.arcade h1{line-height:.98;filter:drop-shadow(1px 3px 1px #130f16);text-shadow:none!important;letter-spacing:-.055em!important}
-#screen.arcade h1 span{display:block;width:fit-content;background:linear-gradient(173deg,#fff4cd 12%,#f9db93 43%,#c9a161 61%,#ffe0a0 81%);background-clip:text;color:transparent;font-size:clamp(42px,min(6.7vw,16vh),95px)}
-#screen.arcade h1 span:first-child{font-size:clamp(22px,6.7vh,44px);letter-spacing:.18em;margin-bottom:1vh}
 #screen.arcade .screenHead>button{position:absolute;right:4vw;top:4vh;border:0;border-bottom:1px solid #b9a376;background:#121d24bf;color:#f4e4bc}
 #screen.arcade .panelBody{display:flex;flex-direction:column;width:min(36vw,350px);gap:0}
 #screen.arcade .panelBody button{display:flex;flex-direction:row;align-items:center;justify-content:space-between;min-height:36px;height:clamp(40px,11vh,65px);padding:0 15px!important;border:0!important;border-bottom:1px solid #cfb77e52!important;border-radius:0;background:linear-gradient(90deg,#0e1b24ac,transparent);color:#fff2d2;box-shadow:none;text-shadow:0 1px 2px #12131a;font-size:clamp(16px,5vh,26px)!important;letter-spacing:.09em}
@@ -129,7 +127,7 @@ header .stat{color:#c7c4b6}header .stat strong{color:#fff2d8;font-variant-numeri
 #fieldbox #route{left:24%;top:46%}
 #fieldbox #lower{left:31%;top:75%}
 #flags picture,#flags .fieldStandard{display:block;width:100%;height:100%;object-fit:contain}
-#fieldbox #flags button span{position:absolute;bottom:0;left:50%;transform:translateX(-50%);padding:1px 5px;color:#fcebc5;background:#172126ed;border:1px solid #bd996d;border-radius:4px;font:600 clamp(10px,1.2vw,14px) system-ui}
 #fieldbox #flags button[aria-pressed=true] picture{filter:drop-shadow(0 0 4px #59e6fd)}
-#fieldbox #flags button[aria-pressed=true] span{color:#102430;background:#8defff;border-color:#bcf8ff}
 #fieldbox:has(#overlay:not([hidden])) #flags{visibility:hidden}
+
+#screen.arcade .titleLogo{display:block;width:min(48vw,83vh,660px);height:auto;max-width:100%}
