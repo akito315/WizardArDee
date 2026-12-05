@@ -90,7 +90,7 @@ function runeBoard(tab='星盤',selected=0,suit=0,role='全部',trail=[]){
    now.ap-=cost;now.owned.push(i);
  };
  }
- else {const basic=tab==='基礎兵',id=basic?i:i+16,arr=basic?q.basics:q.recipes;known=arr.includes(i);eligible=basic||readyRecipe(i,q);cost=basic?1:2;card.append(portrait(id));head.textContent=basic?N.flat()[i]:ADV[i][0];if(!basic){const tags=document.createElement('small');tags.className='roleTags';tags.textContent=advancedRoles(i).join(' · ');head.append(tags)}desc.textContent=(basic?baseSkills[i]:ADV[i][5])+'\n\n'+statLine(id);meta.textContent=basic?'永久加入該花色召兵池':'3★ '+recipeMaterials(i).map(k=>N.flat()[k]).join(' ＋ 3★ ')+' → 0★ '+ADV[i][0];
+ else {const basic=tab==='基礎兵',id=basic?i:i+16,arr=basic?q.basics:q.recipes;known=arr.includes(i);eligible=basic||readyRecipe(i,q);cost=basic?1:2;card.append(portrait(id));head.textContent=basic?N.flat()[i]:ADV[i][0];if(!basic){const tags=document.createElement('small');tags.className='roleTags';tags.textContent=advancedRoles(i).join(' · ');head.append(tags)}desc.textContent=(basic?baseSkills[i]:ADV[i][5])+'\n\n'+statLine(id);meta.textContent=basic?'永久加入該花色召兵池':recipeMaterials(i).map(k=>N.flat()[k]).join(' ＋ ')+' → '+ADV[i][0]+'（同星融合，繼承星數）';
  action=now=>{const arr=basic?now.basics:now.recipes;if(arr.includes(i)||now.ap<cost||(!basic&&!readyRecipe(i,now)))return false;arr.push(i);now.ap-=cost;}}
  async function save(){
    btn.disabled=true;
