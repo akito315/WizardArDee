@@ -131,3 +131,44 @@ header .stat{color:#c7c4b6}header .stat strong{color:#fff2d8;font-variant-numeri
 #fieldbox:has(#overlay:not([hidden])) #flags{visibility:hidden}
 
 #screen.arcade .titleLogo{display:block;width:min(48vw,83vh,660px);height:auto;max-width:100%}
+
+/* Lacquer rail, woven crimson card bed, and brass dividers. */
+#app footer {
+  position:relative;
+  isolation:isolate;
+  gap:clamp(5px,1vw,14px);
+  padding:4px clamp(8px,1.6vw,24px);
+  background:
+    linear-gradient(90deg,#1e0c135e,transparent 22% 64%,#170c17b5),
+    radial-gradient(ellipse at 38% 115%,#833848 0%,#582332 45%,#34141f 79%);
+  border-block:3px solid #4e3028;
+  box-shadow:inset 0 1px #d4af70,inset 0 -1px #906944,0 -2px 6px #120e16aa;
+}
+#app footer::before {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:repeating-linear-gradient(38deg,transparent 0 3px,#ffddae09 3px 4px),
+             repeating-linear-gradient(-38deg,transparent 0 3px,#190a101a 3px 4px);
+}
+#app footer #cards {grid-template-rows:auto minmax(0,1fr);padding-inline:4px}
+#cards #preview {z-index:3;pointer-events:none;color:#f7dfbb;text-shadow:0 1px 2px #220d14}
+#cards .hand {align-items:center;padding-inline:3px}
+#cards .card {border-radius:5px;color:#982940;box-shadow:-1px 2px 4px #160b13b8}
+#cards .card[data-suit="2"],#cards .card[data-suit="3"] {color:#262532}
+#cards .card.sel {
+  transform:translateY(-7px) rotate(0deg);border-color:#ffdc8d;
+  outline:2px solid #ffcc70;outline-offset:0;
+  background-color:#ffe6b4;box-shadow:0 4px 6px #200c17,0 0 9px #ffce7466;
+}
+#app footer .reserve {
+  padding:2px 0 2px clamp(4px,.7vw,10px);border:0;border-left:1px solid #b18a605c;
+  border-radius:0;background:transparent;
+}
+#slots button {background:#2e1720;border:1px dashed #ba9471;color:#f3d69f}
+#slots button[aria-pressed=true] {border-style:solid;border-color:#ffde97}
+#actions #play:enabled {background:linear-gradient(#ffe7ad,#cba567);border-color:#ffe4a1;color:#42232a}
+#actions #play:disabled {background:#49343a;color:#d2b99d;border-color:#775b53;opacity:1}
+@media(max-height:500px) {
+  #app footer {padding-block:2px}
+  #cards .hand .card {height:min(13.5vh,60px)}
+  #cards .card.sel {transform:translateY(-5px) rotate(0deg)}
+}
