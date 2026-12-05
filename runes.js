@@ -29,9 +29,43 @@ function advancedRoles(i){
  if(!tags.size)tags.add('近攻');
  return advancedFilters.filter(role=>tags.has(role));
 }
+function addUnlockedRoster(board){
+ const panel=document.createElement('dialog');
+ panel.id='unlockedRoster';panel.setAttribute('aria-labelledby','unlockedTitle');
+ const trigger=button('已解鎖兵種',()=>{
+   const saved=profile();
+   const names=N.flat();
+   const types=[
+     {label:'基礎兵',ids:names.map((_,i)=>i).filter(i=>saved.basics.includes(i)),total:names.length},
+     {label:'進階兵',ids:ADV.map((_,i)=>i).filter(i=>saved.recipes.includes(i)),total:ADV.length}
+   ];
+   panel.replaceChildren();
+   const head=document.createElement('header'),title=document.createElement('h2');
+   title.id='unlockedTitle';title.textContent='已解鎖兵種';
+   head.append(title,button('收起',()=>panel.close()));
+   const nav=document.createElement('div'),list=document.createElement('div');
+   nav.className='ownedFilters';list.className='ownedUnits';
+   function show(kind){
+     const type=types[kind];list.replaceChildren();list.scrollTop=0;
+     for(const [i,el] of Array.from(nav.children).entries())el.setAttribute('aria-pressed',String(i===kind));
+     if(!type.ids.length){list.textContent='暫未解鎖'+type.label;return}
+     for(const id of type.ids){
+       const entry=button(kind?ADV[id][0]:names[id],()=>{
+         panel.close();
+         runeBoard(type.label,id,kind?-1:id>>2);
+       });
+       entry.prepend(portrait(kind?16+id:id));list.append(entry);
+     }
+   }
+   types.forEach((type,i)=>nav.append(button(type.label+' '+type.ids.length+'/'+type.total,()=>show(i))));
+   panel.append(head,nav,list);show(types[1].ids.length?1:0);panel.showModal();
+ });
+ trigger.id='unlockedEdge';trigger.setAttribute('aria-haspopup','dialog');trigger.setAttribute('aria-controls',panel.id);
+ board.append(trigger,panel);
+}
 function runeBoard(tab='星盤',selected=0,suit=0,role='全部',trail=[]){
  const p=profile(),b=shell('軍團符文','Lv.'+p.level+'　'+p.xp+'/'+threshold(p.level)+' EXP　｜　'+p.ap+' AP　｜　常駐天賦 '+p.owned.length+' / '+starNames.length,titleScreen);
- b.className='runeLayout';const nav=document.createElement('div');nav.className='runeTabs';b.append(nav);
+ b.className='runeLayout';addUnlockedRoster(b);const nav=document.createElement('div');nav.className='runeTabs';b.append(nav);
  function option(parent,label,pressed,onClick){
    const el=button(label,onClick);el.setAttribute('aria-pressed',String(pressed));parent.append(el);return el;
  }

@@ -267,3 +267,26 @@ header .stat{color:#c7c4b6}header .stat strong{color:#fff2d8;font-variant-numeri
 #augmentList b {font-size:14px}
 #augmentList small {margin-inline-start:.55em;color:#e2c48b;font-size:12px}
 #augmentList p {margin:2px 0 0;color:#d2dcd9}
+
+#screen:has(.runeLayout){padding-right:calc(52px + env(safe-area-inset-right))}
+#screen #unlockedEdge {
+  position:fixed;z-index:1;right:env(safe-area-inset-right);top:50%;transform:translateY(-50%);
+  width:44px;min-height:117px;padding:10px 8px;writing-mode:vertical-rl;text-align:center;
+  border:1px solid #9e8658;border-right:0;border-radius:4px 0 0 4px;
+  background:#172b30;color:#ffe5aa;font:700 15px var(--display);letter-spacing:.12em;
+}
+#unlockedRoster {
+  position:fixed;inset:0 env(safe-area-inset-right) 0 auto;margin:auto 0;
+  width:min(48vw,380px);height:min(90dvh,520px);max-height:100dvh;box-sizing:border-box;
+  padding:12px;border:1px solid #b49b6d;color:#eee5cc;background:#14292e;
+}
+#unlockedRoster[open]{display:flex;flex-direction:column;gap:8px}
+#unlockedRoster::backdrop{background:#08131a80}
+#unlockedRoster header{display:flex;justify-content:space-between;align-items:center;flex:none}
+#unlockedRoster h2{margin:0;color:#ffdda2;font:700 19px var(--display)}
+#unlockedRoster button{padding:6px 9px}
+.ownedFilters{display:flex;gap:4px}
+#unlockedRoster [aria-pressed="true"]{border-color:#edd091;color:#ffe5ad}
+.ownedUnits{min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;display:grid;align-content:start;gap:2px}
+#unlockedRoster .ownedUnits button{display:flex;gap:10px;align-items:center;text-align:left;background:transparent;border:0;border-bottom:1px solid #9a8c6b40;border-radius:0}
+.ownedUnits .portrait{width:32px;height:32px;flex:none;margin:0}
