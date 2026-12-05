@@ -10,7 +10,7 @@ function loadSprite(path) {
 }
 function sheetRow(id) { return id >= 48 && id < 136 ? (id - 48) % 8 : 0; }
 const unitSheets = Array.from({length:141}, (_, id) => {
-  if (id === 12) return loadSprite('catapult34.webp');
+  if (id === 12) return loadSprite('catapult34.webp?v=3415');
   if (id >= 48 && id < 136) return loadSprite('fusion' + Math.floor((id-48)/8) + '.webp');
   const fileId = id >= 136 ? id - 88 : id;
   return loadSprite('u' + String(fileId).padStart(2, '0') + '.webp');
@@ -18,6 +18,48 @@ const unitSheets = Array.from({length:141}, (_, id) => {
 function rosterId(u) {
   if (u.t !== undefined) return 136 + u.t;
   return u.adv >= 0 ? 16 + u.adv : u.s * 4 + u.k;
+}
+// Local coordinates are measured from the axle midpoint at ground level.
+const catapultParts=loadSprite('catapult-parts.webp');
+const stoneFlight=.46;
+function drawCatapultRig(c,angle,loaded,travel){
+  const sheet=catapultParts;
+  c.drawImage(sheet,0,0,150,96,-25,-37,50,32);
+  for(const axle of [-15,16]){
+    c.save();c.translate(axle,-6);c.rotate(travel/6);
+    c.drawImage(sheet,150,0,42,42,-6,-6,12,12);c.restore();
+  }
+  c.save();c.translate(1,-32);c.rotate(angle);
+  c.drawImage(sheet,0,96,141,30,-33,-4.8,47,10);
+  if(loaded)c.drawImage(sheet,150,45,40,34,-32,-9,11,9);
+  c.restore();
+}
+function paintCatapult(c,u,x,y,r){
+  const elapsed=g.elapsed-(u.stoneReleasedAt??-10);
+  const ready=-.42, cocked=-.72, raised=1.58;
+  let angle=ready, loaded=true;
+  if(elapsed>=0&&elapsed<.72){
+    // Hold the empty arm upright before the winch pulls it back to reload.
+    const returnTime=Math.max(0,(elapsed-.15)/.57);
+    angle=raised+(ready-raised)*returnTime;
+    loaded=false;
+  }else if(u.aim!=null&&u.strike>0){
+    const p=Math.max(0,Math.min(1,(.38-u.strike)/.23));
+    angle=p<.55?ready+(cocked-ready)*p/.55:cocked+(raised-cocked)*((p-.55)/.45)**2;
+  }
+  const recoil=elapsed>=0&&elapsed<.16?2*(1-elapsed/.16):0;
+  c.save();c.translate(x-recoil,y+r);
+  if(u.death){c.globalAlpha=Math.min(1,u.death*2);c.rotate(.55-u.death)}
+  drawCatapultRig(c,angle,loaded,u.x);c.restore();
+}
+function drawStone(c,p){
+  const t=Math.max(0,Math.min(1,1-p.time/stoneFlight));
+  const x=p.x+(p.to-p.x)*t,arc=Math.min(50,15+Math.abs(p.to-p.x)*.13);
+  const y=p.y+(p.ty-p.y)*t-4*arc*t*(1-t);
+  c.save();c.translate(x,y);c.rotate(t*4);
+  if(catapultParts.naturalWidth)c.drawImage(catapultParts,150,45,40,34,-5,-4.25,10,8.5);
+  else {c.fillStyle='#aaa8ab';c.beginPath();c.arc(0,0,4,0,2*Math.PI);c.fill()}
+  c.restore();
 }
 function paintUnit(c,u,x,y,r,phase) {
   if(u.familiar){
@@ -35,6 +77,7 @@ function paintUnit(c,u,x,y,r,phase) {
     c.restore();return true;
   }
   const id=rosterId(u), sheet=unitSheets[id], row=sheetRow(id)*128;
+  if(id===12&&catapultParts.naturalWidth){paintCatapult(c,u,x,y,r);return true}
   if (!sheet?.naturalWidth) return false;
   let pose = u.death ? 4 : u.strike > 0 ? Math.min(4,Math.floor((1-u.strike/.38)*5)) : 0;
   if(g.warning&&(u===g.boss||u.name==='祭壇蛇后'))pose=g.warning.time>1?1:2;
