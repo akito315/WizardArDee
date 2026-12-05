@@ -61,13 +61,31 @@ function drawStone(c,p){
   else {c.fillStyle='#aaa8ab';c.beginPath();c.arc(0,0,4,0,2*Math.PI);c.fill()}
   c.restore();
 }
+// Rest-pose opaque centre, foot and visible height for each roster sheet (128px cells).
+const spriteBounds=[
+  [52,122,83],[62,122,80],[61,123,73],[59,123,79],[51,121,70],[64,118,71],[55,123,58],[63,120,50],[67,123,56],[58,123,54],
+  [79,120,76],[58,123,61],[68,112,69],[65,109,77],[65,110,86],[59,107,82],[57,123,58],[60,113,93],[62,123,57],[68,123,74],
+  [71,117,72],[63,121,69],[57,117,70],[63,108,70],[62,116,88],[67,113,85],[58,116,92],[63,120,77],[60,117,87],[57,109,86],
+  [65,103,86],[62,123,61],[59,122,56],[56,123,57],[52,122,52],[60,119,52],[55,123,58],[57,123,50],[46,123,50],[55,123,55],
+  [45,123,54],[50,122,42],[61,122,55],[52,123,59],[57,123,56],[59,122,55],[60,123,59],[63,121,55],[65,124,86],[63,124,88],
+  [63,124,63],[63,123,79],[63,124,83],[63,124,67],[63,124,71],[63,124,69],[64,124,77],[63,124,75],[64,124,71],[64,124,72],
+  [64,124,77],[63,124,76],[63,124,73],[63,124,75],[63,124,73],[63,124,72],[63,124,73],[63,124,70],[63,124,66],[63,124,73],
+  [63,124,71],[64,124,71],[63,124,73],[63,124,75],[63,124,73],[63,124,71],[63,124,69],[64,124,69],[64,124,73],[64,124,75],
+  [63,124,77],[63,124,71],[64,124,74],[63,124,72],[63,124,72],[63,124,70],[64,124,68],[64,124,67],[64,124,78],[64,124,74],
+  [64,124,72],[64,124,69],[63,124,70],[64,124,60],[64,124,65],[63,124,69],[63,124,89],[63,124,87],[63,124,82],[63,124,85],
+  [63,124,80],[63,124,77],[63,124,74],[64,124,75],[63,124,95],[63,124,78],[63,124,76],[63,124,76],[63,124,79],[63,124,77],
+  [64,124,84],[64,124,79],[63,123,105],[63,124,95],[64,124,83],[64,124,83],[64,124,78],[63,124,85],[64,124,88],[63,124,76],
+  [63,124,88],[63,124,84],[64,124,84],[63,124,77],[64,124,74],[64,124,67],[64,124,84],[64,124,78],[64,124,78],[64,124,91],
+  [64,124,74],[63,124,74],[64,124,88],[63,124,75],[63,124,66],[59,124,76],[60,109,93],[60,117,93],[56,115,83],[64,121,95],
+  [62,122,87]
+];
 function paintUnit(c,u,x,y,r,phase) {
   if(u.familiar){
     const sprite=loadSprite('moon-familiar.webp');
     if(!sprite.naturalWidth)return false;
     const frame=Math.floor(g.elapsed*7+u.id)%4;
     const frameSize=sprite.naturalHeight;
-    const size=r*(u.owner!=null?2.25:2);
+    const size=54;
     const bob=Math.sin(g.elapsed*4+u.id)*2.4;
     const lunge=u.strike>0?6*Math.sin(Math.PI*u.strike/.38):0;
     c.save();
@@ -88,15 +106,17 @@ function paintUnit(c,u,x,y,r,phase) {
   const stride = u.moving ? Math.sin(phase) : 0;
   c.translate(x,y+r+stride*1.4);
   if (u.death) {c.globalAlpha=Math.min(1,u.death*2);c.rotate(direction*(.55-u.death));}
-  const size=r*2.75;
+  const [center,foot,height]=spriteBounds[id];
+  const scale=40/height,size=128*scale;
+  const left=-center*scale,top=-foot*scale;
   if(u.t!==undefined&&u.aim!=null&&(u.hit||0)%4===3){
     c.strokeStyle=['#f4c2ff','#ffd382','#cff7ff','#bae88c','#edbeff'][u.t];c.lineWidth=2;
     c.beginPath();c.arc(0,-r, r+4, -2.7,-.4);c.stroke();
   }
   if (ride){c.strokeStyle='#ffe2a1';for(let j=0;j<3;j++){c.globalAlpha=.5-j*.1;c.beginPath();c.moveTo(-r-j*3,-5-j*6);c.lineTo(-r-9-j*5,-5-j*6);c.stroke();}c.globalAlpha=1;}
 
-  if(ride){for(let i=3;i>0;i--){c.globalAlpha=.07*i;c.drawImage(sheet,0,row,128,128,-size/2-i*6,-size,size,size);}c.globalAlpha=1;}
-  c.drawImage(sheet,pose*128,row,128,128,-size/2,-size,size,size);
+  if(ride){for(let i=3;i>0;i--){c.globalAlpha=.07*i;c.drawImage(sheet,0,row,128,128,left-i*6,top,size,size);}c.globalAlpha=1;}
+  c.drawImage(sheet,pose*128,row,128,128,left,top,size,size);
   c.restore();return true;
 }
 function motionGallery(id) {
@@ -150,13 +170,22 @@ function drawKillChain(c,count,remaining) {
 }
 const realmAtlas = loadSprite('nine-realms.webp');
 const weatherAtlas = loadSprite('atmosphere.webp');
+const calmScenery=matchMedia('(prefers-reduced-motion: reduce)');
 function paintRealm(c,w,h,wave,time) {
+  if(calmScenery.matches)time=0;
   wave=encounter(wave)?.realm??wave;
   if(!realmAtlas.naturalWidth)return;
   const rowH = realmAtlas.height/9;
   const cropWidth=Math.min(realmAtlas.width, rowH*w/h*1.25);
-  const cropX=(realmAtlas.width-cropWidth)*[.48,.25,.66,.49,.52,.77,.72,.52,.53][wave-1];
+  const cropX=(realmAtlas.width-cropWidth)*[.48,.25,.66,.49,.52,.77,.72,.52,.53][wave-1]+19*Math.sin(time*.21);
   c.drawImage(realmAtlas,cropX,(wave-1)*rowH+2,cropWidth,rowH-4,0,0,w,158);
+  if(wave===4){
+    // Refract only the river below the horizon. Buildings and the moon stay solid.
+    for(let y=99;y<148;y+=3){
+      const offset=Math.sin(y*.43+time*2.8)*3.4;
+      c.drawImage(realmAtlas,cropX+offset,(wave-1)*rowH+2+y*(rowH-4)/158,cropWidth,3*(rowH-4)/158,0,y,w,3);
+    }
+  }
   if(roads.naturalWidth)c.drawImage(roads,0,148,w,h-148);
   c.save();
   c.fillStyle='#10132438';c.fillRect(0,0,w,h);
@@ -165,17 +194,18 @@ function paintRealm(c,w,h,wave,time) {
     const frame=(Math.floor(time*rate)+offset)%6, fw=weatherAtlas.width/6, fh=weatherAtlas.height/4;
     c.globalAlpha=alpha;c.drawImage(weatherAtlas,frame*fw,row*fh,fw,fh,x,y,width,height);
   }
-  for(let i=0;i<3;i++)effect(0,(time*(3+i)+i*w/3)%(w+170)-140,4+12*i,184,47,2,i,.32);
+  for(let i=0;i<4;i++)effect(0,(time*(18+i*4)+i*w/4)%(w+250)-200,8+15*i,255,61,4,i,.65);
   const type=[3,1,1,3,3,2,1,1,2][wave-1];
-  for(let i=0;i<3;i++)effect(type,210+i*233,112+(i%2)*9,48,37,type===1?7:4,i*2,.8);
+  for(let i=0;i<3;i++)effect(type,210+i*233,104+(i%2)*11,70,49,type===1?8:6,i*2,.95);
   const snow=wave===8,rain=wave===3;
   c.fillStyle=snow?'#effbff':wave===6||wave===9?'#dab2ff':'#ffca82';
   c.strokeStyle='#c4ddef';c.lineWidth=1;
-  for(let i=0;i<26;i++){
-    const x=(i*137+time*(rain?21:7))%w, y=(i*73+time*(rain?102:snow?17:-9)+100000)%h;
-    c.globalAlpha=.32+.14*Math.sin(i+time);
+  for(let i=0;i<36;i++){
+    const x=(i*137+time*(rain?48:19))%w, y=(i*73+time*(rain?124:snow?39:-23)+100000)%h;
+    c.globalAlpha=.52+.20*Math.sin(i+time);
     if(rain){c.beginPath();c.moveTo(x,y);c.lineTo(x-3,y+9);c.stroke();}
-    else c.fillRect(x,y,snow?2:1.4,snow?2:1.4);
+    else if(wave===4){c.fillStyle='#e2e8f6';c.fillRect(x,113+(i*13)%30,5+8*(.5+.5*Math.sin(time*3+i)),1.3)}
+    else c.fillRect(x,y,snow?2.5:2,snow?2.5:1.8);
   }
   c.restore();
 }

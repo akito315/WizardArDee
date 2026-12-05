@@ -220,7 +220,10 @@ function drawSupplyWagon(c,cart){
  const scale=.24, ground=205, moving=cart.speed>0;
  const sway=moving?Math.sin(travel*.44)*2.4:0;
  c.save();
- const artX=cart.x-42;
+ const displayScale=.52;
+ c.translate(cart.x,ground);c.scale(displayScale,displayScale);c.translate(-cart.x,-ground);
+ c.save();
+ const artX=cart.x-7;
  c.translate(artX,ground);
  if(horseArt.naturalWidth){
    const frame=moving?Math.floor(travel/3.8)%4:0;
@@ -235,7 +238,7 @@ function drawSupplyWagon(c,cart){
    c.drawImage(wagonArt,0,0,480,277,0,sway,480,277);
    // Each wheel turns by the actual distance travelled, including at 2x speed.
    for(const [i,axle] of [78,301].entries()){
-     c.save();c.translate(axle,226+sway);c.rotate(travel/(49*scale));
+     c.save();c.translate(axle,226+sway);c.rotate(travel/(49*scale*displayScale));
      c.drawImage(wagonArt,i*84,277,84,84,-42,-42,84,84);
      c.fillStyle='#ffd57f';c.fillRect(-3,-38,6,13);c.restore();
    }
@@ -255,7 +258,7 @@ function drawSupplyWagon(c,cart){
  }
  c.fillStyle='#251a21';c.fillRect(artX-24,ground+3,48,4);
  c.fillStyle='#d4ae65';c.fillRect(artX-23,ground+4,46*Math.max(0,cart.hp/cart.max),2);
- c.restore();
+ c.restore();c.restore();
 }
 
 function drawSiegeRam(c,cart){

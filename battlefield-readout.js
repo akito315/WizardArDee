@@ -76,13 +76,16 @@ function paintUnitTags(c, sorted) {
     const y=tops[index];
     for (const tag of row) {
       const x=Math.round(tag.left), w=tag.width;
-      c.fillStyle=tag.enemy?'#391e29ed':'#102c31ed';
-      c.fillRect(x,y,w,18);
-      c.fillStyle=tag.enemy?'#ffe0d4':'#e1fff0';
-      c.fillText(tag.text,x+5,y+1);
-      c.fillStyle='#090f16';c.fillRect(x,y+15,w,3);
-      c.fillStyle=tag.enemy?'#ff917d':'#76e2ae';
-      c.fillRect(x,y+15,w*Math.min(1,tag.hp/tag.max),3);
+      // Let the scenery show through. A fine outline carries the name over light terrain.
+      c.strokeStyle='#192128';c.lineWidth=2.4;c.lineJoin='round';
+      c.strokeText(tag.text,x+5,y+1);
+      c.fillStyle=tag.enemy?'#ffdfce':'#f2f6df';c.fillText(tag.text,x+5,y+1);
+      const ratio=Math.min(1,tag.hp/tag.max);
+      if(ratio<.995){
+        const bar=Math.min(30,w-6),start=x+(w-bar)/2;
+        c.fillStyle='#202328ab';c.fillRect(start,y+15,bar,2);
+        c.fillStyle=tag.enemy?'#ef9883':'#84dbb0';c.fillRect(start,y+15,bar*ratio,2);
+      }
     }
   }
   c.restore();

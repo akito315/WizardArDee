@@ -240,3 +240,11 @@ header .stat{color:#c7c4b6}header .stat strong{color:#fff2d8;font-variant-numeri
 #routeReadout [data-level="2"] {background:#8d3031;color:white;box-shadow:inset 0 -3px #ff9f77;font-weight:bold}
 #routeReadout [data-level="2"] em::before {content:'⚠'}
 @media(max-height:500px) {#app {grid-template-rows:30px 22px minmax(0,1fr) clamp(85px,25vh,102px)}}
+
+#screen.arcade,#screen.panelScreen {
+  background-size:auto,cover;
+  animation:menuScenery 18s ease-in-out infinite alternate;
+}
+@keyframes menuScenery {from{background-position:center,48% 35%}to{background-position:center,53% 48%}}
+#routeReadout span[data-level="0"] {background:transparent}
+@media(prefers-reduced-motion:reduce){#screen.arcade,#screen.panelScreen{animation:none}}
