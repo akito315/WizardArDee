@@ -171,69 +171,43 @@ function drawKillChain(c,count,remaining) {
 const realmAtlas = loadSprite('nine-realms.webp');
 const weatherAtlas = loadSprite('atmosphere.webp');
 const calmScenery=matchMedia('(prefers-reduced-motion: reduce)');
-// Two adjacent copies let a single source rectangle span a wrap, including the river strips.
-function loopStrip(source,top,height){
-  const blend=Math.round(source.width*.10),period=source.width-blend;
-  const strip=document.createElement('canvas');
-  strip.width=period*2;strip.height=Math.round(height);
-  const c=strip.getContext('2d');
-  c.drawImage(source,period,top,blend,height,0,0,blend,strip.height);
-  const fade=c.createLinearGradient(0,0,blend,0);
-  fade.addColorStop(0,'#000');fade.addColorStop(1,'transparent');
-  c.globalCompositeOperation='destination-in';c.fillStyle=fade;c.fillRect(0,0,blend,strip.height);
-  c.globalCompositeOperation='destination-over';
-  c.drawImage(source,0,top,period,height,0,0,period,strip.height);
-  c.globalCompositeOperation='source-over';
-  c.drawImage(strip,0,0,period,strip.height,period,0,period,strip.height);
-  return strip;
-}
-const wrapOffset=(x,period)=>((x%period)+period)%period;
-let horizonStrip,roadStrip,lastRealm;
+const realmFocus=[.48,.25,.66,.49,.52,.77,.72,.52,.53];
 function paintRealm(c,w,h,wave,time) {
   if(calmScenery.matches)time=0;
   wave=encounter(wave)?.realm??wave;
   if(!realmAtlas.naturalWidth)return;
-  const rowH = realmAtlas.height/9;
-  if(lastRealm!==wave){
-    horizonStrip=loopStrip(realmAtlas,(wave-1)*rowH+2,rowH-4);
-    lastRealm=wave;
-  }
-  const period=horizonStrip.width/2;
-  const cropWidth=Math.min(period,rowH*w/h*1.25);
-  const start=(period-cropWidth)*[.48,.25,.66,.49,.52,.77,.72,.52,.53][wave-1];
-  const cropX=wrapOffset(start-time*8*cropWidth/w,period);
-  c.drawImage(horizonStrip,cropX,0,cropWidth,horizonStrip.height,0,0,w,158);
-  if(wave===4){
-    for(let y=99;y<148;y+=3){
-      const ripple=Math.sin(y*.43+time*2.8)*3.4;
-      const sy=y*horizonStrip.height/158;
-      c.drawImage(horizonStrip,wrapOffset(cropX+ripple,period),sy,cropWidth,3*horizonStrip.height/158,0,y,w,3);
-    }
-  }
-  if(roads.naturalWidth){
-    if(!roadStrip)roadStrip=loopStrip(roads,0,roads.height);
-    const roadWidth=roadStrip.width/2;
-    const roadX=wrapOffset(-time*12*roadWidth/w,roadWidth);
-    c.drawImage(roadStrip,roadX,0,roadWidth,roadStrip.height,0,148,w,h-148);
-  }
+  const rowH=realmAtlas.height/9;
+  const viewWidth=realmAtlas.width-Math.round(realmAtlas.width*.10);
+  const cropWidth=Math.min(viewWidth,rowH*w/h*1.25);
+  const cropX=(viewWidth-cropWidth)*realmFocus[wave-1];
+  c.drawImage(realmAtlas,cropX,(wave-1)*rowH+2,cropWidth,rowH-4,0,0,w,158);
+  if(roads.naturalWidth)c.drawImage(roads,0,148,w,h-148);
   c.save();
   c.fillStyle='#10132438';c.fillRect(0,0,w,h);
-  function effect(row,x,y,width,height,rate,offset,alpha) {
+  function effect(row,frame,x,y,width,height,alpha) {
     if(!weatherAtlas.naturalWidth)return;
-    const frame=(Math.floor(time*rate)+offset)%6, fw=weatherAtlas.width/6, fh=weatherAtlas.height/4;
+    const fw=weatherAtlas.width/6,fh=weatherAtlas.height/4;
     c.globalAlpha=alpha;c.drawImage(weatherAtlas,frame*fw,row*fh,fw,fh,x,y,width,height);
   }
-  for(let i=0;i<4;i++)effect(0,(time*(18+i*4)+i*w/4)%(w+250)-200,8+15*i,255,61,4,i,.65);
   const type=[3,1,1,3,3,2,1,1,2][wave-1];
-  for(let i=0;i<3;i++)effect(type,wrapOffset(280+i*233+8*time,w+70)-70,104+(i%2)*11,70,49,type===1?8:6,i*2,.95);
+  for(let i=0;i<3;i++)effect(type,i*2,210+i*233,104+(i%2)*11,70,49,.95);
+
+  // Only sky effects use the battle clock. The painted skyline and both roads stay anchored.
+  const skyHeight=84,cloudWidth=255;
+  c.beginPath();c.rect(0,0,w,skyHeight);c.clip();
+  for(let i=0;i<4;i++){
+    const x=(time*(8+i*2)+i*(w+cloudWidth)/4)%(w+cloudWidth)-cloudWidth;
+    effect(0,(Math.floor(time*4)+i)%6,x,3+i*7,cloudWidth,59,.65);
+  }
   const snow=wave===8,rain=wave===3;
   c.fillStyle=snow?'#effbff':wave===6||wave===9?'#dab2ff':'#ffca82';
   c.strokeStyle='#c4ddef';c.lineWidth=1;
-  for(let i=0;i<36;i++){
-    const x=(i*137+time*(rain?48:19))%w, y=(i*73+time*(rain?124:snow?39:-23)+100000)%h;
+  if(wave!==4)for(let i=0;i<12;i++){
+    const x=(i*137+time*(rain?48:19))%w;
+    const phase=i*73+time*(rain?124:snow?39:-23);
+    const y=(phase%skyHeight+skyHeight)%skyHeight;
     c.globalAlpha=.52+.20*Math.sin(i+time);
     if(rain){c.beginPath();c.moveTo(x,y);c.lineTo(x-3,y+9);c.stroke();}
-    else if(wave===4){c.fillStyle='#e2e8f6';c.fillRect(x,113+(i*13)%30,5+8*(.5+.5*Math.sin(time*3+i)),1.3)}
     else c.fillRect(x,y,snow?2.5:2,snow?2.5:1.8);
   }
   c.restore();
