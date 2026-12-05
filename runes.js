@@ -127,20 +127,20 @@ function preStrike(u,v,n){
  if(u.firstRider&&hasStar(7)&&v.reserve&&!u.recharged){n+=u.atk*1.8;u.recharged=true}
  if(u.s===1&&(hasStar(8)||hasStar(9)||hasStar(23))){if(hasStar(9)&&v.markUntil>g.elapsed&&v.archer!==u.id){n+=u.atk*.6;v.markUntil=0}else v.markUntil=g.elapsed+3;v.archer=u.id}
  if(u.s===1&&v.structure==='tower'&&hasStar(24))v.beacon=g.elapsed+4;
- if(u.pierce){const other=g.enemies.find(e=>e!==v&&e.hp>0&&Math.abs(e.x-v.x)<100);if(other)harm(other,u.atk*.75,u);u.pierce=false}
+ if(u.pierce){const other=g.enemies.find(e=>e!==v&&e.hp>0&&withinAirReach(u,e)&&Math.abs(e.x-v.x)<100);if(other)harm(other,u.atk*.75,u);u.pierce=false}
  if(u.ambush&&v.reserve){n+=u.atk;u.ambush=false}
  if(u.stored){n+=u.atk*.5;u.stored=false}
  if(u.s===3&&hasStar(17)&&v.structure){u.cannonHits=u.lastBuilding===v?(u.cannonHits||0)+1:1;u.lastBuilding=v;if(u.cannonHits%3===0)n+=u.atk*.8}
  if(u.s===2&&hasStar(21)){const front=g.units.filter(x=>x.s===0&&x.hp>0).sort((a,b)=>b.x-a.x)[0];if(front)front.magicBlade=true}
  if(u.magicBlade){n+=u.atk*.45;u.magicBlade=false}
  if(hasStar(22)&&u.s===3&&!u.atGate&&v.structure==='castle'&&g.units.some(x=>x.s===0&&Math.abs(x.x-u.x)<95)){u.atGate=true;u.shield=(u.shield||0)+80;n*=1.5}
- if(hasStar(23)&&u.s===2&&v.markUntil>g.elapsed){const other=g.enemies.find(x=>x!==v&&x.hp>0&&Math.abs(x.x-v.x)<100);if(other)harm(other,u.atk*.65,u)}
+ if(hasStar(23)&&u.s===2&&v.markUntil>g.elapsed){const other=g.enemies.find(x=>x!==v&&x.hp>0&&withinAirReach(u,x)&&Math.abs(x.x-v.x)<100);if(other)harm(other,u.atk*.65,u)}
  return n
 }
 function damageGuard(v,n,attacker){
  if(v.s!==undefined&&attacker?.t!==undefined){
- if(hasStar(4)&&!g.usedTalents.has('guard')){const guard=g.units.find(u=>u!==v&&u.s===0&&u.hp>0&&u.x>=v.x&&u.x-v.x<65);if(guard){g.usedTalents.add('guard');harm(guard,n,attacker);return 0}}
- if(hasStar(20)&&v.s===0&&!g.usedTalents.has('volley')){const archer=g.units.find(u=>u.s===1&&u.hp>0&&u.x<=v.x&&Math.abs(u.x-attacker.x)<=u.range);if(archer){g.usedTalents.add('volley');harm(attacker,archer.atk,archer)}}
+ if(hasStar(4)&&!g.usedTalents.has('guard')){const guard=g.units.find(u=>u!==v&&u.s===0&&u.hp>0&&withinAirReach(attacker,u)&&u.x>=v.x&&u.x-v.x<65);if(guard){g.usedTalents.add('guard');harm(guard,n,attacker);return 0}}
+ if(hasStar(20)&&v.s===0&&!g.usedTalents.has('volley')){const archer=g.units.find(u=>u.s===1&&u.hp>0&&withinAirReach(u,attacker)&&u.x<=v.x&&Math.abs(u.x-attacker.x)<=u.range);if(archer){g.usedTalents.add('volley');harm(attacker,archer.atk,archer)}}
  }return n
 }
 
