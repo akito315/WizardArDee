@@ -1,15 +1,26 @@
 // Every row has five authored poses: ready, anticipation, advance, impact, recovery.
+const sheetCache = new Map();
+function loadSprite(path) {
+  if (!sheetCache.has(path)) {
+    const sprite = new Image();
+    sprite.src = 'art/' + path;
+    sheetCache.set(path, sprite);
+  }
+  return sheetCache.get(path);
+}
+function sheetRow(id) { return id >= 48 && id < 136 ? (id - 48) % 8 : 0; }
 const unitSheets = voiceCues.map((_, id) => {
-  const image = new Image();
-  image.src = 'art/u' + String(id).padStart(2, '0') + '.webp';
-  return image;
+  if (id === 12) return loadSprite('catapult34.webp');
+  if (id >= 48 && id < 136) return loadSprite('fusion' + Math.floor((id-48)/8) + '.webp');
+  const fileId = id >= 136 ? id - 88 : id;
+  return loadSprite('u' + String(fileId).padStart(2, '0') + '.webp');
 });
 function rosterId(u) {
-  if (u.t !== undefined) return 48 + u.t;
+  if (u.t !== undefined) return 136 + u.t;
   return u.adv >= 0 ? 16 + u.adv : u.s * 4 + u.k;
 }
 function paintUnit(c,u,x,y,r,phase) {
-  const sheet = unitSheets[rosterId(u)];
+  const id=rosterId(u), sheet=unitSheets[id], row=sheetRow(id)*128;
   if (!sheet?.naturalWidth) return false;
   let pose = u.death ? 4 : u.strike > 0 ? Math.min(4,Math.floor((1-u.strike/.38)*5)) : 0;
   if(g.warning&&(u===g.boss||u.name==='祭壇蛇后'))pose=g.warning.time>1?1:2;
@@ -27,12 +38,13 @@ function paintUnit(c,u,x,y,r,phase) {
   }
   if (ride){c.strokeStyle='#ffe2a1';for(let j=0;j<3;j++){c.globalAlpha=.5-j*.1;c.beginPath();c.moveTo(-r-j*3,-5-j*6);c.lineTo(-r-9-j*5,-5-j*6);c.stroke();}c.globalAlpha=1;}
 
-  if(ride){for(let i=3;i>0;i--){c.globalAlpha=.07*i;c.drawImage(sheet,0,0,128,128,-size/2-i*6,-size,size,size);}c.globalAlpha=1;}
-  c.drawImage(sheet,pose*128,0,128,128,-size/2,-size,size,size);
+  if(ride){for(let i=3;i>0;i--){c.globalAlpha=.07*i;c.drawImage(sheet,0,row,128,128,-size/2-i*6,-size,size,size);}c.globalAlpha=1;}
+  c.drawImage(sheet,pose*128,row,128,128,-size/2,-size,size,size);
   c.restore();return true;
 }
 function motionGallery(id) {
   const tile=document.createElement('div');tile.className='motionPortrait';
+  if(id>=48&&id<136){tile.style.backgroundSize='500% 800%';tile.style.setProperty('--row',sheetRow(id)*100/7+'%');}
   tile.style.backgroundImage='url('+unitSheets[id].src+')';return tile;
 }
 function enemyTechnique(u,v) {
@@ -60,5 +72,35 @@ function drawSpell(c,h,progress,impact) {
     if(rush){const xx=100-175*p+i*4;c.moveTo(xx+30,y+i*3);c.lineTo(xx,y+i*3+3);}
     else c.arc(65,y+25,32+i*9+p*32,Math.PI+.15,Math.PI*1.85);c.stroke();}}
   if(impact){c.globalAlpha=1-p;c.beginPath();c.ellipse(0,y+8,10+p*84,5+p*20,0,0,Math.PI*2);c.stroke();}
+  c.restore();
+}
+
+const realmAtlas = loadSprite('nine-realms.webp');
+const weatherAtlas = loadSprite('atmosphere.webp');
+function paintRealm(c,w,h,wave,time) {
+  if(!realmAtlas.naturalWidth)return;
+  const rowH = realmAtlas.height/9;
+  const cropWidth=Math.min(realmAtlas.width, rowH*w/h*1.25);
+  const cropX=(realmAtlas.width-cropWidth)*[.48,.25,.66,.49,.52,.77,.72,.52,.53][wave-1];
+  c.drawImage(realmAtlas,cropX,(wave-1)*rowH+2,cropWidth,rowH-4,0,0,w,h);
+  c.save();
+  c.fillStyle='#10132438';c.fillRect(0,0,w,h);
+  function effect(row,x,y,width,height,rate,offset,alpha) {
+    if(!weatherAtlas.naturalWidth)return;
+    const frame=(Math.floor(time*rate)+offset)%6, fw=weatherAtlas.width/6, fh=weatherAtlas.height/4;
+    c.globalAlpha=alpha;c.drawImage(weatherAtlas,frame*fw,row*fh,fw,fh,x,y,width,height);
+  }
+  for(let i=0;i<3;i++)effect(0,(time*(3+i)+i*w/3)%(w+170)-140,4+12*i,184,47,2,i,.32);
+  const type=[3,1,1,3,3,2,1,1,2][wave-1];
+  for(let i=0;i<3;i++)effect(type,210+i*233,112+(i%2)*9,48,37,type===1?7:4,i*2,.8);
+  const snow=wave===8,rain=wave===3;
+  c.fillStyle=snow?'#effbff':wave===6||wave===9?'#dab2ff':'#ffca82';
+  c.strokeStyle='#c4ddef';c.lineWidth=1;
+  for(let i=0;i<26;i++){
+    const x=(i*137+time*(rain?21:7))%w, y=(i*73+time*(rain?102:snow?17:-9)+100000)%h;
+    c.globalAlpha=.32+.14*Math.sin(i+time);
+    if(rain){c.beginPath();c.moveTo(x,y);c.lineTo(x-3,y+9);c.stroke();}
+    else c.fillRect(x,y,snow?2:1.4,snow?2:1.4);
+  }
   c.restore();
 }

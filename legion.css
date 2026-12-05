@@ -53,3 +53,22 @@ header b,#preview,.reserve b{color:#f3d59a}header button,#actions button,.reserv
 #flags{left:1%;top:53%;height:29%}
 #fieldbox.paused .chapterBanner{visibility:hidden}
 #fieldbox.paused:after{top:43%}
+
+#screen.arcade{background:linear-gradient(0deg,#0f1022e6,transparent 60%),url(art/court34.webp) center 40%/cover}
+#screen:not(.arcade){background:linear-gradient(100deg,#0b1022bf,#13132173),url(art/archive.webp) center/cover}
+#screen:has(.runeLayout){background:linear-gradient(100deg,#0b10227d,#14132c77),url(art/observatory.webp) center/cover}
+.skyMap{width:1360px;height:1000px;background:linear-gradient(#10142ea3,#15162b99),url(art/observatory.webp) center/cover}
+.mapCore{left:680px;top:500px}
+.skyMap button{height:34px;min-width:84px;justify-content:center}
+#flags{left:10%;top:20%;height:65%;justify-content:space-around}
+#flags button,#flags button[aria-pressed=true]{--light:#ffca72;position:relative;display:grid;place-items:center;width:44px;height:38px;padding:0;background:none;border:0;border-radius:0;box-shadow:none;color:var(--light);filter:drop-shadow(0 0 4px var(--light));animation:flagGlow 2.3s ease-in-out infinite}
+#flags button:before{content:"";width:29px;height:28px;background:linear-gradient(135deg,#e5bb78,#b07537 45%,#674019);clip-path:polygon(0 0,100% 0,91% 76%,50% 100%,9% 76%)}
+#flags button[aria-pressed=true]{--light:#61eaff}
+#flags button[aria-pressed=true]:before{background:linear-gradient(135deg,#c7fcff,#3bb4d4 50%,#22548a)}
+#flags:has([aria-pressed=true]) button[aria-pressed=false]{animation:none;filter:none;opacity:.64}
+.flagMark{position:absolute;width:15px;height:15px;top:9px;background:#292237;clip-path:polygon(50% 0,100% 64%,66% 51%,66% 90%,34% 90%,34% 51%,0 64%)}
+#lower .flagMark{transform:rotate(180deg)}#air .flagMark{clip-path:polygon(0 5%,40% 29%,50% 54%,60% 29%,100% 5%,84% 55%,61% 74%,50% 96%,37% 73%,15% 56%)}
+@keyframes flagGlow{50%{filter:drop-shadow(0 0 8px var(--light)) brightness(1.17)}}
+@keyframes fivePoses{0%,100%{background-position:0% var(--row,0%)}20%{background-position:25% var(--row,0%)}40%{background-position:50% var(--row,0%)}60%{background-position:75% var(--row,0%)}80%{background-position:100% var(--row,0%)}}
+.motionPortrait.still{background-position:0% var(--row,0%)}
+@media(prefers-reduced-motion:reduce){#flags button{animation:none}}

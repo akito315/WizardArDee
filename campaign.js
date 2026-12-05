@@ -5,7 +5,7 @@ const stages=[
 ];
 function setupStage(){
  const w=g.wave, scale=1+.14*(w-1);
- Object.assign(g,{mode:'battle',elapsed:0,enemies:[],spawn:[],structures:[],fallen:[],shots:[],fx:[],bolts:[],spellImpact:null,reserve:'ready',reserveClock:0,route:g.route===1?1:0,cart:null,boss:null,pulse:8,warning:null,warningCount:0,barrackReward:false,pendingReward:false,reinforce:7});
+ Object.assign(g,{mode:'battle',elapsed:0,enemies:[],spawn:[],structures:[],fallen:[],shots:[],fx:[],bolts:[],spellImpact:null,reserve:'ready',reserveClock:0,route:null,cart:null,boss:null,pulse:8,warning:null,warningCount:0,barrackReward:false,pendingReward:false,reinforce:7});
  function add(type,name,x,hp,lane=-1){const t=structure(name,x,hp*scale,type==='tower'?17*scale:0,165,type);t.lane=lane;g.structures.push(t);return t}
  if(![4,7].includes(w))add('castle',w===9?'魔翼王座':'敵方主城',916,950);
  if([1,2,3,8,9].includes(w))add('tower',w===9?'西翼塔':'前線箭塔',685,440);
@@ -17,7 +17,7 @@ function setupStage(){
  const waves=w===7?3:2;
  for(let band=0;band<waves;band++)for(let i=0;i<6+w;i++)g.spawn.push({time:2+band*(w===7?24:13)+i*.72,type:(i+band)%((w<3)?3:4)});
  g.units.forEach((u,i)=>{u.x=85+Math.min(100,i*7);u.lane=flying(u)?2:u.lane===1?1:0;u.route=u.lane});g.base.hp=g.hp;
- $('route').textContent=(g.route===0?'◆ ':'')+'陸上路';$('lower').textContent=(g.route===1?'◆ ':'')+'陸下路';$('route').ariaPressed=String(g.route===0);$('lower').ariaPressed=String(g.route===1);$('overlay').hidden=true;
+ renderFlags();$('overlay').hidden=true;
  log(stages[w-1].join(' · '));ui()
 }
 function callReserve(castle){
@@ -27,7 +27,7 @@ function callReserve(castle){
 }
 function releaseReserve(){
  g.reserve='deployed';const w=g.wave,types=w===1?[0,0,0]:w===3?[1,1,1,1]:w===9?[1,2,3,4]:[1,0,2,0];
- types.forEach((type,i)=>{let u=enemy(type);u.x=896-i*4;u.reserve=true;if((w===3&&i===3)||type===4){u.name=w===3?'碎角守將':'魔翼女皇';u.hp=u.max*=w===3?4:1.15;g.boss=u}g.enemies.push(u)});
+ types.forEach((type,i)=>{let u=enemy(type);u.x=896-i*4;u.reserve=true;if((w===3&&i===3)||type===4){u.name=w===3?'碎角守將':'魔翼女皇';u.hp=u.max*=w===3?4:1.15;g.boss=u;soundStage.enemyCue(u.t)}g.enemies.push(u)});
  log('城門開啟 · '+types.length+' 名守軍出擊')
 }
 function stageTick(dt){
@@ -44,6 +44,7 @@ function stageTick(dt){
  let altars=g.structures.filter(v=>v.structure==='altar'&&v.hp>0);
  if(hazard==='毒霧'&&!altars.length)return;
  let front=g.units.reduce((x,u)=>Math.max(x,u.x),120);
+ soundStage.enemyCue(({箭雨:2,毒霧:3,衝鋒:1,翼掃:4})[hazard]);
  g.warning={kind:hazard,time:2,at:g.boss?g.boss.x-60:front,altar:altars[g.warningCount++%Math.max(1,altars.length)]};g.pulse=8
  }
  if(g.warning&&(g.warning.time-=dt)<=0){let h=g.warning;g.warning=null;

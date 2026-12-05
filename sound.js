@@ -5,7 +5,7 @@ const soundStage=(()=>{
   function activate(){
     if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();window.battleAudio=ctx;}
     ctx.resume().catch(()=>{});
-    if(!loading)loading=fetch('art/voices.mp3').then(r=>r.arrayBuffer()).then(b=>ctx.decodeAudioData(b)).then(b=>bank=b).catch(()=>{loading=null;});
+    if(!loading)loading=fetch('art/voices34.mp3').then(r=>r.arrayBuffer()).then(b=>ctx.decodeAudioData(b)).then(b=>bank=b).catch(()=>{loading=null;});
     if(profile().sound)tracks[scene].play().catch(()=>{});
   }
   function tone(f,to,len,volume,wave='triangle'){
@@ -17,9 +17,9 @@ const soundStage=(()=>{
   }
   function deploy(u){const id=rosterId(u);if(!ctx||muted)return;
     tone(u.t===undefined?440:160,u.t===undefined?660:115,.12,.035);
-    if(!queue.includes(id)){if(u.t===undefined)queue.splice(queue.findIndex(x=>x>=48)<0?queue.length:queue.findIndex(x=>x>=48),0,id);else queue.push(id);}
-    queue=queue.slice(0,7);
+    if(u.t===undefined&&!queue.includes(id)&&queue.length<7)queue.push(id);
   }
+  function enemyCue(t){if(ctx&&!muted&&!queue.includes(136+t))queue.unshift(136+t);}
   function strike(u){if(!ctx||ctx.currentTime<lastHit)return;lastHit=ctx.currentTime+.09;
     if(u.s===0&&u.k===2)tone(115,40,.19,.1);
     else if(u.range<80)tone(320,55,.095,.055,'sawtooth');
@@ -48,5 +48,5 @@ const soundStage=(()=>{
   }
   document.addEventListener('pointerdown',activate,{once:true});document.addEventListener('keydown',activate,{once:true});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){tracks.forEach(a=>a.pause());clear();}});
-  return {deploy,strike,tone,clear,update,audition};
+  return {enemyCue,deploy,strike,tone,clear,update,audition};
 })();

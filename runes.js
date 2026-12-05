@@ -38,8 +38,9 @@ function runeBoard(tab='星盤',selected=0,suit=0){
  if(tab==='星盤'){
  field.className='skyMap';let drag=null;pane.onpointerdown=e=>{if(e.pointerType==='mouse'&&e.target.tagName!=='BUTTON'){drag=[e.clientX,e.clientY,pane.scrollLeft,pane.scrollTop];pane.setPointerCapture(e.pointerId)}};pane.onpointermove=e=>{if(drag){pane.scrollLeft=drag[2]+drag[0]-e.clientX;pane.scrollTop=drag[3]+drag[1]-e.clientY}};pane.onpointerup=pane.onpointercancel=()=>{drag=null};const centre=[340,250],coords=[],dirs=[[0,-1],[1,0],[0,1],[-1,0]];
  dirs.forEach(([x,y],s)=>{coords[s]=[340+x*95,250+y*65];for(let k=0;k<4;k++){let len=k%2?196:130,off=k<2?-52:52;coords[4+4*s+k]=[340+x*len+y*off,250+y*len+x*off]}});
- const portals=[[450,152],[277,135],[230,152],[450,350],[425,272],[230,350]];coords.push(...portals);
- const canvas=document.createElement('canvas');canvas.width=680;canvas.height=500;field.append(canvas);let c=canvas.getContext('2d');
+ const portals=[[450,152],[340,98],[230,152],[450,350],[427,289],[230,350]];coords.push(...portals);
+ coords.forEach(point=>{point[0]*=2;point[1]*=2});centre[0]*=2;centre[1]*=2;
+ const canvas=document.createElement('canvas');canvas.width=1360;canvas.height=1000;field.append(canvas);let c=canvas.getContext('2d');
  coords.forEach(([x,y],i)=>{for(let parent of requirements(i).length?requirements(i):[-1]){let [a,b]=parent<0?centre:coords[parent];c.strokeStyle=p.owned.includes(i)?'#f5c879':'#4c6986';c.beginPath();c.moveTo(a,b);c.lineTo(x,y);c.stroke()}});
  const core=document.createElement('b');core.textContent='博弈思維';core.className='mapCore';field.append(core);
  coords.forEach(([x,y],i)=>{let n=button(starNames[i],()=>detail(i));n.prepend(runeIcon(i));n.title=starText[i];n.setAttribute('aria-label',starNames[i]);n.value=i;n.style.left=x+'px';n.style.top=y+'px';if(p.owned.includes(i))n.className='lit';field.append(n)});

@@ -1,5 +1,7 @@
-# 少女唔鋤鋤大DEE V3.3
+# 少女唔鋤鋤大DEE V3.4
 
-以靜態網站主機提供本目錄，入口為 index.html 或 game.html。保留 art 子目錄。點擊畫面後啟動配樂，可在設定切換聲音。
+將整個目錄放上靜態網站主機，入口為 index.html 或 game.html。手機請橫向遊玩。點擊主畫面後啟動音樂。
 
-日文出陣語音經 Open JTalk 與 HTS Voice Mei 合成，按角色調整音高、速度及停頓。Mei © 2009–2013 Nagoya Institute of Technology, Department of Computer Science / MMDAgent Project Team，CC BY 3.0，見 art/VOICE-LICENSE.txt。
+16 種基礎兵可兩兩組成 120 款進階兵。戰役先於軍團符文解鎖兩種材料兵及配方，再於戰場用各一名 3★ 材料融合。日文台詞可在武將圖鑑點播。語音以 Kokoro-82M v1.0 合成，各角色採用獨立的神經聲線向量，當中包括多個聲源的混合。日語音素經 Misaki 產生。
+
+戰場背景有九款場景與六格環境特效。空軍固定空路，地面部隊未指定路線時隨機出兵。點亮的藍旗可再按一次取消選擇。
