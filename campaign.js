@@ -18,7 +18,7 @@ function setupStage(){
    if(!wagonArt.src)wagonArt.src='art/grain-wagon.webp';
    if(!horseArt.src)horseArt.src='art/draft-horse.webp';
  }
- if(w===4)g.cart.speed=0;
+ if(g.cart)g.cart.speed=0;
  const waves=w===7?3:2;
  for(let band=0;band<waves;band++)for(let i=0;i<6+w;i++)g.spawn.push({time:2+band*(w===7?24:13)+i*.72,type:(i+band)%((w<3)?3:4)});
  g.units.forEach((u,i)=>{u.x=85+Math.min(100,i*7);u.lane=flying(u)?2:u.lane===1?1:0;u.route=u.lane});g.base.hp=g.hp;
@@ -46,8 +46,8 @@ function stageTick(dt){
  if(g.wave===4){
    cart.speed=escorted?Math.min(12.5,cart.speed+6.25*dt):0;
    cart.x=Math.min(900,cart.x+cart.speed*dt);
- }else if(escorted)cart.x=Math.min(871,cart.x+24*dt);
- if(g.wave===8&&cart.x>=870&&(cart.ramCd-=dt)<=0){const door=g.structures.find(t=>t.structure==='castle');if(!g.structures.some(t=>t.structure==='tower'&&t.hp>0)){cart.ramCd=2;harm(door,door.max*.26,cart);pop(cart.x,2,'撞門！','#ffcb65',1)}}}
+ }else advanceRam(cart,escorted,dt);
+ }
  let hazard=g.wave===2?'箭雨':g.wave===6?'毒霧':g.boss?.hp>0?(g.wave===3?'衝鋒':'翼掃'):null;
  if(g.warning?.altar&&g.warning.altar.hp<=0){pop(g.warning.at,0,'咒印破除','#d5ffa1',.8);g.warning=null;}
  if(hazard&&!g.warning&&(g.pulse-=dt)<=0){
@@ -62,6 +62,30 @@ function stageTick(dt){
  if(h.kind==='毒霧')targets.forEach(u=>{u.bleed=2;u.bleedD=4});if(h.kind==='衝鋒'&&targets.some(u=>u.max>=160)){g.boss.cd=3;pop(g.boss.x,2,'失衡','#ffe695',1.2)}
  else {targets.forEach(u=>{harm(u,36+g.wave*3);if(h.kind==='衝鋒'||h.kind==='翼掃')u.x=Math.max(42,u.x-20)});pop(h.at,2,h.kind,'#ff947e',1)}}
  }
+}
+const ramGateX=871, ramWindup=.85, ramRecovery=1.15;
+function advanceRam(cart,escorted,dt){
+ if(cart.x<ramGateX){
+   cart.speed=escorted?Math.min(9,(cart.speed||0)+3*dt):0;
+   cart.x=Math.min(ramGateX,cart.x+cart.speed*dt);
+   if(cart.x<ramGateX)return;
+ }
+ cart.speed=0;
+ const door=g.structures.find(t=>t.structure==='castle');
+ if(!door||door.hp<=0||g.structures.some(t=>t.structure==='tower'&&t.hp>0))return;
+ if(cart.windup>0){
+   cart.windup=Math.max(0,cart.windup-dt);
+   if(!cart.windup){
+     harm(door,door.max*.26,cart);
+     cart.ramCd=ramRecovery;
+     pop(cart.x,2,'撞門！','#ffcb65',1);
+   }
+ }else if((cart.ramCd=Math.max(0,(cart.ramCd||0)-dt))===0)cart.windup=ramWindup;
+}
+function ramObjective(cart){
+ if(cart.x<ramGateX)return g.units.some(u=>u.hp>0&&Math.abs(u.x-cart.x)<150)?'護送攻城槌':'派兵靠近攻城槌';
+ if(g.structures.some(t=>t.structure==='tower'&&t.hp>0))return '拆除箭塔，再撞城門';
+ return g.structures.some(t=>t.structure==='castle'&&t.hp>0)?'攻城槌撞門中':'擊退城門守軍';
 }
 function stageWon(){if(g.wave===4)return g.cart.x>=899&&g.cart.hp>0;
  if(g.wave===7)return !g.spawn.length&&!g.enemies.length;
@@ -111,9 +135,51 @@ function drawSupplyWagon(c,cart){
  c.restore();
 }
 
+function drawSiegeRam(c,cart){
+ const sheet=loadSprite('siege-ram.webp');
+ if(!sheet.naturalWidth)return;
+ const travel=cart.x-90, moving=cart.speed>0;
+ const bob=moving?Math.sin(travel*.45)*.6:0;
+ const swing=moving?Math.sin(travel*.22)*1.8:0;
+ let thrust=swing;
+ if(cart.windup>0){
+   const p=1-cart.windup/ramWindup;
+   thrust=p<.72?-10*Math.sin(p/.72*Math.PI/2):-10+24*((p-.72)/.28)**2;
+ }else if(cart.x>=ramGateX&&cart.ramCd>0){
+   thrust=14*Math.max(0,1-(ramRecovery-cart.ramCd)/.42);
+ }
+ c.save();c.translate(cart.x,205);
+ c.fillStyle='#21191c55';c.beginPath();c.ellipse(0,-1,46,3,0,0,Math.PI*2);c.fill();
+ for(const axle of [-30,30]){
+   c.save();c.translate(axle,-8);c.rotate(travel/8);
+   c.drawImage(sheet,0,128,68,68,-8,-8,16,16);c.restore();
+ }
+ c.translate(0,bob);
+ c.drawImage(sheet,0,0,384,128,-48,-44,96,34);
+ // Both slings follow the log from fixed anchors under the roof.
+ for(const x of [-20,18]){
+   c.beginPath();c.moveTo(x,-34);c.lineTo(x+thrust,-21);
+   c.strokeStyle='#38262a';c.lineWidth=2.2;c.stroke();
+   c.strokeStyle='#d7b77c';c.lineWidth=.8;c.stroke();
+ }
+ c.drawImage(sheet,68,131,316,55,-37+thrust,-29,84,15);
+ const sinceImpact=ramRecovery-cart.ramCd;
+ if(cart.x>=ramGateX&&sinceImpact>=0&&sinceImpact<.22){
+   c.save();c.globalAlpha=1-sinceImpact/.22;c.strokeStyle='#ffdb81';c.lineWidth=1.8;
+   for(let j=0;j<6;j++){
+     const a=(j-2.5)*.63,dx=Math.cos(a),dy=Math.sin(a),len=4+sinceImpact*55;
+     c.beginPath();c.moveTo(54+dx*len,-23+dy*len);c.lineTo(54+dx*(len+4),-23+dy*(len+4));c.stroke();
+   }
+   c.restore();
+ }
+ c.fillStyle='#251a21';c.fillRect(-24,3,48,4);
+ c.fillStyle='#d4ae65';c.fillRect(-23,4,46*Math.max(0,cart.hp/cart.max),2);
+ c.restore();
+}
+
 function stageDraw(c){
  if(g.cart&&g.wave===4)drawSupplyWagon(c,g.cart);
- else if(g.cart){let x=g.cart.x,y=196;c.fillStyle='#341f25';c.fillRect(x-20,y-14,40,18);c.fillStyle='#be915a';c.fillRect(x-24,y-10,g.wave===8?55:43,6);for(let z of [-13,13]){c.fillStyle='#202836';c.fillRect(x+z-4,y+3,8,8)}c.fillStyle='#fff5d0';c.textAlign='center';c.font='bold 13px system-ui';c.fillText(g.cart.name+' '+Math.ceil(g.cart.hp),x,y-21)}
+ else if(g.cart&&g.wave===8)drawSiegeRam(c,g.cart);
  if(g.warning){let h=g.warning;c.fillStyle='rgba(242,85,64,.23)';c.fillRect(h.at-110,95,220,173);c.fillStyle='#ffe0a1';c.textAlign='center';c.fillText((h.altar?h.altar.name+' · ':'')+h.kind+' '+Math.ceil(h.time),h.at,92)}
  for(let bolt of g.bolts||[]){let t=1-bolt.life/.65;c.strokeStyle=t<.6?'#b7fdff':'#fff8ab';c.lineWidth=3;c.beginPath();for(let j=0;j<=10;j++){let f=j/10,x=bolt.x+(bolt.to-bolt.x)*f,y=bolt.y+(bolt.ty-bolt.y)*f+(j%2?8:-5)*Math.sin(Math.PI*f);if(j)c.lineTo(x,y);else c.moveTo(x,y)}c.stroke()}
 }

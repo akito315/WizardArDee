@@ -20,6 +20,20 @@ function rosterId(u) {
   return u.adv >= 0 ? 16 + u.adv : u.s * 4 + u.k;
 }
 function paintUnit(c,u,x,y,r,phase) {
+  if(u.familiar){
+    const sprite=loadSprite('moon-familiar.webp');
+    if(!sprite.naturalWidth)return false;
+    const frame=Math.floor(g.elapsed*7+u.id)%4;
+    const frameSize=sprite.naturalHeight;
+    const size=r*(u.owner!=null?2.25:2);
+    const bob=Math.sin(g.elapsed*4+u.id)*2.4;
+    const lunge=u.strike>0?6*Math.sin(Math.PI*u.strike/.38):0;
+    c.save();
+    c.translate(x+lunge,y+bob);
+    if(u.death){c.globalAlpha=Math.min(1,u.death*2);c.rotate(.55-u.death)}
+    c.drawImage(sprite,frame*frameSize,0,frameSize,frameSize,-size/2,-size/2,size,size);
+    c.restore();return true;
+  }
   const id=rosterId(u), sheet=unitSheets[id], row=sheetRow(id)*128;
   if (!sheet?.naturalWidth) return false;
   let pose = u.death ? 4 : u.strike > 0 ? Math.min(4,Math.floor((1-u.strike/.38)*5)) : 0;
