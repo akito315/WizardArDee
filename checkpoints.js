@@ -63,6 +63,9 @@ const runSaves=(()=>{
    g=row.state;sel=row.selected;first=row.first;uid=row.uid;g.dealing=false;legionSquads.clear();placeLaneDefenses();
    $('screen').hidden=true;$('overlay').hidden=true;$('flags').hidden=false;
    const p=profile();
+   // An active campaign or midpoint can predate purchases made at the rune board.
+   g.basics=[...new Set([...(g.basics||[]),...p.basics])];
+   g.recipes=[...new Set([...(g.recipes||[]),...p.recipes])];
    g.talents=[...new Set([...(g.talents||[]),...p.owned])];
    $('hint').hidden=!p.hint;$('speed').textContent=g.speed+'×';
    if([3,4].includes(stageType(g.wave))){wagonArt.src='art/grain-wagon.webp';horseArt.src='art/draft-horse.webp'}

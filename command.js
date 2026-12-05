@@ -33,6 +33,11 @@ function readStoredProfile(){
     for(const id of freeBasics)if(id%4!==0&&owned.has(id))p.ap++;
     p.basics=[...new Set([...freeBasics,...owned])];
   }
+  // Unlocks only grow. Preserve purchases present in either verified profile copy.
+  for(const record of valid.slice(1)){
+    p.recipes=[...new Set([...p.recipes,...(record.recipes||[])])];
+    p.basics=[...new Set([...p.basics,...(record.basics||[])])];
+  }
   return p;
 }
 function profile(){
