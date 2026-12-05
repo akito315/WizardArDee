@@ -249,16 +249,21 @@ header .stat{color:#c7c4b6}header .stat strong{color:#fff2d8;font-variant-numeri
 #routeReadout span[data-level="0"] {background:transparent}
 @media(prefers-reduced-motion:reduce){#screen.arcade,#screen.panelScreen{animation:none}}
 
+#fieldbox.paused::after {content:none}
 #pauseAugments {
-  position:absolute;z-index:3;right:5px;top:5px;width:min(42%,330px);max-height:calc(100% - 10px);
-  display:flex;flex-direction:column;box-sizing:border-box;overflow:hidden;
-  color:#fff1d7;background:#152329f2;border-inline-start:2px solid #c8a86a;
+  position:absolute;right:0;top:0;bottom:0;z-index:3;width:min(52%,460px);
+  display:flex;flex-direction:column;color:#fff0d8;background:#15252bf5;
+  border-inline-start:2px solid #c9a367;text-align:left;
 }
 #pauseAugments[hidden]{display:none}
-#pauseAugments summary{display:list-item;cursor:pointer;padding:7px 10px;color:#ffdf9e;font:700 14px var(--display)}
-#augmentCount{margin-inline-start:.35em;font:12px system-ui;color:#d2cfbd}
-#augmentList{max-height:calc(min(31.25cqw,100cqh) - 48px);overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;padding:0 10px 7px;font:12px/1.35 system-ui}
-#augmentList div{padding:5px 0;border-top:1px solid #b49c693e}
-#augmentList b{font-size:13px}
-#augmentList small{margin-inline-start:.55em;color:#e2c48b;font-size:11px}
-#augmentList p{margin:2px 0 0;color:#d2dcd9}
+#pauseTitle {flex:none;margin:0;padding:6px 12px;border-bottom:1px solid #a98e605c;color:#ffdf9e;font:700 clamp(16px,2.2vw,20px) var(--display)}
+#pauseContent {flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:7px 12px 12px;font:13px/1.4 system-ui}
+#pauseStage {color:#e3cfab}
+#pauseSituation {margin:0 0 7px;color:#d2dcd9}
+#pauseContent h3 {margin:0;font:700 15px var(--display);color:#ffdf9e}
+#augmentCount {font:12px system-ui;color:#d2cfbd}
+#augmentList {padding-top:4px}
+#augmentList div {padding:5px 0;border-top:1px solid #b49c693e}
+#augmentList b {font-size:14px}
+#augmentList small {margin-inline-start:.55em;color:#e2c48b;font-size:12px}
+#augmentList p {margin:2px 0 0;color:#d2dcd9}
