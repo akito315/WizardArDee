@@ -126,3 +126,10 @@ footer #flags{position:static;display:flex;flex-direction:row;align-items:center
 footer #flags button,footer #flags button[aria-pressed=true]{width:33%;min-width:0;height:clamp(38px,12vh,65px)}
 #flags #air{--banner:url(art/sky-lantern.webp);--still:url(art/sky-lantern-still.webp)}
 #app:has(#fieldbox.paused) #flags .flagMark{background-image:var(--still);animation-play-state:paused}
+
+.fusionFilters{position:sticky;top:0;z-index:1;grid-column:1/-1;display:flex;gap:8px;padding:5px;background:#11232a}
+.fusionFilters select{min-width:0;flex:1;padding:7px;background:#1c3033;color:#ffe6b6;border:1px solid #857b63;font:inherit}
+.fusionList .fusionPortraits{display:flex;align-items:center;gap:4px;margin:4px 0;color:#d7bd88}
+.fusionPortraits .portrait{width:36px;height:36px;min-width:0;margin:0;flex:none}
+.fusionPortraits .missing{opacity:.4}
+.fusionList>p{grid-column:1/-1;text-align:center}
