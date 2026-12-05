@@ -375,3 +375,68 @@ header .stat{color:#c7c4b6}header .stat strong{color:#fff2d8;font-variant-numeri
 #screen .chapterStages{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:6px}
 #screen .chapterStages button{display:flex;align-items:center;gap:9px;min-height:44px;padding:6px 10px;text-align:left}
 .chapterStages strong{font-family:Georgia,serif;color:#ffdf9f;font-variant-numeric:tabular-nums}
+
+/* Recipes stay readable while the list and the selected entry scroll independently. */
+#fusionBook{
+  width:min(950px,96vw);height:min(520px,94dvh);max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 8px);
+  max-height:96dvh;margin:auto;padding:0;color:#f4edde;background:#15272c;border:1px solid #a38d64;border-radius:8px;
+  box-shadow:0 12px 40px #040b10a8;font:14px/1.45 system-ui;
+}
+#fusionBook[open]{display:flex;flex-direction:column}
+#fusionBook::backdrop{background:#081017ce}
+.fusionHead{display:flex;align-items:center;justify-content:space-between;padding:5px 14px;border-bottom:1px solid #627474}
+.fusionHead h2,#recipeInfo h3{margin:0;color:#ffdfa0;font:700 20px/1.25 var(--display)}
+.fusionHead button,#recipeConfirm{min-height:40px;padding:4px 15px}
+.fusionBody{display:grid;grid-template-columns:minmax(155px,.9fr) minmax(0,1.35fr);flex:1;min-height:0}
+.fusionBrowser,#recipeDetail{display:flex;flex-direction:column;min-height:0;min-width:0}
+#recipeDetail[hidden]{display:none}
+.fusionBrowser{border-right:1px solid #4c6265}
+.fusionFilters{display:flex;flex-wrap:wrap;gap:4px;padding:6px}
+#fusionBook select{min-width:0;min-height:34px;max-width:100%;border:1px solid #677e7f;border-radius:4px;color:#ffe8b8;background:#263b41;font:600 13px system-ui}
+.fusionFilters select{flex:1 1 100px}
+#recipeList,#recipeInfo{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;flex:1;min-height:0}
+#recipeList{padding:0 6px 8px}
+#recipeList button{display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%;min-height:44px;gap:6px;padding:7px 9px;color:#f2eee1;background:#1d3036;border:0;border-bottom:1px solid #42575a;border-radius:0;font:600 15px/1.35 system-ui;white-space:normal}
+#recipeList button[aria-pressed=true]{color:#ffe6a9;background:#324747;box-shadow:inset 3px 0 #e9ba6e}
+#recipeList small{flex:none;font:12px system-ui;color:#c4d8d1}
+#recipeInfo{padding:12px 15px}
+#recipeInfo h3{display:flex;align-items:center;gap:8px}
+#fusionBook .portrait{display:block;flex:none;width:40px;height:40px;margin:0}
+.recipeIngredients{display:flex;gap:7px;margin:12px 0}
+.recipeIngredients>div{flex:1;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 5px;padding:5px;background:#23383d;border-radius:4px}
+.recipeIngredients .portrait{grid-row:span 2}
+.recipeIngredients small{font:12px/1.4 system-ui;color:#c7dbd5}
+#recipeInfo p{margin:8px 0;font-size:15px;line-height:1.5}
+#recipeInfo .recipeNote{font-size:13px;color:#c8d8d2}
+.fusionAction{display:flex;align-items:center;justify-content:flex-end;gap:8px;background:#1b3035;border-top:1px solid #43595c;padding:5px 12px}
+#recipeConfirm{background:#f7cc80;color:#322515;border:0}
+#recipeConfirm:disabled{opacity:1;background:#34484c;color:#d9e2dc}
+@media(max-width:670px){.fusionBody{grid-template-columns:35% 65%}.fusionFilters select{flex-basis:40%}#recipeInfo{padding:6px 9px}#recipeList button{padding-inline:6px;font-size:14px}.recipeIngredients{margin:5px 0}#fusionBook .portrait{width:32px;height:32px}}
+
+.skillRite{position:absolute;z-index:6;width:clamp(112px,19vw,175px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
+.riteField{position:absolute;inset:0;isolation:isolate;animation:riteLife 1.5s linear both;--light:#ffd66b}
+.skillRite.fusion .riteField{--light:#92ffea}
+.riteBand,.riteBurst,.riteMaterial,.riteResult{position:absolute;inset:0}
+.promotion .riteBand{
+  inset:calc(4% + var(--n)*6%);border-radius:50%;
+  background:conic-gradient(from 25deg,transparent 0 9%,#ffd56c 19%,transparent 32% 52%,#b184f0 67%,transparent 80%);
+  -webkit-mask:radial-gradient(transparent 35%,#000 59%,transparent 72%);mask:radial-gradient(transparent 35%,#000 59%,transparent 72%);
+  animation:riteSpiral 900ms ease-in both;animation-delay:calc(var(--n)*45ms);
+}
+.fusion .riteBand{inset:28% 4%;border:3px solid #a2ffe8;border-radius:50%;box-shadow:0 0 7px #2ee5ca,inset 0 0 5px #65f7e5;animation:riteRing .91s ease-in-out both}
+.riteMaterial{display:grid;place-items:center;animation:riteIn .84s ease-in both}
+.promotion .riteMaterial{animation-name:riteOrbit}
+.skillRite .portrait{display:block;width:40%;height:auto;aspect-ratio:1;margin:0;filter:drop-shadow(0 1px 3px #172429)}
+.riteBurst{background:radial-gradient(ellipse,var(--light),transparent 65%);animation:riteFlare 1.24s linear both}
+.fusion .riteBurst{inset:-20% 32%;background:linear-gradient(90deg,transparent,#51e6d9,#f6fff6,#51e6d9,transparent)}
+.riteResult{display:grid;align-content:center;justify-items:center;animation:riteReveal 1.5s ease-out both}
+.riteResult .portrait{width:48%}
+.riteResult b{white-space:nowrap;padding:2px 7px;border-bottom:2px solid var(--light);background:#122026eb;color:#fff1d0;font:700 clamp(12px,1.65vw,18px)/1.25 system-ui}
+@keyframes riteLife{0%{opacity:.3}10%,86%{opacity:1}100%{opacity:0}}
+@keyframes riteSpiral{0%{transform:rotate(calc(var(--n)*60deg)) scale(.55)}38%{transform:rotate(160deg) scale(1.04)}100%{transform:rotate(460deg) scale(.14);opacity:0}}
+@keyframes riteRing{0%{transform:translateY(calc((var(--n) - 1)*65%)) scale(.65);opacity:0}26%,65%{transform:translateY(calc((var(--n) - 1)*65%)) scale(1);opacity:1}100%{transform:scale(.26);opacity:0}}
+@keyframes riteOrbit{0%{transform:translate(calc(var(--side)*33%),0) scale(.8)}38%{transform:translate(0,calc(var(--side)*20%)) scale(.72)}68%{transform:translate(calc(var(--side)*-19%),0) scale(.62)}100%{transform:scale(.15);opacity:0}}
+@keyframes riteIn{0%,25%{transform:translate(calc(var(--side)*32%),calc(var(--side)*18%)) scale(.8)}100%{transform:scale(.18);opacity:0}}
+@keyframes riteFlare{0%,51%,100%{opacity:0;transform:scale(.3)}67%{opacity:.86;transform:scale(1)}}
+@keyframes riteReveal{0%,49%{opacity:0;transform:scale(.45)}65%{opacity:1;transform:scale(1.12)}85%,100%{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.skillRite .riteBand,.skillRite .riteBurst,.skillRite .riteMaterial{display:none}.skillRite .riteResult,.skillRite .riteField{animation:none}}

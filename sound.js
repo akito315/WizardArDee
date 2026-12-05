@@ -8,12 +8,22 @@ const soundStage=(()=>{
     if(!loading)loading=fetch('art/battle-cast.mp3?v=346').then(r=>{if(!r.ok)throw new Error('Voice bank '+r.status);return r.arrayBuffer()}).then(b=>ctx.decodeAudioData(b)).then(b=>bank=b).catch(()=>{loading=null;});
     if(profile().sound)tracks[scene].play().catch(()=>{});
   }
-  function tone(f,to,len,volume,wave='triangle'){
+  function tone(f,to,len,volume,wave='triangle',delay=0){
     if(!ctx||ctx.state!=='running'||muted||document.hidden)return;
-    const o=ctx.createOscillator(),gain=ctx.createGain(),now=ctx.currentTime;
+    const o=ctx.createOscillator(),gain=ctx.createGain(),now=ctx.currentTime+delay;
     o.type=wave;o.frequency.setValueAtTime(f,now);o.frequency.exponentialRampToValueAtTime(to,now+len);
     gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(volume,now+.008);gain.gain.exponentialRampToValueAtTime(.0001,now+len);
-    o.connect(gain).connect(ctx.destination);o.start();o.stop(now+len+.01);
+    o.connect(gain).connect(ctx.destination);o.start(now);o.stop(now+len+.01);
+  }
+  function skillRite(kind){
+    if(!profile().sound)return;
+    if(kind==='promotion'){
+      tone(138,470,.48,.065,'triangle');tone(196,620,.43,.05,'sine',.17);
+      tone(554,554,.32,.06,'triangle',.68);tone(831,831,.48,.046,'sine',.76);
+    }else{
+      [480,640,960].forEach((f,i)=>tone(f,f*1.015,.12,.075,'sine',i*.18));
+      tone(160,980,.27,.05,'sawtooth',.47);tone(1152,768,.45,.045,'sine',.75);
+    }
   }
   const roleBySuit = ['swordwoman','princess','witch','princess'];
   const previous = new Map();
@@ -80,5 +90,5 @@ const soundStage=(()=>{
   }
   document.addEventListener('pointerdown',activate,{once:true});document.addEventListener('keydown',activate,{once:true});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){tracks.forEach(a=>a.pause());clear();}});
-  return {intro,enemyCue,deploy,strike,technique,heal,tone,clear,update,audition};
+  return {intro,enemyCue,skillRite,deploy,strike,technique,heal,tone,clear,update,audition};
 })();

@@ -20,82 +20,82 @@ function readyFusionCount() {
                     : g.recipes.filter(ready).length;
 }
 
-function fuseMenu() {
-  if (!active()) return;
-  const priorMode = g.mode;
-  g.mode = 'menu';
-  const stock = fusionStock();
-  const recipes = ADV.map((recipe, i) => {
-    const ids = recipeMaterials(i);
-    const learned = learnt(i);
-    const stars=matchingStars(ids,stock);
-    return {i, recipe, ids, learned, stars, ready: learned && stars.length>0};
-  }).sort((a,b) => Number(b.ready) - Number(a.ready) || Number(b.learned) - Number(a.learned) || a.i - b.i);
-  const available = recipes.filter(entry => entry.ready).length;
-  const learned = recipes.filter(entry => entry.learned).length;
-  function leave() {
-    g.mode = priorMode;
-    $('overlay').hidden = true;
-    list.remove();
-    ui();
-  }
-  overlay('進階融合', '兩名指定基礎兵同星就可以融合。揀想用嘅星數，消耗兩兵，進階兵繼承星數。', [['返回戰場', leave]]);
-  const list = document.createElement('div');
-  list.className = 'fusionList';
-  const filters = document.createElement('div');
-  filters.className = 'fusionFilters';
-  function select(label, options) {
-    const el = document.createElement('select');
-    el.setAttribute('aria-label', label);
-    for (const [value, text] of options) el.add(new Option(text, value));
-    el.onchange = render;
-    filters.append(el);
-    return el;
-  }
-  const state = select('配方狀態', [['all', '全部配方 · '+recipes.length], ['learned','已學配方 · '+learned], ['ready','可立即融合 · '+available]]);
-  state.value = available ? 'ready' : learned ? 'learned' : 'all';
-  const material = select('材料兵種', [[-1,'全部材料兵'], ...N.flat().map((name,i) => [i,name])]);
-  function render() {
-    list.replaceChildren(filters);
-    const chosen = Number(material.value);
-    const visible = recipes.filter(r => (chosen < 0 || r.ids.includes(chosen)) &&
-      (state.value === 'all' || (state.value === 'ready' ? r.ready : r.learned)));
-    function addCard(r,star) {
-      const card = button('', () => { if (fuseUnit(r.i,star)) leave(); });
-      card.disabled = !r.ready;
-      card.className = r.ready ? 'readyFusion' : '';
-      const heading = document.createElement('b');
-      heading.textContent = r.recipe[0]+(star===null?'':'　'+star+'★');
-      const status = document.createElement('small');
-      status.textContent = r.ready ? '融合出陣' : r.learned ? '等待同星材料' : '未學配方 · 於軍團符文解鎖';
-      const art = document.createElement('div');
-      art.className = 'fusionPortraits';
-      for (const id of r.ids) {
-        const tile = portrait(id);
-        if (!stock[id].some(row=>row.length)) tile.classList.add('missing');
-        art.append(tile);
-        art.append(id === r.ids[0] ? '＋' : '→');
-      }
-      art.append(portrait(16 + r.i));
-      const requirements = document.createElement('small');
-      requirements.textContent = r.ids.map(id => N.flat()[id]+(star===null?'':' '+star+'★')).join(' ＋ ');
-      const skill = document.createElement('small');
-      skill.textContent = r.recipe[5];
-      card.append(heading, art, requirements, skill, status);
-      list.append(card);
+function fuseMenu(){
+  if(!active())return;
+  const book=$('fusionBook'),list=$('recipeList'),detail=$('recipeDetail'),info=$('recipeInfo');
+  const state=$('recipeState'),material=$('recipeMaterial'),star=$('recipeStar'),confirm=$('recipeConfirm');
+  const prior=g.mode,stock=fusionStock(),names=N.flat();
+  g.mode='menu';
+  const recipes=ADV.map((recipe,i)=>{
+    const ids=recipeMaterials(i),learned=learnt(i),stars=matchingStars(ids,stock);
+    return {i,recipe,ids,learned,stars,ready:learned&&stars.length>0};
+  }).sort((a,b)=>Number(b.ready)-Number(a.ready)||Number(b.learned)-Number(a.learned)||a.i-b.i);
+  const ready=recipes.filter(r=>r.ready).length,learned=recipes.filter(r=>r.learned).length;
+  state.replaceChildren(new Option('全部配方 · '+recipes.length,'all'),new Option('已學 · '+learned,'learned'),new Option('可融合 · '+ready,'ready'));
+  state.value=ready?'ready':learned?'learned':'all';
+  material.replaceChildren(new Option('全部材料兵',-1),...names.map((name,id)=>new Option(name,id)));
+  let current=null,lastButton=null;
+  function selectRecipe(r,row){
+    current=r;
+    if(lastButton)lastButton.setAttribute('aria-pressed','false');
+    lastButton=row;row.setAttribute('aria-pressed','true');
+    detail.hidden=false;info.replaceChildren();info.scrollTop=0;
+    const title=document.createElement('h3');title.textContent=r.recipe[0];title.prepend(portrait(16+r.i));
+    const materials=document.createElement('div');materials.className='recipeIngredients';
+    for(const id of r.ids){
+      const ingredient=document.createElement('div'),name=document.createElement('strong'),held=document.createElement('small');
+      name.textContent=names[id];const ranks=stock[id].flatMap((units,n)=>units.length?[n+'★']:[]);
+      held.textContent=ranks.length?'在場 '+ranks.join('、'):'未上陣';
+      ingredient.append(portrait(id),name,held);materials.append(ingredient);
     }
-    for(const r of visible){
-      if(r.ready)r.stars.forEach(star=>addCard(r,star));
-      else addCard(r,null);
-    }
-    if (!visible.length) {
-      const message = document.createElement('p');
-      message.textContent = '目前冇符合條件嘅配方。可以切換配方狀態或材料兵種。';
-      list.append(message);
-    }
-    list.scrollTop = 0;
+    const skill=document.createElement('p');skill.textContent=r.recipe[5];
+    info.append(title,materials,skill);
+    const note=document.createElement('p');note.className='recipeNote';
+    note.textContent=!r.learned?'未解鎖 · 可到軍團符文學習':r.ready?'消耗兩名同星材料兵，成品繼承星數。':'需要兩種材料兵各一名，並達到相同星數。';
+    info.append(note);
+    star.replaceChildren(...r.stars.map(n=>new Option(n+'★',n)));star.hidden=!r.ready;
+    confirm.disabled=!r.ready;confirm.textContent=r.ready?'融合出陣':r.learned?'等待同星材料':'配方未解鎖';
   }
-  render();
-  $('choices').before(list);
-  ui();
+  function filter(){
+    list.replaceChildren();lastButton=current=null;detail.hidden=true;
+    for(const r of recipes){
+      if(material.value!=='-1'&&!r.ids.includes(Number(material.value)))continue;
+      if(state.value==='ready'&&!r.ready||state.value==='learned'&&!r.learned)continue;
+      const row=button(r.recipe[0],()=>selectRecipe(r,row)),status=document.createElement('small');
+      row.setAttribute('aria-pressed','false');
+      status.textContent=r.ready?'可融合':r.learned?'已學':'未解鎖';row.append(status);list.append(row);
+      if(!current)selectRecipe(r,row);
+    }
+    if(!current)list.textContent='冇符合條件嘅配方。';
+    list.scrollTop=0;
+  }
+  state.onchange=material.onchange=filter;
+  confirm.onclick=()=>{if(current?.ready&&fuseUnit(current.i,Number(star.value)))book.close()};
+  $('fusionBack').onclick=()=>book.close();
+  book.onclose=()=>{g.mode=prior;ui();$('fuse').focus({preventScroll:true})};
+  filter();book.showModal();ui();
+}
+
+// Visual time continues through tactical pause. The presentation never blocks battle input.
+function showSkillRite(kind,materials,result,count=1){
+  document.querySelector('.skillRite')?.remove();
+  const rite=document.createElement('div');
+  rite.className='skillRite '+kind;
+  rite.style.left=Math.max(17,Math.min(83,result.x/9.6))+'%';
+  rite.style.top=Math.max(30,Math.min(68,bodyY(result)/3))+'%';
+  const field=document.createElement('div');field.className='riteField';
+  for(let i=0;i<3;i++){
+    const band=document.createElement('i');band.className='riteBand';band.style.setProperty('--n',i);field.append(band);
+  }
+  for(const [i,unit] of materials.entries()){
+    const carrier=document.createElement('div');carrier.className='riteMaterial';carrier.style.setProperty('--side',i?1:-1);
+    carrier.append(portrait(rosterId(unit)));field.append(carrier);
+  }
+  const burst=document.createElement('i');burst.className='riteBurst';field.append(burst);
+  const outcome=document.createElement('div');outcome.className='riteResult';
+  const label=document.createElement('b');
+  label.textContent=result.name+' '+result.star+'★'+(count>1?' · 升星 ×'+count:'');
+  outcome.append(portrait(rosterId(result)),label);field.append(outcome);rite.append(field);
+  $('fieldbox').append(rite);soundStage.skillRite(kind);
+  setTimeout(()=>rite.remove(),1530);
 }
