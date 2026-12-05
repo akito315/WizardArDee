@@ -2,7 +2,7 @@
 const chapterEncounters=[
  {name:'玄甲虎牢',goal:'擋住衝鋒，擊破小王',type:3,realm:3,duel:true,
   attacks:[[2,1,[0,0,0]],[8,0,[1,1]],[14,2,[2,2]],[22,0,[1]]]},
- {name:'赤羽封空',goal:'備弓迎空襲，守住三波',type:7,realm:2,
+ {name:'赤羽封空',goal:'擊破空堡，清除三波飛兵',type:7,realm:2,
   attacks:[[2,2,[2,2,2,2]],[15,1,[0,1,0,1,0]],[29,2,[2,2,2,2,2,2]]]},
  {name:'南北連營',goal:'先拔近營，再斷下路援軍',type:5,realm:5,
   attacks:[[2,0,[1,1,1]],[9,1,[0,0,0,0,0]],[24,2,[2,2,2]]]},
@@ -20,13 +20,15 @@ const chapterEncounters=[
   attacks:[[2,2,[2,2,2]],[18,1,[0,0,0],true],[40,0,[3,0,0],true],[63,1,[1,1,0],true]]},
  {name:'禁軍雙寨',goal:'斷兩寨援兵，留兵迎禁軍',type:5,realm:5,
   attacks:[[2,1,[3,1,3]],[11,0,[0,0,0,0]],[21,2,[2,2,2,2]],[35,1,[3,3,1]]]},
- {name:'天門決戰',goal:'破雙翼塔、開城門、討伐天門女皇',type:9,realm:9,
+ {name:'天門決戰',goal:'拆空堡、雙塔，討伐天門女皇',type:9,realm:9,
   attacks:[[2,2,[2,2,2,2]],[13,0,[1,3,1]],[20,1,[0,0,0,0,0]],[30,2,[2,2,2]]]}
 ];
 const encounter=w=>chapterEncounters[w-10];
 const stageType=w=>encounter(w)?.type??w;
 function fieldObjective(){
  const spec=encounter(g.wave),next=g.spawn[0];
+ const fort=g.structures.find(v=>v.structure==='skyfort'&&v.hp>0&&v.pulseIn<=2);
+ if(fort)return '空堡全軍脈衝　'+Math.ceil(fort.pulseIn)+' 秒';
  if(spec&&next&&next.time-g.elapsed<=7){
    const route=['上路','下路','空路'][next.lane];
    const force=next.commander|| (next.ambush?'伏兵':next.type===2?'空襲':'敵援');
@@ -103,6 +105,10 @@ function setupStage(){
  if(!spec?.duel&&![4,7].includes(w))add('castle',w===9?'魔翼王座':'敵方主城',916,950);
  if(!spec?.duel&&[1,2,3,8,9].includes(w))add('tower',w===9?'西翼塔':'前線箭塔',685,440);
  if(w===9||spec?.secondTower)add('tower','東翼塔',793,530);
+ if(g.wave===11||g.wave===20){
+   const fort=add('skyfort','浮空敵城',g.wave===11?755:742,g.wave===11?260:370,2);
+   fort.pulseIn=12;fort.sortieIn=7;
+ }
  if(w===5){add('barracks','上路牛魔營',688,650,0);add('barracks','下路赤羽營',809,650,1)}
  if(w===6){add('altar','西祭壇',665,430,0);add('altar','東祭壇',790,540,1)}
  if(w===6){let priest=enemy(3);priest.name='祭壇蛇后';priest.x=807;priest.hp=priest.max*=3;g.enemies.push(priest)}
@@ -136,6 +142,17 @@ function releaseReserve(){
 }
 function stageTick(dt){
  const w=stageType(g.wave);
+ const fort=g.structures.find(v=>v.structure==='skyfort'&&v.hp>0);
+ if(fort){
+   fort.pulseIn-=dt;fort.sortieIn-=dt;
+   if(fort.sortieIn<=0){
+     const flyer=enemy(2);flyer.x=fort.x-30;g.enemies.push(flyer);fort.sortieIn+=10;
+   }
+   if(fort.pulseIn<=0){
+     for(const u of g.units)if(u.hp>0)harm(u,g.wave===11?14:21,fort);
+     fort.pulseIn+=12;fort.lastPulse=g.elapsed;soundStage.tone(260,65,.35,.06);
+   }
+ }
  if(g.spellImpact&&(g.spellImpact.life-=dt)<=0)g.spellImpact=null;
  if(g.reserve==='warning'&&(g.reserveClock-=dt)<=0)releaseReserve();
  if(w===5){g.reinforce-=dt;if(g.reinforce<=0){g.reinforce=7;for(let t of g.structures.filter(t=>t.structure==='barracks'&&t.hp>0)){let u=enemy(g.wave===19?(t.lane===0?2:3):(t.lane===0?1:0));u.x=t.x;u.lane=flying(u)?2:t.lane;g.enemies.push(u)}}}
@@ -193,7 +210,7 @@ function ramObjective(cart){
 }
 function stageWon(){const w=stageType(g.wave);if(encounter(g.wave)?.duel)return !g.spawn.length&&g.boss?.hp<=0&&!g.enemies.some(u=>u.hp>0);
  if(w===4)return g.cart.x>=899&&g.cart.hp>0;
- if(w===7)return !g.spawn.length&&!g.enemies.length;
+ if(w===7)return !g.spawn.length&&!g.enemies.length&&!g.structures.some(v=>v.structure==='skyfort'&&v.hp>0);
  if(w===8&&(!g.cart||g.cart.hp<=0||g.cart.x<ramGateX))return false;
  return g.reserve==='deployed'&&!g.enemies.some(u=>u.reserve&&u.hp>0)&&g.structures.find(t=>t.structure==='castle')?.hp<=0
 }

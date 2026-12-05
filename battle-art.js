@@ -180,14 +180,34 @@ function paintRealm(c,w,h,wave,time) {
   c.restore();
 }
 
+const skyFortArt=loadSprite('sky-fort.webp');
 const enemyKeeps=loadSprite('enemy-keeps.webp');
 function buildingFoot(v){
   return v.lane===0?197:v.lane===1?264:253;
 }
 function buildingAimY(v){
+  if(v.structure==='skyfort')return 66;
   return v.lane===0?164:v.lane===1?231:150;
 }
 function paintBuilding(c,v){
+  if(v.structure==='skyfort'){
+    if(v.hp<=0)return;
+    const y=68+3*Math.sin(g.elapsed*2),x=v.x;
+    c.save();
+    if(skyFortArt.naturalWidth)c.drawImage(skyFortArt,x-43,y-34,86,68);
+    c.fillStyle='#291c32';c.fillRect(x-28,y-35,56,4);
+    c.fillStyle='#d495f7';c.fillRect(x-28,y-35,56*v.hp/v.max,4);
+    if(v.pulseIn<=2){
+      c.strokeStyle='#f4ccff';c.lineWidth=2;
+      c.beginPath();c.ellipse(x,y+22,7+v.pulseIn*11,4+v.pulseIn*5,0,0,Math.PI*2);c.stroke();
+    }
+    const p=(g.elapsed-(v.lastPulse??-2))/.65;
+    if(p>=0&&p<1){
+      c.globalAlpha=1-p;c.strokeStyle='#dcadff';c.lineWidth=3;
+      c.beginPath();c.ellipse(x,y+17,8+900*p,6+330*p,0,0,Math.PI*2);c.stroke();
+    }
+    c.restore();return;
+  }
   const k={base:0,castle:1,tower:2,barracks:3,altar:4}[v.structure];
   const large=k<2, x=large?(k===0?63:897):v.x, foot=buildingFoot(v);
   const size=large?215:v.lane>=0?82:k===2?107:94;
