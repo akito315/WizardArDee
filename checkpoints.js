@@ -94,6 +94,7 @@ const runSaves=(()=>{
  }
  function restore(row){
    g=row.state;sel=row.selected;first=row.first;uid=row.uid;g.dealing=false;legionSquads.clear();placeLaneDefenses();restoreSeventhOrders();
+   if(g.cart)g.cart.lane=1;
    $('screen').hidden=true;$('overlay').hidden=true;$('flags').hidden=false;
    const p=profile();
    // An active campaign or midpoint can predate purchases made at the rune board.

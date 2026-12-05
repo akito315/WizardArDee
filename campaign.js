@@ -130,12 +130,12 @@ function placeLaneDefenses(){
  for(const altar of g.structures.filter(t=>t.structure==='altar'))altar.name=altar.lane===1?'下路祭壇':'上路祭壇';
 }
 // Coordinates measured from each side's edge. The body sits 21px above the road.
-const gateFork=153, upperRoad=227, airDeck=148,enemyAirDeck=105;
+const alliedGateX=95, gateFork=153, upperRoad=227, airDeck=148,enemyAirDeck=105;
 function leaveGate(u,route){
  const enemySide=u.t!==undefined;
  u.route=flying(u)?2:route===1?1:0;
  u.lane=u.route===2?2:1;
- const start=u.route===2?(enemySide?enemyAirDeck:airDeck):enemySide?116:95;
+ const start=u.route===2?(enemySide?enemyAirDeck:airDeck):enemySide?116:alliedGateX;
  u.x=enemySide?960-start:start;
  u.leavingGate=true;
 }
@@ -199,7 +199,7 @@ function setupStage(){
  if(w===5){add('barracks','上路牛魔營',688,650,0);add('barracks','下路赤羽營',809,650,1)}
  if(w===6){add('altar','西祭壇',665,430,0);add('altar','東祭壇',790,540,1)}
  if(w===6){let priest=enemy(3);priest.name='祭壇蛇后';leaveGate(priest,priest.lane);priest.hp=priest.max*=3;g.enemies.push(priest)}
- if(w===4||w===8){g.cart=structure(w===4?'糧車':'攻城槌',90,w===4?700:1200,0,0,'cart');g.cart.ramCd=0}
+ if(w===4||w===8){g.cart=structure(w===4?'糧車':'攻城槌',alliedGateX,w===4?700:1200,0,0,'cart');g.cart.lane=1;g.cart.ramCd=0}
  if(w===3||w===4){
    if(!wagonArt.src)wagonArt.src='art/grain-wagon.webp';
    if(!horseArt.src)horseArt.src='art/draft-horse.webp';
@@ -249,7 +249,7 @@ function stageTick(dt){
  if(cart&&cart.hp>0){
  const escorted=g.units.some(u=>u.hp>0&&Math.abs(u.x-cart.x)<150);
  if(w===4){
-   const maxSpeed=g.wave===4?11.25:12.5;
+   const maxSpeed=g.wave===4?18:20;
    cart.speed=escorted?Math.min(maxSpeed,(cart.speed||0)+maxSpeed*dt/2):0;
    cart.x=Math.min(900,cart.x+cart.speed*dt);
  }else advanceRam(cart,escorted,dt);
@@ -272,7 +272,7 @@ function stageTick(dt){
 const ramGateX=871, ramWindup=.85, ramRecovery=1.15;
 function advanceRam(cart,escorted,dt){
  if(cart.x<ramGateX){
-   cart.speed=escorted?Math.min(9,(cart.speed||0)+3*dt):0;
+   cart.speed=escorted?Math.min(14.4,(cart.speed||0)+4.8*dt):0;
    cart.x=Math.min(ramGateX,cart.x+cart.speed*dt);
    if(cart.x<ramGateX)return;
  }
@@ -284,7 +284,7 @@ function advanceRam(cart,escorted,dt){
    if(!cart.windup){
      harm(door,door.max*.26,cart);
      cart.ramCd=ramRecovery;
-     pop(cart.x,2,'撞門！','#ffcb65',1);
+     pop(cart.x,cart.lane,'撞門！','#ffcb65',1);
    }
  }else if((cart.ramCd=Math.max(0,(cart.ramCd||0)-dt))===0)cart.windup=ramWindup;
 }
@@ -306,8 +306,8 @@ function stageWon(){const w=stageType(g.wave);if(encounter(g.wave)?.duel)return 
 }
 const wagonArt=new Image(),horseArt=new Image();
 function drawSupplyWagon(c,cart){
- const travel=cart.x-90;
- const scale=.24, ground=205, moving=cart.speed>0;
+ const travel=Math.max(0,cart.x-alliedGateX);
+ const scale=.24, ground=bodyY(cart)+21, moving=cart.speed>0;
  const sway=moving?Math.sin(travel*.44)*2.4:0;
  c.save();
  const displayScale=.52;
@@ -354,7 +354,7 @@ function drawSupplyWagon(c,cart){
 function drawSiegeRam(c,cart){
  const sheet=loadSprite('siege-ram.webp');
  if(!sheet.naturalWidth)return;
- const travel=cart.x-90, moving=cart.speed>0;
+ const travel=Math.max(0,cart.x-alliedGateX), moving=cart.speed>0;
  const bob=moving?Math.sin(travel*.45)*.6:0;
  const swing=moving?Math.sin(travel*.22)*1.8:0;
  let thrust=swing;
@@ -364,7 +364,7 @@ function drawSiegeRam(c,cart){
  }else if(cart.x>=ramGateX&&cart.ramCd>0){
    thrust=14*Math.max(0,1-(ramRecovery-cart.ramCd)/.42);
  }
- c.save();c.translate(cart.x,205);
+ c.save();c.translate(cart.x,bodyY(cart)+21);
  c.fillStyle='#21191c55';c.beginPath();c.ellipse(0,-1,46,3,0,0,Math.PI*2);c.fill();
  for(const axle of [-30,30]){
    c.save();c.translate(axle,-8);c.rotate(travel/8);
