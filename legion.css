@@ -228,3 +228,15 @@ header .stat{color:#c7c4b6}header .stat strong{color:#fff2d8;font-variant-numeri
 .modeArrow::before {content:'';width:15px;height:15px;border:solid #ffdb86;border-width:4px 4px 0 0;transform:rotate(45deg);filter:drop-shadow(1px 2px 1px #502e1b)}
 .modeArrow[data-side="left"]::before {transform:rotate(-135deg)}
 @media(prefers-reduced-motion:reduce) {#screen #modeDeck .modeCard {transition:none}}
+
+#app {grid-template-rows:34px 24px minmax(0,1fr) clamp(82px,18vh,145px)}
+#routeReadout {display:grid;grid-template-columns:repeat(3,1fr);gap:2px;color:#c7d6d2}
+#routeReadout span {display:flex;align-items:center;justify-content:center;gap:.6em;background:#1a2a2e;font-size:clamp(12px,1.5vw,15px);line-height:1}
+#routeReadout b {letter-spacing:.08em}
+#routeReadout em {font-style:normal}
+#routeReadout em::before {content:'•';margin-right:.3em}
+#routeReadout [data-level="1"] {background:#61481f;color:#fff1bb;box-shadow:inset 0 -2px #ddae52}
+#routeReadout [data-level="1"] em::before {content:'▲'}
+#routeReadout [data-level="2"] {background:#8d3031;color:white;box-shadow:inset 0 -3px #ff9f77;font-weight:bold}
+#routeReadout [data-level="2"] em::before {content:'⚠'}
+@media(max-height:500px) {#app {grid-template-rows:30px 22px minmax(0,1fr) clamp(85px,25vh,102px)}}
