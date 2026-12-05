@@ -1,32 +1,59 @@
 // The unit records remain the save format and the source of individual skills and fusion materials.
 // Current HP is stored as each member's proportional share of the pool.
 const legionSquads=(()=>{
-  let byMember=new WeakMap(),groups=[],signature=[],lastWave=-1;
-  function clear(){byMember=new WeakMap();groups=[];signature=[];lastWave=-1}
+  const basicRoles=[
+    ['近攻','近攻','近攻','近攻'], ['射手','射手','射手','射手'],
+    ['回復','法師','法師','法師'], ['攻城','攻城','近攻','支援']
+  ];
+  const originalRoles=['近攻','近攻','射手','回復','攻城','攻城','射手','近攻','近攻','射手','攻城','法師'];
+  const styleRoles=['近攻','射手','回復','攻城','法師','近攻'];
+  const spacing=6, slack=2;
+  let byMember=new WeakMap(), formations=new WeakMap(), groups=[],signature=[],lastWave=-1;
+  function role(u){
+    return u.adv>=0?(originalRoles[u.adv]||styleRoles[styles[u.adv-12]]):basicRoles[u.s][u.k];
+  }
+  function clear(){byMember=new WeakMap();formations=new WeakMap();groups=[];signature=[];lastWave=-1}
+  function atFormation(team){
+    return team.members.every((u,i)=>team.front.x-u.x<=i*spacing+slack);
+  }
+  function connect(members,role){
+    const team={members,front:members[0],role};
+    for(const u of members)byMember.set(u,team);
+    changeHealth(team.front,0);
+  }
   function sync(){
     const units=g.units;
     if(g.wave===lastWave&&signature.length===units.length&&signature.every((s,i)=>
-      s.unit===units[i]&&s.star===units[i].star&&s.lane===units[i].lane&&s.alive===(units[i].hp>0)&&s.familiar===!!units[i].familiar))return;
+      s.unit===units[i]&&s.star===units[i].star&&s.lane===units[i].lane&&s.alive===(units[i].hp>0)&&s.familiar===!!units[i].familiar&&s.role===role(units[i])))return;
+    const previous=g.wave===lastWave?byMember:new WeakMap();
     clear();lastWave=g.wave;
     const buckets=new Map();
     signature=units.map(unit=>{
+      const type=role(unit);
       if(unit.hp>0&&!unit.familiar){
-        const key=unit.lane*4+unit.star;
+        const key=[unit.lane,unit.star,type].join('/');
         if(!buckets.has(key))buckets.set(key,[]);
         buckets.get(key).push(unit);
       }
-      return {unit,star:unit.star,lane:unit.lane,alive:unit.hp>0,familiar:!!unit.familiar};
+      return {unit,star:unit.star,lane:unit.lane,alive:unit.hp>0,familiar:!!unit.familiar,role:type};
     });
     for(const bucket of buckets.values()){
       let offset=0;
       while(bucket.length-offset>=3){
         const left=bucket.length-offset;
         const size=left===6?3:left===7?4:Math.min(5,left);
-        const members=bucket.slice(offset,offset+size).sort((a,b)=>a.range-b.range||a.id-b.id);
-        const team={members,front:members[0]};
+        const members=bucket.slice(offset,offset+size).sort((a,b)=>b.x-a.x||a.id-b.id);
+        const team={members,front:members[0],role:role(members[0]),steps:new Map()};
         groups.push(team);
-        for(const u of members)byMember.set(u,team);
-        changeHealth(members[0],0);
+        for(const u of members)formations.set(u,team);
+        const old=previous.get(members[0]);
+        team.ready=atFormation(team)||(old&&members.every(u=>previous.get(u)===old));
+        if(team.ready)connect(members,team.role);
+        else{
+          // Keep an assembled squad's health pool while a new recruit catches up.
+          const existing=members.find(u=>previous.get(u)?.members.filter(m=>members.includes(m)).length>=3);
+          if(existing)connect(members.filter(u=>previous.get(u)===previous.get(existing)),team.role);
+        }
         offset+=size;
       }
     }
@@ -57,15 +84,35 @@ const legionSquads=(()=>{
     const seen=new Set();
     return units.filter(u=>{const key=byMember.get(u)||u;if(seen.has(key))return false;seen.add(key);return true});
   }
-  function advance(dt){
-    for(const {front,members} of groups){
+  function planStep(u,step,target){
+    const team=formations.get(u);
+    if(!team)return false;
+    team.steps.set(u,u===team.front&&target&&target.x<u.x?0:step);
+    return true;
+  }
+  function advance(){
+    for(const team of groups){
+      const {front,members,steps}=team;
+      let leadStep=steps.get(front)||0;
       for(let i=1;i<members.length;i++){
-        const u=members[i],desired=Math.max(42,front.x-i*6),gap=desired-u.x;
-        if(u.freeze>0||u.hp<=0)continue;
-        const step=u.spd*dt;
-        u.x+=Math.sign(gap)*Math.min(Math.abs(gap),step);
+        const u=members[i];
+        const gap=front.x-i*spacing-u.x;
+        if(gap>slack){leadStep=0;break}
+        leadStep=Math.min(leadStep,Math.max(0,(steps.get(u)||0)-gap));
+      }
+      const leadX=front.x+Math.min(leadStep,Math.max(0,914-front.x));
+      for(let i=0;i<members.length;i++){
+        const u=members[i];
+        const step=Math.min(steps.get(u)||0,Math.max(0,leadX-i*spacing-u.x));
+        u.moving=step>0;
+        u.x+=step;
+      }
+      steps.clear();
+      if(!team.ready&&members.every(u=>u.hp>0)&&atFormation(team)){
+        connect(members,team.role);
+        team.ready=true;
       }
     }
   }
-  return {sync,clear,changeHealth,hit,targets,advance,of:u=>byMember.get(u)};
+  return {sync,clear,changeHealth,hit,targets,planStep,advance,of:u=>byMember.get(u)};
 })();

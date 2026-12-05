@@ -51,7 +51,7 @@ function groupUnitTags(sorted, context, fieldWidth) {
     if(team&&team.front!==unit)continue;
     const lane = flying(unit) ? 2 : unit.lane;
     const row = rows[lane*2+Number(enemy)];
-    let group = {firstX:unit.x, lastX:unit.x, name:team?'小隊':unit.name, star:unit.star||0,
+    let group = {firstX:unit.x, lastX:unit.x, name:team?team.role+'隊':unit.name, star:unit.star||0,
       teams:team?1:0, sameName:true, sameStar:true, count:team?.members.length||1, hp:team?team.members.reduce((sum,m)=>sum+m.hp,0):unit.hp, max:team?team.members.reduce((sum,m)=>sum+m.max,0):unit.max, enemy,
       elite:unit.elite, bossName:unit===g.boss ? unit.name : ''};
     fitTag(group,context,fieldWidth);
