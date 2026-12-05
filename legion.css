@@ -172,3 +172,5 @@ header .stat{color:#c7c4b6}header .stat strong{color:#fff2d8;font-variant-numeri
   #cards .hand .card {height:min(13.5vh,60px)}
   #cards .card.sel {transform:translateY(-5px) rotate(0deg)}
 }
+
+.runeSubcategories{flex-basis:100%;display:flex;flex-wrap:wrap;gap:3px;margin-top:3px;padding-top:4px;border-top:1px solid #ac947747}

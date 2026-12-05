@@ -14,7 +14,10 @@ function setupStage(){
  if(w===6){add('altar','西祭壇',665,430,0);add('altar','東祭壇',790,540,1)}
  if(w===6){let priest=enemy(3);priest.name='祭壇蛇后';priest.x=807;priest.hp=priest.max*=3;g.enemies.push(priest)}
  if(w===4||w===8){g.cart=structure(w===4?'糧車':'攻城槌',90,w===4?700:1200,0,0,'cart');g.cart.ramCd=0}
- if((w===3||w===4)&&!wagonArt.src)wagonArt.src='art/grain-wagon.webp';
+ if(w===3||w===4){
+   if(!wagonArt.src)wagonArt.src='art/grain-wagon.webp';
+   if(!horseArt.src)horseArt.src='art/draft-horse.webp';
+ }
  if(w===4)g.cart.speed=0;
  const waves=w===7?3:2;
  for(let band=0;band<waves;band++)for(let i=0;i<6+w;i++)g.spawn.push({time:2+band*(w===7?24:13)+i*.72,type:(i+band)%((w<3)?3:4)});
@@ -64,13 +67,19 @@ function stageWon(){if(g.wave===4)return g.cart.x>=899&&g.cart.hp>0;
  if(g.wave===7)return !g.spawn.length&&!g.enemies.length;
  return g.reserve==='deployed'&&!g.enemies.some(u=>u.reserve&&u.hp>0)&&g.structures.find(t=>t.structure==='castle')?.hp<=0
 }
-const wagonArt=new Image();
+const wagonArt=new Image(),horseArt=new Image();
 function drawSupplyWagon(c,cart){
  const travel=cart.x-90;
  const scale=.24, ground=205, moving=cart.speed>0;
  const sway=moving?Math.sin(travel*.44)*2.4:0;
  c.save();
- c.translate(cart.x,ground);
+ const artX=cart.x-42;
+ c.translate(artX,ground);
+ if(horseArt.naturalWidth){
+   const frame=moving?Math.floor(travel/3.8)%4:0;
+   c.fillStyle='rgba(30,20,24,.20)';c.beginPath();c.ellipse(74,-1,21,2.4,0,0,2*Math.PI);c.fill();
+   c.drawImage(horseArt,192*frame,0,192,160,44,-52,63,52);
+ }
  c.fillStyle='rgba(30,20,24,.24)';
  c.beginPath();c.ellipse(-6,-1,45,3.2,0,0,Math.PI*2);c.fill();
  if(wagonArt.naturalWidth){
@@ -80,7 +89,8 @@ function drawSupplyWagon(c,cart){
    // Each wheel turns by the actual distance travelled, including at 2x speed.
    for(const [i,axle] of [78,301].entries()){
      c.save();c.translate(axle,226+sway);c.rotate(travel/(49*scale));
-     c.drawImage(wagonArt,i*84,277,84,84,-42,-42,84,84);c.restore();
+     c.drawImage(wagonArt,i*84,277,84,84,-42,-42,84,84);
+     c.fillStyle='#ffd57f';c.fillRect(-3,-38,6,13);c.restore();
    }
    // Anchor the pennant to its pole. Motion increases towards the free end.
    for(let x=0;x<86;x+=6){
@@ -91,8 +101,13 @@ function drawSupplyWagon(c,cart){
  }
  c.restore();
  c.save();
- c.fillStyle='#251a21';c.fillRect(cart.x-24,ground+3,48,4);
- c.fillStyle='#d4ae65';c.fillRect(cart.x-23,ground+4,46*Math.max(0,cart.hp/cart.max),2);
+ if(horseArt.naturalWidth){
+   // Near-side leather trace spans the shaft and the ring on the horse's collar.
+   c.beginPath();c.moveTo(artX+39,ground-14);c.quadraticCurveTo(artX+66,ground-17,artX+85,ground-28);
+   c.strokeStyle='#40251b';c.lineWidth=2.4;c.stroke();c.strokeStyle='#d3a361';c.lineWidth=.8;c.stroke();
+ }
+ c.fillStyle='#251a21';c.fillRect(artX-24,ground+3,48,4);
+ c.fillStyle='#d4ae65';c.fillRect(artX-23,ground+4,46*Math.max(0,cart.hp/cart.max),2);
  c.restore();
 }
 
