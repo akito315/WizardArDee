@@ -16,7 +16,7 @@ const chapterEncounters=[
   attacks:[[2,0,[1,1,1,1]],[13,2,[2,2,2,2]],[22,1,[0,0,0,0,0,0]],[34,0,[3,1,3,1,0]]]},
  {name:'斷橋擒將',goal:'截住下路主將，擊破追兵',type:3,realm:1,duel:true,
   attacks:[[2,0,[1,1,1,1]],[13,2,[2,2]],[18,1,[0,0,3]]]},
- {name:'鐵輪夜襲',goal:'清塔開路，保住攻城槌',type:8,realm:8,
+ {name:'鐵輪夜襲',goal:'空、上路可攻城，護槌抵城門',type:8,realm:8,
   attacks:[[2,2,[2,2,2]],[18,1,[0,0,0],true],[40,0,[3,0,0],true],[63,1,[1,1,0],true]]},
  {name:'禁軍雙寨',goal:'斷兩寨援兵，留兵迎禁軍',type:5,realm:5,
   attacks:[[2,1,[3,1,3]],[11,0,[0,0,0,0]],[21,2,[2,2,2,2]],[35,1,[3,3,1]]]},
@@ -47,7 +47,7 @@ function spawnArrival(order){
 const stages=[
  ['烽火城門','拆塔破城'],['赤羽箭谷','避開齊射，攻陷關城'],['碎角堡','擊退牛魔守將，攻陷石堡'],
  ['月蝕渡口','護送糧車到達對岸'],['雙營爭鋒','用軍旗揀路，拆除兩營'],['蛇后祭壇','摧毀發光祭壇，打斷毒霧'],
- ['逆火孤城','守住基地，擊退三輪攻勢'],['黑鐵破門','護衛攻城槌撞破城門'],['魔翼王座','拆翼塔、攻城，引魔后落地'],
+ ['逆火孤城','守住基地，擊退三輪攻勢'],['黑鐵破門','空、上路可攻城，護槌抵城門'],['魔翼王座','拆翼塔、攻城，引魔后落地'],
  ...chapterEncounters.map(e=>[e.name,e.goal])
 ];
 function setupStage(){
@@ -135,6 +135,10 @@ function advanceRam(cart,escorted,dt){
    }
  }else if((cart.ramCd=Math.max(0,(cart.ramCd||0)-dt))===0)cart.windup=ramWindup;
 }
+function canSiegeCastle(attacker){
+ if(stageType(g.wave)!==8)return true;
+ return attacker===g.cart || (attacker?.s!==undefined && (flying(attacker)||attacker.lane===0));
+}
 function ramObjective(cart){
  if(cart.x<ramGateX)return g.units.some(u=>u.hp>0&&Math.abs(u.x-cart.x)<150)?'護送攻城槌':'派兵靠近攻城槌';
  if(g.structures.some(t=>t.structure==='tower'&&t.hp>0))return '拆除箭塔，再撞城門';
@@ -143,6 +147,7 @@ function ramObjective(cart){
 function stageWon(){const w=stageType(g.wave);if(encounter(g.wave)?.duel)return !g.spawn.length&&g.boss?.hp<=0&&!g.enemies.some(u=>u.hp>0);
  if(w===4)return g.cart.x>=899&&g.cart.hp>0;
  if(w===7)return !g.spawn.length&&!g.enemies.length;
+ if(w===8&&(!g.cart||g.cart.hp<=0||g.cart.x<ramGateX))return false;
  return g.reserve==='deployed'&&!g.enemies.some(u=>u.reserve&&u.hp>0)&&g.structures.find(t=>t.structure==='castle')?.hp<=0
 }
 const wagonArt=new Image(),horseArt=new Image();
