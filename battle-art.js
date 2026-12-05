@@ -75,6 +75,22 @@ function drawSpell(c,h,progress,impact) {
   c.restore();
 }
 
+const roads = loadSprite('roads.webp');
+const chain = loadSprite('chain.webp');
+function drawKillChain(c,count,remaining) {
+  c.save();
+  const scale=1+.12*Math.max(0,1-(2-remaining)/.16);
+  c.translate(480,28);c.scale(scale,scale);
+  c.globalAlpha=Math.min(1,Math.max(0,remaining/.22));
+  c.font='italic bold 37px Georgia, serif';c.textAlign='right';c.textBaseline='middle';
+  const gold=c.createLinearGradient(0,-18,0,17);
+  gold.addColorStop(0,'#fff9cc');gold.addColorStop(.5,'#ffde85');gold.addColorStop(1,'#d08429');
+  c.lineJoin='round';c.lineWidth=4;c.strokeStyle='#571e28';c.strokeText(count,-14,2);
+  c.fillStyle=gold;c.fillText(count,-14,2);
+  if(chain.naturalWidth)c.drawImage(chain,-10,-16,71,33);
+  else {c.font='bold 22px serif';c.textAlign='left';c.fillText('連斬',-10,0);}
+  c.restore();
+}
 const realmAtlas = loadSprite('nine-realms.webp');
 const weatherAtlas = loadSprite('atmosphere.webp');
 function paintRealm(c,w,h,wave,time) {
@@ -82,7 +98,8 @@ function paintRealm(c,w,h,wave,time) {
   const rowH = realmAtlas.height/9;
   const cropWidth=Math.min(realmAtlas.width, rowH*w/h*1.25);
   const cropX=(realmAtlas.width-cropWidth)*[.48,.25,.66,.49,.52,.77,.72,.52,.53][wave-1];
-  c.drawImage(realmAtlas,cropX,(wave-1)*rowH+2,cropWidth,rowH-4,0,0,w,h);
+  c.drawImage(realmAtlas,cropX,(wave-1)*rowH+2,cropWidth,rowH-4,0,0,w,158);
+  if(roads.naturalWidth)c.drawImage(roads,0,148,w,h-148);
   c.save();
   c.fillStyle='#10132438';c.fillRect(0,0,w,h);
   function effect(row,x,y,width,height,rate,offset,alpha) {

@@ -5,7 +5,23 @@ const talentList=[
  ['梅花','破門手','首名新出場嘅攻城兵首次攻擊建築，額外造成 80% 傷害。']
 ];
 const profileKey='dee-legion-v31';
-function profile(){const defaults={basics:[0,4,8,12],recipes:[],level:1,xp:0,ap:0,owned:[],equipped:[],paid:{},hint:false,sound:true,speed:1,interval:6};try{return Object.assign(defaults,JSON.parse(localStorage.getItem(profileKey)||'{}'))}catch{return defaults}}
+const freeBasics = [0,1,2,4,5,6,8,9,10,12,13,14];
+function profile() {
+  const defaults={basics:[...freeBasics],recipes:[],level:1,xp:0,ap:0,owned:[],equipped:[],paid:{},hint:false,sound:true,speed:1,interval:6,freeBasicsVersion:1};
+  try {
+    const saved=JSON.parse(localStorage.getItem(profileKey));
+    if(!saved)return defaults;
+    const p={...defaults,...saved};
+    if(!saved.freeBasicsVersion){
+      const owned=new Set(Array.isArray(saved.basics)?saved.basics:[]);
+      for(const id of freeBasics)if(id%4!==0&&owned.has(id))p.ap++;
+      p.basics=[...new Set([...freeBasics,...owned])];
+      p.freeBasicsVersion=1;
+      persist(p);
+    }
+    return p;
+  }catch{return defaults;}
+}
 function persist(p){try{localStorage.setItem(profileKey,JSON.stringify(p));return true}catch{return false}}
 function threshold(l){return 100+40*(l-1)}
 function settle(){if(g.practice)return '練習戰 · 不計軍團經驗';const p=profile();if(p.paid[g.runId])return '本局已結算';const before=p.level;p.xp+=g.earned;while(p.xp>=threshold(p.level)){p.xp-=threshold(p.level);p.level++;p.ap++}p.paid[g.runId]=true;return persist(p)?'戰績 +'+g.earned+' EXP　｜　軍團 Lv.'+before+(p.level>before?' → '+p.level+'　+'+(p.level-before)+' AP':''):'無法儲存軍團進度'}

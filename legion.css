@@ -17,7 +17,7 @@ footer{grid-template-columns:minmax(0,1fr) 80px 110px;background:linear-gradient
 .card[data-kept]::after{content:"留";position:absolute;right:1px;top:1px;padding:1px 2px;background:#37533f;color:#fff5cf;font:bold 10px system-ui;border-radius:2px}
 #screen.arcade{background:linear-gradient(0deg,#0e1022f2,#15172899),url(siege.webp) center/cover;display:flex;flex-direction:column;justify-content:center;padding:3vh 5vw}.arcade .screenHead{margin-bottom:2vh}.arcade h1{font-weight:1000;font-style:italic;letter-spacing:-.035em!important;text-shadow:3px 3px #782623!important}.arcade .panelBody{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:2vw}.arcade .panelBody button{height:min(64vh,470px);background-position:center;background-size:cover;border:3px double #d9b371!important;display:flex;justify-content:flex-end;align-items:flex-start;flex-direction:column;box-shadow:3px 5px #070b17;transform:skew(-2deg);font:bold clamp(24px,4vw,54px) Georgia,serif!important;text-shadow:2px 3px #110816;transition:transform .16s}.arcade .panelBody button:active{transform:translateY(-6px) scale(1.025)}.arcade small{font:14px system-ui;color:#ffe7b6}
 .runeLayout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(190px,1fr);grid-template-rows:auto minmax(140px,1fr);height:calc(100dvh - 135px);gap:5px}.runeTabs{grid-column:1/-1;display:flex;gap:4px}.runeTabs button{padding:3px 9px!important}.runeViewport,.runeDetail{overflow:auto;border:1px solid #6f6172;background:#121b2c}.runeDetail{padding:10px}.runeDetail p{white-space:pre-line;font-size:14px;margin:6px 0}.runeDetail .portrait{width:64px;height:64px;float:right}.runeDetail h2{font-size:19px;margin:2px}.runeList{display:grid;gap:3px}.runeList button{white-space:pre-line!important;font-size:13px!important}.skyMap{width:680px;height:500px;position:relative;background:radial-gradient(ellipse at center,#34415b,#10172a 70%)}.skyMap canvas{position:absolute;inset:0}.skyMap button,.mapCore{position:absolute;transform:translate(-50%,-50%);white-space:nowrap!important;border-radius:14px!important;padding:4px 7px!important;font-size:12px!important}.mapCore{left:340px;top:250px;color:#ffd58a}.skyMap button.lit{color:#ffe19b!important}.runeList .equipped,.skyMap .equipped{outline:2px solid #f4cc7f}#actions .charge{color:#ffdc92;letter-spacing:.03em}
-.moraleRail{display:block;height:4px;background:#494555}.moraleRail i{height:100%;display:block;transition:width .15s}.runeDetail p{line-height:1.42}.runeTabs button:nth-child(4),.runeTabs button:nth-child(5){color:#ff9a83!important}
+.moraleRail{display:block;height:4px;background:#494555}.moraleRail i{height:100%;display:block;transition:width .15s}.runeDetail p{line-height:1.42}.runeTabs button.redSuit{color:#ff9a83!important}
 
 /* War room and illuminated manuscript surfaces */
 :root{--ink:#14131e;--rim:#ad8962;--ivory:#fff0d1;--display:'Songti TC','Noto Serif CJK TC','PMingLiU',Georgia,serif}
@@ -60,15 +60,23 @@ header b,#preview,.reserve b{color:#f3d59a}header button,#actions button,.reserv
 .skyMap{width:1360px;height:1000px;background:linear-gradient(#10142ea3,#15162b99),url(art/observatory.webp) center/cover}
 .mapCore{left:680px;top:500px}
 .skyMap button{height:34px;min-width:84px;justify-content:center}
-#flags{left:10%;top:20%;height:65%;justify-content:space-around}
-#flags button,#flags button[aria-pressed=true]{--light:#ffca72;position:relative;display:grid;place-items:center;width:44px;height:38px;padding:0;background:none;border:0;border-radius:0;box-shadow:none;color:var(--light);filter:drop-shadow(0 0 4px var(--light));animation:flagGlow 2.3s ease-in-out infinite}
-#flags button:before{content:"";width:29px;height:28px;background:linear-gradient(135deg,#e5bb78,#b07537 45%,#674019);clip-path:polygon(0 0,100% 0,91% 76%,50% 100%,9% 76%)}
-#flags button[aria-pressed=true]{--light:#61eaff}
-#flags button[aria-pressed=true]:before{background:linear-gradient(135deg,#c7fcff,#3bb4d4 50%,#22548a)}
-#flags:has([aria-pressed=true]) button[aria-pressed=false]{animation:none;filter:none;opacity:.64}
-.flagMark{position:absolute;width:15px;height:15px;top:9px;background:#292237;clip-path:polygon(50% 0,100% 64%,66% 51%,66% 90%,34% 90%,34% 51%,0 64%)}
-#lower .flagMark{transform:rotate(180deg)}#air .flagMark{clip-path:polygon(0 5%,40% 29%,50% 54%,60% 29%,100% 5%,84% 55%,61% 74%,50% 96%,37% 73%,15% 56%)}
-@keyframes flagGlow{50%{filter:drop-shadow(0 0 8px var(--light)) brightness(1.17)}}
+#flags{left:8%;top:17%;height:72%;justify-content:space-around}
+#flags button,#flags button[aria-pressed=true]{position:relative;width:clamp(48px,5.8vw,76px);height:clamp(44px,11vh,72px);padding:0;border:0;background:none;box-shadow:none}
+#flags #air{--banner:url(art/standard-air.webp);--still:url(art/standard-air-still.webp)}
+#flags #route{--banner:url(art/standard-route.webp);--still:url(art/standard-route-still.webp)}
+#flags #lower{--banner:url(art/standard-lower.webp);--still:url(art/standard-lower-still.webp)}
+#flags .flagMark{display:block;width:100%;height:100%;background:var(--banner) center/contain no-repeat;--halo:#ffc569;filter:drop-shadow(0 0 2px var(--halo));animation:standardGlow 2.1s ease-in-out infinite}
+#flags [aria-pressed=true] .flagMark{--halo:#5beaFF}
+#flags:has([aria-pressed=true]) [aria-pressed=false] .flagMark{animation:none;filter:brightness(.82)}
+@keyframes standardGlow{50%{filter:drop-shadow(0 0 5px var(--halo)) brightness(1.12)}}
+#fieldbox.paused #flags .flagMark{background-image:var(--still);animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){#flags .flagMark{animation:none;background-image:var(--still)}}
 @keyframes fivePoses{0%,100%{background-position:0% var(--row,0%)}20%{background-position:25% var(--row,0%)}40%{background-position:50% var(--row,0%)}60%{background-position:75% var(--row,0%)}80%{background-position:100% var(--row,0%)}}
 .motionPortrait.still{background-position:0% var(--row,0%)}
 @media(prefers-reduced-motion:reduce){#flags button{animation:none}}
+
+.runeTabs{flex-wrap:wrap;align-content:start}
+.runeTabs button[aria-pressed="true"]{border-color:#f3c57d!important;box-shadow:inset 0 -2px #edbd73;background:#423342}
+.roleTags{display:block;color:#dfc291;font:600 12px system-ui;margin-top:3px}
+.prerequisitePaths{display:flex;flex-wrap:wrap;gap:5px}
+.runeDetail button:not(:disabled){margin:3px 4px 3px 0}
