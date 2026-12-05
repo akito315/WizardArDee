@@ -14,6 +14,8 @@ function setupStage(){
  if(w===6){add('altar','西祭壇',665,430,0);add('altar','東祭壇',790,540,1)}
  if(w===6){let priest=enemy(3);priest.name='祭壇蛇后';priest.x=807;priest.hp=priest.max*=3;g.enemies.push(priest)}
  if(w===4||w===8){g.cart=structure(w===4?'糧車':'攻城槌',90,w===4?700:1200,0,0,'cart');g.cart.ramCd=0}
+ if((w===3||w===4)&&!wagonArt.src)wagonArt.src='art/grain-wagon.webp';
+ if(w===4)g.cart.speed=0;
  const waves=w===7?3:2;
  for(let band=0;band<waves;band++)for(let i=0;i<6+w;i++)g.spawn.push({time:2+band*(w===7?24:13)+i*.72,type:(i+band)%((w<3)?3:4)});
  g.units.forEach((u,i)=>{u.x=85+Math.min(100,i*7);u.lane=flying(u)?2:u.lane===1?1:0;u.route=u.lane});g.base.hp=g.hp;
@@ -36,7 +38,12 @@ function stageTick(dt){
  if(g.wave===5){g.reinforce-=dt;if(g.reinforce<=0){g.reinforce=7;for(let t of g.structures.filter(t=>t.structure==='barracks'&&t.hp>0)){let u=enemy(t.lane===0?1:0);u.x=t.x;u.lane=t.lane;g.enemies.push(u)}}}
  if(g.wave===7){const band=Math.min(3,1+Math.floor(g.elapsed/24));if(g.band!==band){g.band=band;pop(720,1,'第 '+band+' 輪攻勢','#ffdd9b',2)}}
  const cart=g.cart;
- if(cart&&cart.hp>0){if(g.units.some(u=>u.hp>0&&Math.abs(u.x-cart.x)<150))cart.x=Math.min(g.wave===4?900:871,cart.x+24*dt);
+ if(cart&&cart.hp>0){
+ const escorted=g.units.some(u=>u.hp>0&&Math.abs(u.x-cart.x)<150);
+ if(g.wave===4){
+   cart.speed=escorted?Math.min(12.5,cart.speed+6.25*dt):0;
+   cart.x=Math.min(900,cart.x+cart.speed*dt);
+ }else if(escorted)cart.x=Math.min(871,cart.x+24*dt);
  if(g.wave===8&&cart.x>=870&&(cart.ramCd-=dt)<=0){const door=g.structures.find(t=>t.structure==='castle');if(!g.structures.some(t=>t.structure==='tower'&&t.hp>0)){cart.ramCd=2;harm(door,door.max*.26,cart);pop(cart.x,2,'撞門！','#ffcb65',1)}}}
  let hazard=g.wave===2?'箭雨':g.wave===6?'毒霧':g.boss?.hp>0?(g.wave===3?'衝鋒':'翼掃'):null;
  if(g.warning?.altar&&g.warning.altar.hp<=0){pop(g.warning.at,0,'咒印破除','#d5ffa1',.8);g.warning=null;}
@@ -57,8 +64,41 @@ function stageWon(){if(g.wave===4)return g.cart.x>=899&&g.cart.hp>0;
  if(g.wave===7)return !g.spawn.length&&!g.enemies.length;
  return g.reserve==='deployed'&&!g.enemies.some(u=>u.reserve&&u.hp>0)&&g.structures.find(t=>t.structure==='castle')?.hp<=0
 }
+const wagonArt=new Image();
+function drawSupplyWagon(c,cart){
+ const travel=cart.x-90;
+ const scale=.24, ground=205, moving=cart.speed>0;
+ const sway=moving?Math.sin(travel*.44)*2.4:0;
+ c.save();
+ c.translate(cart.x,ground);
+ c.fillStyle='rgba(30,20,24,.24)';
+ c.beginPath();c.ellipse(-6,-1,45,3.2,0,0,Math.PI*2);c.fill();
+ if(wagonArt.naturalWidth){
+   c.scale(scale,scale);
+   c.translate(-200,-277);
+   c.drawImage(wagonArt,0,0,480,277,0,sway,480,277);
+   // Each wheel turns by the actual distance travelled, including at 2x speed.
+   for(const [i,axle] of [78,301].entries()){
+     c.save();c.translate(axle,226+sway);c.rotate(travel/(49*scale));
+     c.drawImage(wagonArt,i*84,277,84,84,-42,-42,84,84);c.restore();
+   }
+   // Anchor the pennant to its pole. Motion increases towards the free end.
+   for(let x=0;x<86;x+=6){
+     const strip=Math.min(6,86-x);
+     const flutter=Math.sin(g.elapsed*4-x*.04)*3*x/86;
+     c.drawImage(wagonArt,168+x,277,strip,56,29+x,sway+flutter,strip,56);
+   }
+ }
+ c.restore();
+ c.save();
+ c.fillStyle='#251a21';c.fillRect(cart.x-24,ground+3,48,4);
+ c.fillStyle='#d4ae65';c.fillRect(cart.x-23,ground+4,46*Math.max(0,cart.hp/cart.max),2);
+ c.restore();
+}
+
 function stageDraw(c){
- if(g.cart){let x=g.cart.x,y=196;c.fillStyle='#341f25';c.fillRect(x-20,y-14,40,18);c.fillStyle='#be915a';c.fillRect(x-24,y-10,g.wave===8?55:43,6);for(let z of [-13,13]){c.fillStyle='#202836';c.fillRect(x+z-4,y+3,8,8)}c.fillStyle='#fff5d0';c.textAlign='center';c.font='bold 13px system-ui';c.fillText(g.cart.name+' '+Math.ceil(g.cart.hp),x,y-21)}
+ if(g.cart&&g.wave===4)drawSupplyWagon(c,g.cart);
+ else if(g.cart){let x=g.cart.x,y=196;c.fillStyle='#341f25';c.fillRect(x-20,y-14,40,18);c.fillStyle='#be915a';c.fillRect(x-24,y-10,g.wave===8?55:43,6);for(let z of [-13,13]){c.fillStyle='#202836';c.fillRect(x+z-4,y+3,8,8)}c.fillStyle='#fff5d0';c.textAlign='center';c.font='bold 13px system-ui';c.fillText(g.cart.name+' '+Math.ceil(g.cart.hp),x,y-21)}
  if(g.warning){let h=g.warning;c.fillStyle='rgba(242,85,64,.23)';c.fillRect(h.at-110,95,220,173);c.fillStyle='#ffe0a1';c.textAlign='center';c.fillText((h.altar?h.altar.name+' · ':'')+h.kind+' '+Math.ceil(h.time),h.at,92)}
  for(let bolt of g.bolts||[]){let t=1-bolt.life/.65;c.strokeStyle=t<.6?'#b7fdff':'#fff8ab';c.lineWidth=3;c.beginPath();for(let j=0;j<=10;j++){let f=j/10,x=bolt.x+(bolt.to-bolt.x)*f,y=bolt.y+(bolt.ty-bolt.y)*f+(j%2?8:-5)*Math.sin(Math.PI*f);if(j)c.lineTo(x,y);else c.moveTo(x,y)}c.stroke()}
 }
