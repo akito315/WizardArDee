@@ -25,8 +25,33 @@ const chapterEncounters=[
 ];
 const encounter=w=>chapterEncounters[w-10];
 const stageType=w=>encounter(w)?.type??w;
+// Each entry is one squad: battle time, assigned lane and marching order.
+const seventhSquads=[
+ [2,0,[0,0,0,1]], [7,1,[1,0,0,0]],
+ [26,0,[1,1,0,0,3]], [26,1,[1,0,1,0,3]],
+ [32,2,[2,2,2,2,2]], [32,0,[0,1,0,1,3]],
+ [50,1,[1,1,0,0,3]], [50,2,[2,2,2,2,2]],
+ [54,0,[1,0,1,0,3]], [58,1,[0,1,0,1,3]], [58,0,[1,1,0,0,3]]
+];
+function seventhOrders(){
+ return seventhSquads.flatMap(([start,lane,types],squad)=>types.map((type,i)=>({
+   time:start+i*.32,lane,type,squad,assault:start>=26
+ }))).sort((a,b)=>a.time-b.time);
+}
+function restoreSeventhOrders(){
+ if(g.wave!==7||g.seventhPlan||!Array.isArray(g.spawn))return;
+ // Finish the old wave already in progress and replace only untouched later waves.
+ const next=[26,50].find(time=>g.elapsed<time);
+ if(next!==undefined)g.spawn=g.spawn.filter(o=>o.time<next).concat(seventhOrders().filter(o=>o.time>=next));
+ g.seventhPlan=true;
+}
 function fieldObjective(){
  const spec=encounter(g.wave),next=g.spawn[0];
+ if(g.wave===7&&next?.assault&&next.time-g.elapsed<=7){
+   const name=next.time<50?'中段合擊':'總攻';
+   const lanes=[...new Set(g.spawn.filter(o=>o.squad!==undefined&&o.time<=next.time+1.3).map(o=>['上路','下路','空路'][o.lane]))];
+   return name+' · '+lanes.join('＋')+'　'+Math.max(0,Math.ceil(next.time-g.elapsed))+'秒';
+ }
  const fort=g.structures.find(v=>v.structure==='skyfort'&&v.hp>0&&v.pulseIn<=2);
  if(fort)return '空堡全軍脈衝　'+Math.ceil(fort.pulseIn)+' 秒';
  if(spec&&next&&next.time-g.elapsed<=7){
@@ -40,6 +65,11 @@ function spawnArrival(order){
  const u=enemy(order.type);
  if(order.lane!==undefined)u.lane=order.lane;
  leaveGate(u,u.lane);
+ if(order.assault){
+   u.spd=order.lane===2?29:30;
+   u.rallyX=545;
+   if(u.t===3){u.name='投槍妖姬';u.range=125}
+ }
  if(order.ambush&&g.cart)u.rallyX=Math.min(870,g.cart.x+185);
  if(order.commander){
    u.name=order.commander;u.elite=true;u.hp=u.max=Math.round(u.max*5);
@@ -50,7 +80,7 @@ function spawnArrival(order){
 const stages=[
  ['烽火城門','拆塔破城'],['赤羽箭谷','避開齊射，攻陷關城'],['碎角堡','擊退牛魔守將，攻陷石堡'],
  ['月蝕渡口','護送糧車到達對岸'],['雙營爭鋒','用軍旗揀路，拆除兩營'],['蛇后祭壇','摧毀發光祭壇，打斷毒霧'],
- ['逆火孤城','守住基地，擊退三輪攻勢'],['黑鐵破門','空、上路可攻城，護槌抵城門'],['魔翼王座','拆翼塔、攻城，引魔后落地'],
+ ['逆火孤城','守住三輪攻勢，提防中段兩路合擊'],['黑鐵破門','拆塔破盾，護送攻城槌撞門'],['魔翼王座','拆翼塔、攻城，引魔后落地'],
  ...chapterEncounters.map(e=>[e.name,e.goal])
 ];
 // A healthy starter swordswoman contributes one point. Wounded units contribute less.
@@ -181,8 +211,9 @@ function setupStage(){
      const commander=spec.duel&&band===spec.attacks.length-1&&i===types.length-1;
      g.spawn.push({time:time+i*.9,type,lane,ambush,commander:commander?(g.wave===10?'玄甲虎將':'斷橋蛇將'):null});
    }));
- }else for(let band=0;band<waves;band++)for(let i=0;i<6+w;i++)g.spawn.push({time:2+band*(w===7?24:13)+i*.72,type:(i+band)%((w<3)?3:4)});
- g.spawn=reinforceOrders(g.spawn);
+ }else if(g.wave===7){g.spawn=seventhOrders();g.seventhPlan=true}
+ else for(let band=0;band<waves;band++)for(let i=0;i<6+w;i++)g.spawn.push({time:2+band*(w===7?24:13)+i*.72,type:(i+band)%((w<3)?3:4)});
+ if(g.wave!==7)g.spawn=reinforceOrders(g.spawn);
  g.units.forEach(u=>{delete u.rallyX;leaveGate(u,u.route??u.lane)});g.base.hp=g.hp;g.base.cd=0;delete g.base.volley;
  placeLaneDefenses();renderFlags();$('overlay').hidden=true;
  log(stages[g.wave-1].join(' · '));ui()
@@ -213,7 +244,7 @@ function stageTick(dt){
  if(g.spellImpact&&(g.spellImpact.life-=dt)<=0)g.spellImpact=null;
  if(g.reserve==='warning'&&(g.reserveClock-=dt)<=0)releaseReserve();
  if(w===5){g.reinforce-=dt;if(g.reinforce<=0){g.reinforce=7;for(let t of g.structures.filter(t=>t.structure==='barracks'&&t.hp>0)){let u=enemy(g.wave===19?(t.lane===0?2:3):(t.lane===0?1:0));leaveGate(u,t.lane);u.rallyX=t.x;g.enemies.push(u)}}}
- if(w===7){const plan=encounter(g.wave)?.attacks;const band=plan?Math.max(1,plan.filter(([t])=>g.elapsed>=t).length):Math.min(3,1+Math.floor(g.elapsed/24));if(g.band!==band){g.band=band;pop(720,1,'第 '+band+' 輪攻勢','#ffdd9b',2)}}
+ if(w===7){const plan=encounter(g.wave)?.attacks;const band=plan?Math.max(1,plan.filter(([t])=>g.elapsed>=t).length):(g.elapsed>=50?3:g.elapsed>=26?2:1);if(g.band!==band){g.band=band;pop(720,1,'第 '+band+' 輪攻勢','#ffdd9b',2)}}
  const cart=g.cart;
  if(cart&&cart.hp>0){
  const escorted=g.units.some(u=>u.hp>0&&Math.abs(u.x-cart.x)<150);
@@ -258,10 +289,12 @@ function advanceRam(cart,escorted,dt){
  }else if((cart.ramCd=Math.max(0,(cart.ramCd||0)-dt))===0)cart.windup=ramWindup;
 }
 function canSiegeCastle(attacker){
+ if(g.wave===8)return !!g.cart&&attacker===g.cart&&g.cart.hp>0&&g.cart.x>=ramGateX;
  if(stageType(g.wave)!==8)return true;
  return attacker===g.cart || (attacker?.s!==undefined && (flying(attacker)||attacker.lane===0));
 }
 function ramObjective(cart){
+ if(g.wave===8&&cart.x<ramGateX&&g.structures.some(t=>t.structure==='tower'&&t.hp>0))return '護槌前進 · 拆塔破盾';
  if(cart.x<ramGateX)return g.units.some(u=>u.hp>0&&Math.abs(u.x-cart.x)<150)?'護送攻城槌':'派兵靠近攻城槌';
  if(g.structures.some(t=>t.structure==='tower'&&t.hp>0))return '力場展開 · 拆塔破盾';
  return g.structures.some(t=>t.structure==='castle'&&t.hp>0)?'攻城槌撞門中':'擊退城門守軍';
