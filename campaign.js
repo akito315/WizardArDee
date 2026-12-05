@@ -5,19 +5,19 @@ const stages=[
 ];
 function setupStage(){
  const w=g.wave, scale=1+.14*(w-1);
- Object.assign(g,{mode:'battle',elapsed:0,enemies:[],spawn:[],structures:[],fallen:[],shots:[],fx:[],bolts:[],reserve:'ready',reserveClock:0,route:0,cart:null,boss:null,pulse:8,warning:null,warningCount:0,barrackReward:false,pendingReward:false,reinforce:7});
- function add(type,name,x,hp,lane=2.5){const t=structure(name,x,hp*scale,type==='tower'?17*scale:0,165,type);t.lane=lane;g.structures.push(t);return t}
+ Object.assign(g,{mode:'battle',elapsed:0,enemies:[],spawn:[],structures:[],fallen:[],shots:[],fx:[],bolts:[],reserve:'ready',reserveClock:0,route:g.route===1?1:0,cart:null,boss:null,pulse:8,warning:null,warningCount:0,barrackReward:false,pendingReward:false,reinforce:7});
+ function add(type,name,x,hp,lane=-1){const t=structure(name,x,hp*scale,type==='tower'?17*scale:0,165,type);t.lane=lane;g.structures.push(t);return t}
  if(![4,7].includes(w))add('castle',w===9?'魔翼王座':'敵方主城',916,950);
  if([1,2,3,8,9].includes(w))add('tower',w===9?'西翼塔':'前線箭塔',685,440);
  if(w===9)add('tower','東翼塔',793,530);
- if(w===5){add('barracks','上路牛魔營',688,650,1);add('barracks','下路赤羽營',809,650,4)}
- if(w===6){add('altar','西祭壇',665,430,1);add('altar','東祭壇',790,540,4)}
+ if(w===5){add('barracks','上路牛魔營',688,650,0);add('barracks','下路赤羽營',809,650,1)}
+ if(w===6){add('altar','西祭壇',665,430,0);add('altar','東祭壇',790,540,1)}
  if(w===6){let priest=enemy(3);priest.name='祭壇蛇后';priest.x=807;priest.hp=priest.max*=3;g.enemies.push(priest)}
  if(w===4||w===8){g.cart=structure(w===4?'糧車':'攻城槌',90,w===4?700:1200,0,0,'cart');g.cart.ramCd=0}
  const waves=w===7?3:2;
  for(let band=0;band<waves;band++)for(let i=0;i<6+w;i++)g.spawn.push({time:2+band*(w===7?24:13)+i*.72,type:(i+band)%((w<3)?3:4)});
- g.units.forEach((u,i)=>{u.x=85+Math.min(100,i*7);u.lane=i%6;u.route=i%2});g.base.hp=g.hp;
- $('route').hidden=w!==5;$('route').textContent='新兵軍旗：上路';$('overlay').hidden=true;
+ g.units.forEach((u,i)=>{u.x=85+Math.min(100,i*7);u.lane=flying(u)?2:u.lane===1?1:0;u.route=u.lane});g.base.hp=g.hp;
+ $('route').textContent=(g.route===0?'◆ ':'')+'陸上路';$('lower').textContent=(g.route===1?'◆ ':'')+'陸下路';$('route').ariaPressed=String(g.route===0);$('lower').ariaPressed=String(g.route===1);$('overlay').hidden=true;
  log(stages[w-1].join(' · '));ui()
 }
 function callReserve(castle){
@@ -32,7 +32,7 @@ function releaseReserve(){
 }
 function stageTick(dt){
  if(g.reserve==='warning'&&(g.reserveClock-=dt)<=0)releaseReserve();
- if(g.wave===5){g.reinforce-=dt;if(g.reinforce<=0){g.reinforce=7;for(let t of g.structures.filter(t=>t.structure==='barracks'&&t.hp>0)){let u=enemy(t.lane<3?1:2);u.x=t.x;u.lane=t.lane;g.enemies.push(u)}}}
+ if(g.wave===5){g.reinforce-=dt;if(g.reinforce<=0){g.reinforce=7;for(let t of g.structures.filter(t=>t.structure==='barracks'&&t.hp>0)){let u=enemy(t.lane===0?1:0);u.x=t.x;u.lane=t.lane;g.enemies.push(u)}}}
  if(g.wave===7){const band=Math.min(3,1+Math.floor(g.elapsed/24));if(g.band!==band){g.band=band;pop(720,1,'第 '+band+' 輪攻勢','#ffdd9b',2)}}
  const cart=g.cart;
  if(cart&&cart.hp>0){if(g.units.some(u=>u.hp>0&&Math.abs(u.x-cart.x)<150))cart.x=Math.min(g.wave===4?900:871,cart.x+24*dt);
