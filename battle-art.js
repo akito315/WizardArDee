@@ -9,10 +9,16 @@ function loadSprite(path) {
   return sheetCache.get(path);
 }
 function sheetRow(id) { return id >= 48 && id < 136 ? (id - 48) % 8 : 0; }
+// The first two atlas exports use production sheet numbers, not catalogue order.
+const legacySheetIds = [
+  0,1,2,3,4,5,18,31,32,33,34,35,12,13,14,15,
+  30,17,10,19,20,21,22,23,42,43,44,45,46,47,11,9,
+  8,16,6,7,24,25,26,27,28,29,36,37,38,39,40,41
+];
 const unitSheets = Array.from({length:141}, (_, id) => {
   if (id === 12) return loadSprite('catapult34.webp?v=3415');
   if (id >= 48 && id < 136) return loadSprite('fusion' + Math.floor((id-48)/8) + '.webp');
-  const fileId = id >= 136 ? id - 88 : id;
+  const fileId = id >= 136 ? id - 88 : legacySheetIds[id];
   return loadSprite('u' + String(fileId).padStart(2, '0') + '.webp');
 });
 function rosterId(u) {
@@ -106,7 +112,7 @@ function paintUnit(c,u,x,y,r,phase,afterimage=false) {
   const stride = u.moving ? Math.sin(phase) : 0;
   c.translate(x,y+r+stride*1.4);
   if (u.death) {c.globalAlpha=Math.min(1,u.death*2);c.rotate(direction*(.55-u.death));}
-  const [center,foot,height]=spriteBounds[id];
+  const [center,foot,height]=spriteBounds[legacySheetIds[id]??id];
   const scale=40/height,size=128*scale;
   const left=-center*scale,top=-foot*scale;
   if(!afterimage&&u.t!==undefined&&u.aim!=null&&(u.hit||0)%4===3){

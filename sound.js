@@ -6,7 +6,7 @@ const soundStage=(()=>{
   function loadBank(key){
     if(banks.has(key)||loading.has(key))return;
     loading.add(key);
-    const path=key==='sword'?'art/sword-jp.mp3':'art/cast-'+key+'.mp3';
+    const path=key==='sword'?'art/sword-jp.mp3':'art/cast-'+key+'.mp3?v=3447';
     fetch(path).then(r=>{if(!r.ok)throw Error('Voice bank '+r.status);return r.arrayBuffer()})
       .then(b=>ctx.decodeAudioData(b)).then(b=>banks.set(key,b))
       .catch(()=>{}).finally(()=>loading.delete(key));
