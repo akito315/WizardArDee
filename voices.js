@@ -6,1404 +6,844 @@ const voiceCues = [
   "bank": "sword"
  },
  {
-  "line": "貫け！",
-  "start": 0.92675,
-  "duration": 0.93425,
-  "cast": [
-   "af_river",
-   "hf_beta",
-   0.5
-  ]
+  "line": "槍先をそろえろ。前へ！",
+  "bank": "base",
+  "start": 0.0,
+  "duration": 1.8522
  },
  {
-  "line": "駆ける！",
-  "start": 2.061,
-  "duration": 0.6377083333333333,
-  "cast": [
-   "af_heart",
-   "af_kore",
-   0.67
-  ]
+  "line": "手綱よし。ひと駆け行くよ！",
+  "bank": "base",
+  "start": 2.0522,
+  "duration": 1.792336
  },
  {
-  "line": "一撃！",
-  "start": 2.8987083333333334,
-  "duration": 0.9452083333333333,
-  "cast": [
-   "af_sky",
-   "zf_xiaoyi",
-   0.67
-  ]
+  "line": "ふっ、一歩で間合いに入る！",
+  "bank": "base",
+  "start": 4.044535,
+  "duration": 1.986304
  },
  {
-  "line": "狙う！",
-  "start": 4.043916666666667,
-  "duration": 0.7664583333333334,
-  "cast": [
-   "af_nova",
-   "if_sara",
-   0.67
-  ]
+  "line": "風が止んだ。ここで射る。",
+  "bank": "base",
+  "start": 6.230839,
+  "duration": 1.730567
  },
  {
-  "line": "そこだ！",
-  "start": 5.010375,
-  "duration": 0.8800416666666667,
-  "cast": [
-   "bf_alice",
-   "jf_nezumi",
-   0.5
-  ]
+  "line": "あの旗まで、この槍は届く！",
+  "bank": "base",
+  "start": 8.161406,
+  "duration": 1.906168
  },
  {
-  "line": "射抜く！",
-  "start": 6.090416666666667,
-  "duration": 0.7739583333333333,
-  "cast": [
-   "bf_isabella",
-   "ff_siwis",
-   0.67
-  ]
+  "line": "照準、固定。一発で決める。",
+  "bank": "base",
+  "start": 10.267574,
+  "duration": 2.347528
  },
  {
-  "line": "追うよ！",
-  "start": 7.064375,
-  "duration": 0.72425,
-  "cast": [
-   "if_sara",
-   "zf_xiaoni",
-   0.33
-  ]
+  "line": "走りながらでも、外さないよ！",
+  "bank": "base",
+  "start": 12.815102,
+  "duration": 2.487619
  },
  {
-  "line": "癒しを。",
-  "start": 7.988625,
-  "duration": 0.96,
-  "cast": [
-   "af_nicole",
-   "jf_gongitsune",
-   0.67
-  ]
+  "line": "大丈夫。傷を見せてください。",
+  "bank": "base",
+  "start": 15.502721,
+  "duration": 2.206259
  },
  {
-  "line": "闇よ。",
-  "start": 9.148625,
-  "duration": 0.8850416666666666,
-  "cast": [
-   "af_sarah",
-   "bf_emma",
-   0.67
-  ]
+  "line": "灯を消せ。闇は私の味方だ。",
+  "bank": "base",
+  "start": 17.90898,
+  "duration": 3.045986
  },
  {
-  "line": "燃えて！",
-  "start": 10.233666666666666,
-  "duration": 0.7494583333333333,
-  "cast": [
-   "ef_dora",
-   "jf_tebukuro",
-   0.67
-  ]
+  "line": "火の粉よ、あそこに集まれ！",
+  "bank": "base",
+  "start": 21.154966,
+  "duration": 1.6961
  },
  {
-  "line": "おいで。",
-  "start": 11.183125,
-  "duration": 0.8180833333333334,
-  "cast": [
-   "bf_lily",
-   "zf_xiaoyi",
-   0.67
-  ]
+  "line": "おいで、小さな相棒。出番だよ。",
+  "bank": "base",
+  "start": 23.051066,
+  "duration": 2.393469
  },
  {
-  "line": "放て！",
-  "start": 12.201208333333334,
-  "duration": 0.80125,
-  "cast": [
-   "af_jessica",
-   "af_kore",
-   0.67
-  ]
+  "line": "角度よし。石を放て！",
+  "bank": "base",
+  "start": 25.644535,
+  "duration": 2.436145
  },
  {
-  "line": "砕け！",
-  "start": 13.202458333333333,
-  "duration": 0.733625,
-  "cast": [
-   "jf_gongitsune",
-   "zf_xiaobei",
-   0.5
-  ]
+  "line": "門前で止まれ。合図で打つぞ！",
+  "bank": "base",
+  "start": 28.28068,
+  "duration": 2.434059
  },
  {
-  "line": "飛ぶよ！",
-  "start": 14.136083333333334,
-  "duration": 0.8342083333333333,
-  "cast": [
-   "pf_dora",
-   "zf_xiaobei",
-   0.5
-  ]
+  "line": "相棒、雲まで駆け上がれ！",
+  "bank": "base",
+  "start": 30.914739,
+  "duration": 2.135329
  },
  {
-  "line": "翼よ！",
-  "start": 15.170291666666667,
-  "duration": 0.9919583333333334,
-  "cast": [
-   "hf_alpha",
-   "if_sara",
-   0.5
-  ]
+  "line": "風が呼んでる。翼を開こう！",
+  "bank": "base",
+  "start": 33.250068,
+  "duration": 2.2922
  },
  {
   "line": "道を開け！",
-  "start": 16.36225,
-  "duration": 1.0526666666666666,
-  "cast": [
-   "af_aoede",
-   "bf_emma",
-   0.33
-  ]
+  "bank": "fusion1",
+  "start": 0.0,
+  "duration": 0.823583
  },
  {
   "line": "突破する！",
-  "start": 17.614916666666666,
-  "duration": 0.8160833333333334,
-  "cast": [
-   "ff_siwis",
-   "jf_tebukuro",
-   0.67
-  ]
+  "bank": "fusion1",
+  "start": 1.023583,
+  "duration": 0.860771
  },
  {
   "line": "逃がさない！",
-  "start": 18.631,
-  "duration": 0.8793333333333333,
-  "cast": [
-   "af_bella",
-   "hf_alpha",
-   0.5
-  ]
+  "bank": "fusion1",
+  "start": 2.084354,
+  "duration": 0.996961
  },
  {
   "line": "光あれ。",
-  "start": 19.710333333333335,
-  "duration": 0.9438333333333333,
-  "cast": [
-   "af_bella",
-   "af_river",
-   0.5
-  ]
+  "bank": "fusion1",
+  "start": 3.281315,
+  "duration": 0.784354
  },
  {
   "line": "焼き払え！",
-  "start": 20.854166666666668,
-  "duration": 1.0042916666666666,
-  "cast": [
-   "af_alloy",
-   "ff_siwis",
-   0.67
-  ]
+  "bank": "fusion1",
+  "start": 4.265669,
+  "duration": 0.729751
  },
  {
   "line": "天を裂け！",
-  "start": 22.058458333333334,
-  "duration": 0.834375,
-  "cast": [
-   "af_aoede",
-   "zf_xiaoyi",
-   0.5
-  ]
+  "bank": "fusion1",
+  "start": 5.19542,
+  "duration": 0.816372
  },
  {
   "line": "風に乗れ！",
-  "start": 23.092833333333335,
-  "duration": 0.8690416666666667,
-  "cast": [
-   "af_bella",
-   "if_sara",
-   0.5
-  ]
+  "bank": "fusion1",
+  "start": 6.211791,
+  "duration": 0.73932
  },
  {
   "line": "任せて。",
-  "start": 24.161875,
-  "duration": 1.0463333333333333,
-  "cast": [
-   "bf_emma",
-   "jf_tebukuro",
-   0.67
-  ]
+  "bank": "fusion1",
+  "start": 7.151111,
+  "duration": 1.01034
  },
  {
   "line": "竜よ！",
-  "start": 25.408208333333334,
-  "duration": 0.6610833333333334,
-  "cast": [
-   "af_nova",
-   "zf_xiaoxiao",
-   0.5
-  ]
+  "bank": "fusion1",
+  "start": 8.361451,
+  "duration": 0.625896
  },
  {
   "line": "見えた。",
-  "start": 26.269291666666668,
-  "duration": 0.72625,
-  "cast": [
-   "af_river",
-   "zf_xiaoxiao",
-   0.5
-  ]
+  "bank": "fusion1",
+  "start": 9.187347,
+  "duration": 0.894649
  },
  {
   "line": "星を撃て！",
-  "start": 27.195541666666667,
-  "duration": 0.899625,
-  "cast": [
-   "af_aoede",
-   "jf_nezumi",
-   0.33
-  ]
+  "bank": "fusion1",
+  "start": 10.281995,
+  "duration": 0.942358
  },
  {
   "line": "集え！",
-  "start": 28.295166666666667,
-  "duration": 0.7283333333333334,
-  "cast": [
-   "bf_alice",
-   "bf_isabella",
-   0.5
-  ]
+  "bank": "fusion1",
+  "start": 11.424354,
+  "duration": 0.556372
  },
  {
   "line": "拳よ！",
-  "start": 29.2235,
-  "duration": 0.76175,
-  "cast": [
-   "af_heart",
-   "zf_xiaoxiao",
-   0.5
-  ]
+  "bank": "fusion1",
+  "start": 12.180726,
+  "duration": 0.753061
  },
  {
   "line": "月よ。",
-  "start": 30.18525,
-  "duration": 0.889875,
-  "cast": [
-   "af_aoede",
-   "hf_alpha",
-   0.5
-  ]
+  "bank": "fusion1",
+  "start": 13.133787,
+  "duration": 0.675283
  },
  {
   "line": "宵闇よ。",
-  "start": 31.275125,
-  "duration": 1.0179166666666666,
-  "cast": [
-   "ef_dora",
-   "zf_xiaoxiao",
-   0.5
-  ]
+  "bank": "fusion1",
+  "start": 14.00907,
+  "duration": 1.033469
  },
  {
   "line": "狙い撃ち！",
-  "start": 32.49304166666667,
-  "duration": 0.893125,
-  "cast": [
-   "af_nicole",
-   "pf_dora",
-   0.33
-  ]
+  "bank": "fusion1",
+  "start": 15.24254,
+  "duration": 0.683673
  },
  {
   "line": "凍れ！",
-  "start": 33.586166666666664,
-  "duration": 0.688875,
-  "cast": [
-   "bf_emma",
-   "hf_alpha",
-   0.5
-  ]
+  "bank": "fusion1",
+  "start": 16.126213,
+  "duration": 0.489297
  },
  {
   "line": "刃よ！",
-  "start": 34.47504166666667,
-  "duration": 0.6429583333333333,
-  "cast": [
-   "bf_isabella",
-   "zf_xiaoyi",
-   0.5
-  ]
+  "bank": "fusion1",
+  "start": 16.81551,
+  "duration": 0.629388
  },
  {
   "line": "舞い上がれ！",
-  "start": 35.318,
-  "duration": 0.847875,
-  "cast": [
-   "af_alloy",
-   "af_aoede",
-   0.5
-  ]
+  "bank": "fusion1",
+  "start": 17.644898,
+  "duration": 0.697959
  },
  {
   "line": "雷よ！",
-  "start": 36.365875,
-  "duration": 1.0517916666666667,
-  "cast": [
-   "jf_gongitsune",
-   "pf_dora",
-   0.67
-  ]
+  "bank": "fusion1",
+  "start": 18.542857,
+  "duration": 0.890159
  },
  {
   "line": "息吹よ。",
-  "start": 37.617666666666665,
-  "duration": 0.948875,
-  "cast": [
-   "hf_beta",
-   "zf_xiaoyi",
-   0.5
-  ]
+  "bank": "fusion1",
+  "start": 19.633016,
+  "duration": 0.80907
  },
  {
   "line": "天まで！",
-  "start": 38.76654166666667,
-  "duration": 0.829625,
-  "cast": [
-   "af_heart",
-   "bf_alice",
-   0.5
-  ]
+  "bank": "fusion1",
+  "start": 20.642086,
+  "duration": 0.681361
  },
  {
   "line": "響け！",
-  "start": 39.796166666666664,
-  "duration": 0.8545833333333334,
-  "cast": [
-   "af_jessica",
-   "jf_tebukuro",
-   0.5
-  ]
+  "bank": "fusion1",
+  "start": 21.523447,
+  "duration": 0.631338
  },
  {
   "line": "先に行く！",
-  "start": 40.85075,
-  "duration": 1.1190416666666667,
-  "cast": [
-   "af_jessica",
-   "zf_xiaoyi",
-   0.5
-  ]
+  "bank": "fusion1",
+  "start": 22.354785,
+  "duration": 0.918503
  },
  {
   "line": "崩れよ！",
-  "start": 42.16979166666667,
-  "duration": 0.8287083333333334,
-  "cast": [
-   "af_nicole",
-   "ff_siwis",
-   0.5
-  ]
+  "bank": "fusion1",
+  "start": 23.473288,
+  "duration": 0.840227
  },
  {
   "line": "盾よ！",
-  "start": 43.1985,
-  "duration": 0.7325,
-  "cast": [
-   "af_jessica",
-   "ff_siwis",
-   0.5
-  ]
+  "bank": "fusion1",
+  "start": 24.513515,
+  "duration": 0.723129
  },
  {
   "line": "眠れ。",
-  "start": 44.131,
-  "duration": 0.7447916666666666,
-  "cast": [
-   "af_kore",
-   "af_sky",
-   0.33
-  ]
+  "bank": "fusion1",
+  "start": 25.436644,
+  "duration": 0.563537
  },
  {
   "line": "導いて。",
-  "start": 45.07579166666667,
-  "duration": 1.0415416666666666,
-  "cast": [
-   "af_sarah",
-   "ef_dora",
-   0.5
-  ]
+  "bank": "fusion1",
+  "start": 26.200181,
+  "duration": 0.865941
  },
  {
   "line": "弾けろ！",
-  "start": 46.31733333333333,
-  "duration": 0.77975,
-  "cast": [
-   "af_heart",
-   "af_nova",
-   0.5
-  ]
+  "bank": "fusion1",
+  "start": 27.266122,
+  "duration": 0.64263
  },
  {
   "line": "叩き割る！",
-  "start": 47.29708333333333,
-  "duration": 0.9710416666666667,
-  "cast": [
-   "af_nicole",
-   "if_sara",
-   0.5
-  ]
+  "bank": "fusion1",
+  "start": 28.108753,
+  "duration": 0.827347
  },
  {
   "line": "紅蓮よ！",
-  "start": 48.468125,
-  "duration": 0.8607083333333333,
-  "cast": [
-   "af_sky",
-   "jf_nezumi",
-   0.5
-  ]
+  "bank": "fusion1",
+  "start": 29.1361,
+  "duration": 0.830249
  },
  {
   "line": "参る！",
-  "start": 49.52883333333333,
-  "duration": 0.7932916666666666,
-  "cast": [
-   "af_alloy",
-   "af_river",
-   0.33
-  ]
+  "bank": "fusion1",
+  "start": 30.166349,
+  "duration": 0.875193
  },
  {
   "line": "この盾で！",
-  "start": 50.522125,
-  "duration": 1.1326666666666667,
-  "cast": [
-   "af_alloy",
-   "zf_xiaobei",
-   0.5
-  ]
+  "bank": "fusion1",
+  "start": 31.241542,
+  "duration": 0.938594
  },
  {
   "line": "一矢、届け！",
-  "start": 51.854791666666664,
-  "duration": 1.3461666666666667,
-  "cast": [
-   "af_bella",
-   "jf_alpha",
-   0.67
-  ]
+  "bank": "fusion1",
+  "start": 32.380136,
+  "duration": 1.400408
  },
  {
   "line": "槍を貸して！",
-  "start": 53.400958333333335,
-  "duration": 1.0753333333333333,
-  "cast": [
-   "af_kore",
-   "if_sara",
-   0.5
-  ]
+  "bank": "fusion1",
+  "start": 33.980544,
+  "duration": 1.019274
  },
  {
   "line": "装填完了！",
-  "start": 54.676291666666664,
-  "duration": 1.14825,
-  "cast": [
-   "af_nicole",
-   "hf_beta",
-   0.5
-  ]
+  "bank": "fusion1",
+  "start": 35.199819,
+  "duration": 1.084263
  },
  {
   "line": "手綱は任せて！",
-  "start": 56.024541666666664,
-  "duration": 1.2822916666666666,
-  "cast": [
-   "af_heart",
-   "bf_emma",
-   0.5
-  ]
+  "bank": "fusion1",
+  "start": 36.484082,
+  "duration": 1.173787
  },
  {
   "line": "五色の刃！",
-  "start": 57.50683333333333,
-  "duration": 1.0449583333333334,
-  "cast": [
-   "af_sky",
-   "bf_emma",
-   0.5
-  ]
+  "bank": "fusion1",
+  "start": 37.857868,
+  "duration": 0.926032
  },
  {
   "line": "霊剣、抜刀！",
-  "start": 58.75179166666667,
-  "duration": 1.6958333333333333,
-  "cast": [
-   "af_alloy",
-   "jf_tebukuro",
-   0.67
-  ]
+  "bank": "fusion1",
+  "start": 38.9839,
+  "duration": 1.253288
  },
  {
   "line": "石よ、飛べ！",
-  "start": 60.647625,
-  "duration": 1.5136666666666667,
-  "cast": [
-   "af_alloy",
-   "bf_isabella",
-   0.5
-  ]
+  "bank": "fusion1",
+  "start": 40.437188,
+  "duration": 2.055011
  },
  {
   "line": "門を開く！",
-  "start": 62.361291666666666,
-  "duration": 1.0442916666666666,
-  "cast": [
-   "bf_isabella",
-   "jf_nezumi",
-   0.5
-  ]
+  "bank": "fusion2",
+  "start": 0.0,
+  "duration": 0.933832
  },
  {
   "line": "蒼竜、行くよ！",
-  "start": 63.605583333333335,
-  "duration": 1.5475,
-  "cast": [
-   "jf_nezumi",
-   "pf_dora",
-   0.5
-  ]
+  "bank": "fusion2",
+  "start": 1.133832,
+  "duration": 1.962857
  },
  {
   "line": "暁を切る！",
-  "start": 65.35308333333333,
-  "duration": 1.049,
-  "cast": [
-   "ff_siwis",
-   "zf_xiaoni",
-   0.5
-  ]
+  "bank": "fusion2",
+  "start": 3.296689,
+  "duration": 0.990794
  },
  {
   "line": "槍騎、前へ！",
-  "start": 66.60208333333334,
-  "duration": 1.8474166666666667,
-  "cast": [
-   "af_nicole",
-   "bf_lily",
-   0.5
-  ]
+  "bank": "fusion2",
+  "start": 4.487483,
+  "duration": 1.533469
  },
  {
   "line": "拳を重ねて！",
-  "start": 68.6495,
-  "duration": 1.2419166666666666,
-  "cast": [
-   "af_bella",
-   "ef_dora",
-   0.5
-  ]
+  "bank": "fusion2",
+  "start": 6.220952,
+  "duration": 0.980816
  },
  {
   "line": "弦を引け！",
-  "start": 70.09141666666666,
-  "duration": 1.0962083333333332,
-  "cast": [
-   "bf_alice",
-   "hf_alpha",
-   0.5
-  ]
+  "bank": "fusion2",
+  "start": 7.401769,
+  "duration": 0.901633
  },
  {
   "line": "二本で決める！",
-  "start": 71.387625,
-  "duration": 1.2255833333333332,
-  "cast": [
-   "hf_alpha",
-   "jf_tebukuro",
-   0.67
-  ]
+  "bank": "fusion2",
+  "start": 8.503401,
+  "duration": 1.073878
  },
  {
   "line": "照準よし！",
-  "start": 72.81320833333334,
-  "duration": 1.1410833333333332,
-  "cast": [
-   "bf_lily",
-   "if_sara",
-   0.5
-  ]
+  "bank": "fusion2",
+  "start": 9.777279,
+  "duration": 0.784444
  },
  {
   "line": "風を追って！",
-  "start": 74.15429166666667,
-  "duration": 0.9347083333333334,
-  "cast": [
-   "jf_tebukuro",
-   "zf_xiaoni",
-   0.5
-  ]
+  "bank": "fusion2",
+  "start": 10.761723,
+  "duration": 0.806893
  },
  {
   "line": "祈りを槍に。",
-  "start": 75.289,
-  "duration": 1.1359166666666667,
-  "cast": [
-   "jf_nezumi",
-   "zf_xiaoni",
-   0.5
-  ]
+  "bank": "fusion2",
+  "start": 11.768617,
+  "duration": 0.959365
  },
  {
   "line": "影を縫え！",
-  "start": 76.62491666666666,
-  "duration": 1.0090833333333333,
-  "cast": [
-   "bf_alice",
-   "zf_xiaobei",
-   0.5
-  ]
+  "bank": "fusion2",
+  "start": 12.927982,
+  "duration": 1.048617
  },
  {
   "line": "蛟よ、来て！",
-  "start": 77.834,
-  "duration": 1.831875,
-  "cast": [
-   "af_sarah",
-   "bf_lily",
-   0.5
-  ]
+  "bank": "fusion2",
+  "start": 14.176599,
+  "duration": 1.790975
  },
  {
   "line": "地を揺らせ！",
-  "start": 79.865875,
-  "duration": 0.863125,
-  "cast": [
-   "af_kore",
-   "jf_tebukuro",
-   0.5
-  ]
+  "bank": "fusion2",
+  "start": 16.167574,
+  "duration": 1.072154
  },
  {
   "line": "雲を越えて！",
-  "start": 80.929,
-  "duration": 1.1022916666666667,
-  "cast": [
-   "bf_emma",
-   "zf_xiaobei",
-   0.67
-  ]
+  "bank": "fusion2",
+  "start": 17.439728,
+  "duration": 0.835283
  },
  {
   "line": "燕のように！",
-  "start": 82.23129166666666,
-  "duration": 0.860625,
-  "cast": [
-   "af_sarah",
-   "jf_gongitsune",
-   0.5
-  ]
+  "bank": "fusion2",
+  "start": 18.475011,
+  "duration": 1.099048
  },
  {
   "line": "走り撃ち！",
-  "start": 83.29191666666667,
-  "duration": 0.9960416666666667,
-  "cast": [
-   "af_sky",
-   "jf_tebukuro",
-   0.67
-  ]
+  "bank": "fusion2",
+  "start": 19.774059,
+  "duration": 0.860499
  },
  {
   "line": "朝陽の加護を。",
-  "start": 84.48795833333334,
-  "duration": 1.2715416666666666,
-  "cast": [
-   "if_sara",
-   "zf_xiaoxiao",
-   0.33
-  ]
+  "bank": "fusion2",
+  "start": 20.834558,
+  "duration": 1.166893
  },
  {
   "line": "夜道は得意よ。",
-  "start": 85.9595,
-  "duration": 1.4052083333333334,
-  "cast": [
-   "af_aoede",
-   "bf_lily",
-   0.5
-  ]
+  "bank": "fusion2",
+  "start": 22.201451,
+  "duration": 1.124218
  },
  {
   "line": "炎をまとえ！",
-  "start": 87.56470833333333,
-  "duration": 1.1732083333333334,
-  "cast": [
-   "if_sara",
-   "zf_xiaobei",
-   0.5
-  ]
+  "bank": "fusion2",
+  "start": 23.525669,
+  "duration": 0.805125
  },
  {
   "line": "並んで走ろう！",
-  "start": 88.93791666666667,
-  "duration": 1.1629166666666666,
-  "cast": [
-   "af_heart",
-   "bf_lily",
-   0.5
-  ]
+  "bank": "fusion2",
+  "start": 24.530794,
+  "duration": 0.946757
  },
  {
   "line": "車輪よ、唸れ！",
-  "start": 90.30083333333333,
-  "duration": 1.633875,
-  "cast": [
-   "hf_beta",
-   "jf_nezumi",
-   0.5
-  ]
+  "bank": "fusion2",
+  "start": 25.677551,
+  "duration": 1.446349
  },
  {
   "line": "関を破る！",
-  "start": 92.13470833333334,
-  "duration": 1.125875,
-  "cast": [
-   "af_river",
-   "jf_gongitsune",
-   0.5
-  ]
+  "bank": "fusion2",
+  "start": 27.3239,
+  "duration": 0.997868
  },
  {
   "line": "竜の背へ！",
-  "start": 93.46058333333333,
-  "duration": 0.8962916666666667,
-  "cast": [
-   "af_heart",
-   "zf_xiaobei",
-   0.5
-  ]
+  "bank": "fusion2",
+  "start": 28.521769,
+  "duration": 0.868844
  },
  {
   "line": "空を駆けよう！",
-  "start": 94.556875,
-  "duration": 1.0534583333333334,
-  "cast": [
-   "af_nicole",
-   "zf_xiaoni",
-   0.5
-  ]
+  "bank": "fusion2",
+  "start": 29.590612,
+  "duration": 1.053288
  },
  {
   "line": "拳で射抜く！",
-  "start": 95.81033333333333,
-  "duration": 1.3242916666666666,
-  "cast": [
-   "af_nova",
-   "hf_beta",
-   0.67
-  ]
+  "bank": "fusion2",
+  "start": 30.8439,
+  "duration": 1.367075
  },
  {
   "line": "風切り一閃！",
-  "start": 97.334625,
-  "duration": 1.29275,
-  "cast": [
-   "af_jessica",
-   "af_sky",
-   0.5
-  ]
+  "bank": "fusion2",
+  "start": 32.410975,
+  "duration": 0.87873
  },
  {
   "line": "連射、開始！",
-  "start": 98.827375,
-  "duration": 1.7281666666666666,
-  "cast": [
-   "if_sara",
-   "jf_gongitsune",
-   0.5
-  ]
+  "bank": "fusion2",
+  "start": 33.489705,
+  "duration": 1.215465
  },
  {
   "line": "脈を診せて。",
-  "start": 100.75554166666667,
-  "duration": 1.329625,
-  "cast": [
-   "af_jessica",
-   "jf_alpha",
-   0.5
-  ]
+  "bank": "fusion2",
+  "start": 34.90517,
+  "duration": 0.996644
  },
  {
   "line": "火花よ、踊れ！",
-  "start": 102.28516666666667,
-  "duration": 1.56225,
-  "cast": [
-   "af_aoede",
-   "af_sarah",
-   0.5
-  ]
+  "bank": "fusion2",
+  "start": 36.101814,
+  "duration": 1.446939
  },
  {
   "line": "虎よ、共に！",
-  "start": 104.04741666666666,
-  "duration": 1.6684166666666667,
-  "cast": [
-   "af_nova",
-   "jf_nezumi",
-   0.5
-  ]
+  "bank": "fusion2",
+  "start": 37.748753,
+  "duration": 0.868662
  },
  {
   "line": "山をも砕く！",
-  "start": 105.91583333333334,
-  "duration": 1.071125,
-  "cast": [
-   "af_bella",
-   "af_sky",
-   0.5
-  ]
+  "bank": "fusion2",
+  "start": 38.817415,
+  "duration": 1.300454
  },
  {
   "line": "爪を見せて！",
-  "start": 107.18695833333334,
-  "duration": 1.2007916666666667,
-  "cast": [
-   "bf_emma",
-   "jf_gongitsune",
-   0.5
-  ]
+  "bank": "fusion2",
+  "start": 40.317868,
+  "duration": 0.969524
  },
  {
   "line": "羽ばたくよ！",
-  "start": 108.58775,
-  "duration": 1.0041666666666667,
-  "cast": [
-   "ef_dora",
-   "zf_xiaoyi",
-   0.5
-  ]
+  "bank": "fusion2",
+  "start": 41.487392,
+  "duration": 0.877506
  },
  {
   "line": "二の矢、続け！",
-  "start": 109.79191666666667,
-  "duration": 1.5980833333333333,
-  "cast": [
-   "af_sarah",
-   "if_sara",
-   0.5
-  ]
+  "bank": "fusion2",
+  "start": 42.564898,
+  "duration": 1.704444
  },
  {
   "line": "影よ、止まれ！",
-  "start": 111.59,
-  "duration": 1.5601666666666667,
-  "cast": [
-   "af_aoede",
-   "bf_alice",
-   0.33
-  ]
+  "bank": "fusion2",
+  "start": 44.469342,
+  "duration": 1.126032
  },
  {
   "line": "虹を放つ！",
-  "start": 113.35016666666667,
-  "duration": 1.1624166666666667,
-  "cast": [
-   "af_sky",
-   "hf_beta",
-   0.5
-  ]
+  "bank": "fusion2",
+  "start": 45.795374,
+  "duration": 1.018231
  },
  {
   "line": "鷹よ、探して！",
-  "start": 114.71258333333333,
-  "duration": 1.9764166666666667,
-  "cast": [
-   "af_alloy",
-   "hf_alpha",
-   0.5
-  ]
+  "bank": "fusion2",
+  "start": 47.013605,
+  "duration": 1.822268
  },
  {
   "line": "城壁を狙え！",
-  "start": 116.889,
-  "duration": 1.1794166666666666,
-  "cast": [
-   "ff_siwis",
-   "if_sara",
-   0.5
-  ]
+  "bank": "fusion2",
+  "start": 49.035873,
+  "duration": 0.991746
  },
  {
   "line": "竜と射る！",
-  "start": 118.26841666666667,
-  "duration": 0.8975833333333333,
-  "cast": [
-   "af_heart",
-   "af_jessica",
-   0.67
-  ]
+  "bank": "fusion2",
+  "start": 50.227619,
+  "duration": 0.89932
  },
  {
   "line": "羽根の矢よ！",
-  "start": 119.366,
-  "duration": 1.11225,
-  "cast": [
-   "af_river",
-   "zf_xiaobei",
-   0.5
-  ]
+  "bank": "fusion2",
+  "start": 51.326939,
+  "duration": 0.836689
  },
  {
   "line": "引き金よし！",
-  "start": 120.67825,
-  "duration": 1.212875,
-  "cast": [
-   "af_sky",
-   "if_sara",
-   0.67
-  ]
+  "bank": "fusion3",
+  "start": 0.0,
+  "duration": 1.168798
  },
  {
   "line": "振り向きざまに！",
-  "start": 122.091125,
-  "duration": 1.2203333333333333,
-  "cast": [
-   "hf_beta",
-   "jf_alpha",
-   0.5
-  ]
+  "bank": "fusion3",
+  "start": 1.368798,
+  "duration": 0.911383
  },
  {
   "line": "恵みの雨を。",
-  "start": 123.51145833333334,
-  "duration": 1.1944583333333334,
-  "cast": [
-   "af_sky",
-   "ff_siwis",
-   0.5
-  ]
+  "bank": "fusion3",
+  "start": 2.480181,
+  "duration": 1.110068
  },
  {
   "line": "棘よ、刺され！",
-  "start": 124.90591666666667,
-  "duration": 1.7388333333333332,
-  "cast": [
-   "af_nicole",
-   "jf_alpha",
-   0.5
-  ]
+  "bank": "fusion3",
+  "start": 3.790249,
+  "duration": 1.599138
  },
  {
   "line": "氷の槍よ！",
-  "start": 126.84475,
-  "duration": 1.158125,
-  "cast": [
-   "bf_alice",
-   "zf_xiaoxiao",
-   0.5
-  ]
+  "bank": "fusion3",
+  "start": 5.589388,
+  "duration": 1.006576
  },
  {
   "line": "雷光、発射！",
-  "start": 128.202875,
-  "duration": 1.41525,
-  "cast": [
-   "ef_dora",
-   "jf_alpha",
-   0.5
-  ]
+  "bank": "fusion3",
+  "start": 6.795964,
+  "duration": 0.880091
  },
  {
   "line": "鉄を投げる！",
-  "start": 129.818125,
-  "duration": 0.8581666666666666,
-  "cast": [
-   "af_bella",
-   "zf_xiaoyi",
-   0.33
-  ]
+  "bank": "fusion3",
+  "start": 7.876054,
+  "duration": 1.019773
  },
  {
   "line": "緋槍、投擲！",
-  "start": 130.87629166666667,
-  "duration": 1.9332916666666666,
-  "cast": [
-   "bf_lily",
-   "jf_gongitsune",
-   0.5
-  ]
+  "bank": "fusion3",
+  "start": 9.095828,
+  "duration": 1.427891
  },
  {
   "line": "星を追え！",
-  "start": 133.00958333333332,
-  "duration": 0.9798333333333333,
-  "cast": [
-   "af_jessica",
-   "af_sarah",
-   0.5
-  ]
+  "bank": "fusion3",
+  "start": 10.723719,
+  "duration": 0.803492
  },
  {
   "line": "光の矢を。",
-  "start": 134.18941666666666,
-  "duration": 1.2313333333333334,
-  "cast": [
-   "af_alloy",
-   "jf_alpha",
-   0.5
-  ]
+  "bank": "fusion3",
+  "start": 11.727211,
+  "duration": 1.10068
  },
  {
   "line": "精霊、援護を！",
-  "start": 135.62075,
-  "duration": 1.64725,
-  "cast": [
-   "hf_alpha",
-   "pf_dora",
-   0.5
-  ]
+  "bank": "fusion3",
+  "start": 13.027891,
+  "duration": 1.526848
  },
  {
   "line": "門ごと抜く！",
-  "start": 137.468,
-  "duration": 1.0854583333333334,
-  "cast": [
-   "af_kore",
-   "bf_isabella",
-   0.33
-  ]
+  "bank": "fusion3",
+  "start": 14.754739,
+  "duration": 1.114739
  },
  {
   "line": "竜炎を撃つ！",
-  "start": 138.75345833333333,
-  "duration": 1.0354166666666667,
-  "cast": [
-   "af_kore",
-   "af_nicole",
-   0.5
-  ]
+  "bank": "fusion3",
+  "start": 16.069478,
+  "duration": 1.048163
  },
  {
   "line": "翼を広げて！",
-  "start": 139.988875,
-  "duration": 1.3705416666666668,
-  "cast": [
-   "bf_emma",
-   "zf_xiaoxiao",
-   0.5
-  ]
+  "bank": "fusion3",
+  "start": 17.317642,
+  "duration": 1.260408
  },
  {
   "line": "白鹿の導きを。",
-  "start": 141.55941666666666,
-  "duration": 1.8110833333333334,
-  "cast": [
-   "af_jessica",
-   "bf_emma",
-   0.33
-  ]
+  "bank": "fusion3",
+  "start": 18.77805,
+  "duration": 1.450068
  },
  {
   "line": "夜を渡る！",
-  "start": 143.5705,
-  "duration": 1.0039166666666666,
-  "cast": [
-   "ef_dora",
-   "ff_siwis",
-   0.67
-  ]
+  "bank": "fusion3",
+  "start": 20.428118,
+  "duration": 0.935737
  },
  {
   "line": "虹の軌跡よ！",
-  "start": 144.77441666666667,
-  "duration": 1.4052083333333334,
-  "cast": [
-   "bf_isabella",
-   "hf_beta",
-   0.5
-  ]
+  "bank": "fusion3",
+  "start": 21.563855,
+  "duration": 0.969932
  },
  {
   "line": "壁を崩せ！",
-  "start": 146.379625,
-  "duration": 1.019875,
-  "cast": [
-   "af_aoede",
-   "ff_siwis",
-   0.5
-  ]
+  "bank": "fusion3",
+  "start": 22.733787,
+  "duration": 1.179909
  },
  {
   "line": "蒼天へ！",
-  "start": 147.5995,
-  "duration": 0.7864166666666667,
-  "cast": [
-   "af_kore",
-   "zf_xiaoni",
-   0.5
-  ]
+  "bank": "fusion3",
+  "start": 24.113696,
+  "duration": 0.778367
  },
  {
   "line": "霞に隠れて。",
-  "start": 148.58591666666666,
-  "duration": 1.387375,
-  "cast": [
-   "af_kore",
-   "jf_alpha",
-   0.5
-  ]
+  "bank": "fusion3",
+  "start": 25.092063,
+  "duration": 1.276871
  },
  {
   "line": "白沢よ、癒して。",
-  "start": 150.17329166666667,
-  "duration": 2.1304583333333333,
-  "cast": [
-   "af_alloy",
-   "af_sarah",
-   0.5
-  ]
+  "bank": "fusion3",
+  "start": 26.568934,
+  "duration": 2.208707
  },
  {
   "line": "聖石に祈りを。",
-  "start": 152.50375,
-  "duration": 1.5445833333333334,
-  "cast": [
-   "af_jessica",
-   "jf_nezumi",
-   0.5
-  ]
+  "bank": "fusion3",
+  "start": 28.977642,
+  "duration": 1.360726
  },
  {
   "line": "鐘よ、鳴れ！",
-  "start": 154.24833333333333,
-  "duration": 1.6155,
-  "cast": [
-   "bf_isabella",
-   "zf_xiaobei",
-   0.33
-  ]
+  "bank": "fusion3",
+  "start": 30.538367,
+  "duration": 1.357143
  },
  {
   "line": "白竜の息吹を。",
-  "start": 156.06383333333332,
-  "duration": 1.4355416666666667,
-  "cast": [
-   "af_nicole",
-   "jf_tebukuro",
-   0.5
-  ]
+  "bank": "fusion3",
+  "start": 32.09551,
+  "duration": 1.41288
  },
  {
   "line": "夜明けの光を。",
-  "start": 157.699375,
-  "duration": 1.3429166666666668,
-  "cast": [
-   "af_kore",
-   "hf_beta",
-   0.33
-  ]
+  "bank": "fusion3",
+  "start": 33.70839,
+  "duration": 1.313968
  },
  {
   "line": "月を覆え！",
-  "start": 159.24229166666666,
-  "duration": 1.0402083333333334,
-  "cast": [
-   "bf_alice",
-   "ff_siwis",
-   0.67
-  ]
+  "bank": "fusion3",
+  "start": 35.222358,
+  "duration": 0.968435
  },
  {
   "line": "影よ、形を！",
-  "start": 160.4825,
-  "duration": 1.7500416666666667,
-  "cast": [
-   "bf_emma",
-   "ff_siwis",
-   0.67
-  ]
+  "bank": "fusion3",
+  "start": 36.390794,
+  "duration": 1.693152
  },
  {
   "line": "冥火を降らせ！",
-  "start": 162.43254166666668,
-  "duration": 1.2478333333333333,
-  "cast": [
-   "bf_lily",
-   "ef_dora",
-   0.5
-  ]
+  "bank": "fusion3",
+  "start": 38.283946,
+  "duration": 1.0639
  },
  {
   "line": "封を砕こう。",
-  "start": 163.880375,
-  "duration": 1.3170416666666667,
-  "cast": [
-   "af_alloy",
-   "bf_alice",
-   0.5
-  ]
+  "bank": "fusion3",
+  "start": 39.547846,
+  "duration": 1.185215
  },
  {
   "line": "黒竜、目覚めて！",
-  "start": 165.39741666666666,
-  "duration": 1.98025,
-  "cast": [
-   "hf_alpha",
-   "zf_xiaobei",
-   0.67
-  ]
+  "bank": "fusion3",
+  "start": 40.933061,
+  "duration": 2.563084
  },
  {
   "line": "夕闇に舞え！",
-  "start": 167.57766666666666,
-  "duration": 1.03225,
-  "cast": [
-   "af_aoede",
-   "ef_dora",
-   0.5
-  ]
+  "bank": "fusion3",
+  "start": 43.696145,
+  "duration": 0.95034
  },
  {
   "line": "四象よ、応えて！",
-  "start": 168.80991666666668,
-  "duration": 1.8484583333333333,
-  "cast": [
-   "jf_alpha",
-   "zf_xiaoni",
-   0.5
-  ]
+  "bank": "fusion3",
+  "start": 44.846485,
+  "duration": 1.362177
  },
  {
   "line": "火の雨よ！",
-  "start": 170.858375,
-  "duration": 0.8790833333333333,
-  "cast": [
-   "af_kore",
-   "jf_gongitsune",
-   0.33
-  ]
+  "bank": "fusion3",
+  "start": 46.408662,
+  "duration": 0.986531
  },
  {
   "line": "鉄よ、溶けろ！",
-  "start": 171.93745833333332,
-  "duration": 1.2414583333333333,
-  "cast": [
-   "ef_dora",
-   "zf_xiaoni",
-   0.5
-  ]
+  "bank": "fusion3",
+  "start": 47.595193,
+  "duration": 1.671247
  },
  {
   "line": "結晶よ、輝け！",
-  "start": 173.37891666666667,
-  "duration": 1.7990416666666667,
-  "cast": [
-   "af_kore",
-   "af_river",
-   0.5
-  ]
+  "bank": "fusion3",
+  "start": 49.46644,
+  "duration": 1.424354
  },
  {
   "line": "傀儡、起動！",
-  "start": 175.37795833333334,
-  "duration": 1.6069583333333333,
-  "cast": [
-   "af_kore",
-   "af_nova",
-   0.33
-  ]
+  "bank": "fusion3",
+  "start": 51.090794,
+  "duration": 1.15356
  },
  {
   "line": "巨人よ、押して！",
-  "start": 177.18491666666668,
-  "duration": 1.7774166666666666,
-  "cast": [
-   "bf_isabella",
-   "jf_alpha",
-   0.67
-  ]
+  "bank": "fusion3",
+  "start": 52.444354,
+  "duration": 1.862222
  },
  {
   "line": "機関、全開！",
-  "start": 179.16233333333332,
-  "duration": 1.55725,
-  "cast": [
-   "af_alloy",
-   "af_bella",
-   0.5
-  ]
+  "bank": "fusion3",
+  "start": 54.506576,
+  "duration": 1.238141
  },
  {
   "line": "空を割る！",
-  "start": 180.91958333333332,
-  "duration": 0.912625,
-  "cast": [
-   "af_sky",
-   "jf_alpha",
-   0.5
-  ]
+  "bank": "fusion3",
+  "start": 55.944717,
+  "duration": 0.828163
  },
  {
   "line": "竜鳳、翔べ！",
-  "start": 182.03220833333333,
-  "duration": 1.484,
-  "cast": [
-   "bf_lily",
-   "ff_siwis",
-   0.67
-  ]
+  "bank": "fusion3",
+  "start": 56.97288,
+  "duration": 1.62517
  },
  {
   "line": "追い込め！",
-  "start": 183.71620833333333,
-  "duration": 0.7250416666666667,
-  "cast": [
-   "af_kore",
-   "zf_xiaobei",
-   0.33
-  ]
+  "bank": "enemy",
+  "start": 0.0,
+  "duration": 0.789615
  },
  {
   "line": "地を砕け！",
-  "start": 184.64125,
-  "duration": 1.0260416666666667,
-  "cast": [
-   "af_nova",
-   "zf_xiaoni",
-   0.5
-  ]
+  "bank": "enemy",
+  "start": 0.989615,
+  "duration": 0.957823
  },
  {
   "line": "矢の雨よ！",
-  "start": 185.86729166666666,
-  "duration": 0.8256666666666667,
-  "cast": [
-   "af_sarah",
-   "zf_xiaoni",
-   0.5
-  ]
+  "bank": "enemy",
+  "start": 2.147438,
+  "duration": 0.82381
  },
  {
   "line": "毒に沈め。",
-  "start": 186.89295833333333,
-  "duration": 1.1029583333333333,
-  "cast": [
-   "af_heart",
-   "jf_gongitsune",
-   0.5
-  ]
+  "bank": "enemy",
+  "start": 3.171247,
+  "duration": 1.832653
  },
  {
   "line": "我が翼に伏せよ！",
-  "start": 188.19591666666668,
-  "duration": 1.6260416666666666,
-  "cast": [
-   "af_nova",
-   "af_sky",
-   0.5
-  ]
+  "bank": "enemy",
+  "start": 5.2039,
+  "duration": 1.758957
  },
  {
   "line": "来る！　盾を上げて！",

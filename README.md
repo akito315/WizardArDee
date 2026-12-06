@@ -8,6 +8,4 @@
 
 戰場融合圖鑑可按配方狀態及材料篩選，有材料時會優先顯示可立即融合嘅配方。
 
-日語音庫 voices34.mp3 使用 Kokoro-82M v1.0 預設及混合聲線合成。模型資料見 https://huggingface.co/hexgrad/Kokoro-82M 。
-
-劍兵三句遊戲配音使用 **Piper Plus:つくよみちゃん** 合成。音声合成には、フリー素材キャラクター「つくよみちゃん」（© Rei Yumesaki）が無料公開している音声データを使用しています。つくよみちゃんコーパス（CV.夢前黎）。配音僅供遊戲演出及鑑賞。語料條款 https://tyc.rei-yumesaki.net/material/corpus/ ・ 模型及生成音聲條款 https://huggingface.co/ayousanz/piper-plus-tsukuyomi-chan 。
+全軍 141 個角色嘅日語配音使用 **Piper Plus:つくよみちゃん** 合成。音声合成には、フリー素材キャラクター「つくよみちゃん」（© Rei Yumesaki）が無料公開している音声データを使用しています。つくよみちゃんコーパス（CV.夢前黎）。配音僅供遊戲演出及鑑賞。語料條款 https://tyc.rei-yumesaki.net/material/corpus/ ・ 模型及生成音聲條款 https://huggingface.co/ayousanz/piper-plus-tsukuyomi-chan 。

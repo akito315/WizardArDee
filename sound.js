@@ -3,9 +3,10 @@ const soundStage=(()=>{
   const tracks=['court','battle'].map(name=>{const a=new Audio('art/'+name+'.mp3');a.loop=true;a.volume=0;return a;});
   let scene=0;
   const banks=new Map(),loading=new Set();
-  function loadBank(key,path){
+  function loadBank(key){
     if(banks.has(key)||loading.has(key))return;
     loading.add(key);
+    const path=key==='sword'?'art/sword-jp.mp3':'art/cast-'+key+'.mp3';
     fetch(path).then(r=>{if(!r.ok)throw Error('Voice bank '+r.status);return r.arrayBuffer()})
       .then(b=>ctx.decodeAudioData(b)).then(b=>banks.set(key,b))
       .catch(()=>{}).finally(()=>loading.delete(key));
@@ -13,8 +14,7 @@ const soundStage=(()=>{
   function activate(){
     if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();window.battleAudio=ctx;}
     ctx.resume().catch(()=>{});
-    loadBank('cast','art/voices34.mp3?v=3444');
-    loadBank('sword','art/sword-jp.mp3');
+
     if(profile().sound)tracks[scene].play().catch(()=>{});
   }
   function tone(f,to,len,volume,wave='triangle',delay=0){
@@ -39,6 +39,7 @@ const soundStage=(()=>{
     if(!ctx||muted||document.hidden||!voiceCues[id]||g.spokenLines?.includes(id))return;
     if(pending&&priority<=pending.priority)return;
     if(priority===0&&(voice||ctx.currentTime<nextLine))return;
+    loadBank(intro(id).bank);
     pending={id,priority,expires:ctx.currentTime+(priority>0?2.2:.8)};
   }
   function deploy(u){
@@ -63,7 +64,7 @@ const soundStage=(()=>{
   function clear(){pending=null;preview=null;nextLine=0;if(voice){try{voice.stop();}catch{}voice=null;}}
   let lastMode='';
   let preview=null;
-  function audition(id){activate();clear();preview=intro(id);}
+  function audition(id){activate();clear();if(profile().sound){preview=intro(id);loadBank(preview.bank)}}
   function update(){
     if(!ctx||!g)return;
     muted=!profile().sound||document.hidden;
@@ -78,7 +79,7 @@ const soundStage=(()=>{
     if(pending && ctx.currentTime>pending.expires)pending=null;
     if(!preview && (!pending || mode!=='battle' || ctx.currentTime<nextLine))return;
     const id=preview?null:pending.id;
-    const cue=preview || intro(id),bank=banks.get(cue.bank||'cast');
+    const cue=preview || intro(id),bank=banks.get(cue.bank);
     if(!bank)return;
     const source=ctx.createBufferSource(),gain=ctx.createGain();
     pending=null;
