@@ -490,6 +490,8 @@ function drawSiegeRam(c,cart){
  }
  c.drawImage(sheet,68,131,316,55,-37+thrust,-29,84,15);
  const sinceImpact=ramRecovery-cart.ramCd;
+ const crewPose=cart.windup>0?1:cart.x>=ramGateX&&sinceImpact>=0&&sinceImpact<.42?3:0;
+ drawSiegeOperator(c,200,crewPose,-43+thrust*.25,-2,37);
  if(cart.x>=ramGateX&&sinceImpact>=0&&sinceImpact<.22){
    c.save();c.globalAlpha=1-sinceImpact/.22;c.strokeStyle='#ffdb81';c.lineWidth=1.8;
    for(let j=0;j<6;j++){

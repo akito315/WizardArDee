@@ -111,7 +111,11 @@ const runSaves=(()=>{
    if(g.mode==='reward')showReward(g.rewardOffer);
    else if(g.mode==='vanguard')chooseVanguard();
    else if(g.mode==='end')results(g.endReason);
-   else {g.mode='pause';$('pause').textContent='繼續'}
+   else {
+     g.mode='pause';
+     if(g.practice&&!g.practiceKitGranted){prepareFusionPractice();save(true)}
+     $('pause').textContent='繼續';
+   }
    ui();
  }
  function save(force=false){

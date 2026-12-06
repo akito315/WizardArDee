@@ -137,7 +137,26 @@ function titleScreen(){g.mode='title';const p=profile(),b=shell('少女唔鋤鋤
  };
  b.addEventListener('click',e=>{if(skipClick&&e.detail){skipClick=false;e.stopPropagation();e.preventDefault()}},true);
  $('screen').querySelector('.screenHead').append(button('⚙ 設定',settings))}
-function launch(practice,wave=1){reset();const p=profile();g.wave=wave;g.practice=practice;g.basics=p.basics;g.recipes=p.recipes;g.runId=crypto.randomUUID();g.talents=p.owned.slice();g.interval=practice?1.5:2;g.charge=5;g.speed=p.speed;$('speed').textContent=g.speed+'×';$('hint').hidden=!p.hint;beginWave();$('screen').hidden=true;if(practice){[[0,0],[0,1],[1,2],[3,0]].forEach(([s,k])=>make(s,k,3))}ui()}
+function prepareFusionPractice(){
+  if(!g.practice||g.practiceKitGranted)return;
+  const stock=fusionStock();
+  for(const {base} of secretUnits){
+    for(let count=stock[base][3].length;count<2;count++)make(base>>2,base%4,3);
+  }
+  if(g.wave===1 && g.elapsed===0 && !g.enemies.length){
+    // Give both ground routes a durable opponent so the first ranged volley
+    // leaves time for the sword, healing seal and third dragon breath to play.
+    for(const [lane,x] of [[0,395],[0,438],[1,411]]){
+      const guard=enemy(1,true);
+      Object.assign(guard,{name:'重甲陪練兵',x,lane,spd:6,hp:7200,max:7200,elite:false});
+      g.enemies.push(guard);
+    }
+  }
+  g.practiceKitGranted=true;
+  g.mode='pause';
+  log('四組 3★ 材料已齊。按「融合」組兵，再按「繼續」開戰。');
+}
+function launch(practice,wave=1){reset();const p=profile();g.wave=wave;g.practice=practice;g.basics=p.basics;g.recipes=p.recipes;g.runId=crypto.randomUUID();g.talents=p.owned.slice();g.interval=practice?1.5:2;g.charge=5;g.speed=p.speed;$('speed').textContent=g.speed+'×';$('hint').hidden=!p.hint;beginWave();$('screen').hidden=true;ui()}
 const castCredits = [
   "Piper Plus:つくよみちゃん（CV.夢前黎）",
   "VOICEVOX Nemo 女声1（亜咲比 凛）",

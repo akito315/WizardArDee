@@ -1,4 +1,4 @@
-// Every row has five authored poses: ready, anticipation, advance, impact, recovery.
+// Standard sheets use five columns; the four secret units have eight-frame attack sheets.
 const sheetCache = new Map();
 function loadSprite(path) {
   if (!sheetCache.has(path)) {
@@ -8,7 +8,19 @@ function loadSprite(path) {
   }
   return sheetCache.get(path);
 }
-function sheetRow(id) { return id >= 48 && id < 136 ? (id - 48) % 8 : 0; }
+// Each siege company page shares one texture between combat and the gallery.
+const siegePages=[[12,13,200,15],[20,21,26,31],[40,44,55,56],[68,76,77,86],
+  [93,101,102,107],[113,123,124,128],[129,131,132,133],[134,14]];
+const updatedHeights={"141":91,"142":101,"143":101,"144":95,"12":94,"13":76,"200":86,"15":75,"20":67,"21":60,"26":65,"31":63,"40":59,"44":50,"55":50,"56":55,"68":54,"76":55,"77":55,"86":60,"93":71,"101":62,"102":72,"107":72,"113":80,"123":73,"124":78,"128":73,"129":66,"131":63,"132":73,"133":63,"134":48,"14":54};
+const siegeRows=new Map(siegePages.flatMap((ids,page)=>ids.map((id,row)=>[id,{page,row,rows:ids.length}])));
+function siegeSheet(id){return loadSprite('siege-company-'+siegeRows.get(id).page+'.webp')}
+function sheetRow(id){return siegeRows.get(id)?.row??(id>=48&&id<136?(id-48)%8:0)}
+function drawSiegeOperator(c,id,pose,x,foot,visibleHeight){
+  const sheet=siegeSheet(id);
+  if(!sheet.naturalWidth)return;
+  const scale=visibleHeight/updatedHeights[id];
+  c.drawImage(sheet,128*pose,sheetRow(id)*128,128,128,x-64*scale,foot-122*scale,128*scale,128*scale);
+}
 // The first eight expansion units share an atlas with a pale matte in every pose.
 // Prepare it once, then use the same texture for canvas units and CSS portraits.
 function loadFirstFusionSheet() {
@@ -69,13 +81,14 @@ const legacySheetIds = [
   8,16,6,7,24,25,26,27,28,29,36,37,38,39,40,41
 ];
 const unitSheets = Array.from({length:141}, (_, id) => {
-  if (id === 12) return loadSprite('catapult34.webp?v=3415');
+  if(id===12)return loadSprite('catapult-crew.webp');
+  if(siegeRows.has(id))return siegeSheet(id);
   if (id >= 48 && id < 56) return firstFusionSheet;
   if (id >= 48 && id < 136) return loadSprite('fusion' + Math.floor((id-48)/8) + '.webp');
   const fileId = id >= 136 ? id - 88 : legacySheetIds[id];
   return loadSprite('u' + String(fileId).padStart(2, '0') + '.webp');
 });
-for(const unit of secretUnits)unitSheets.push(loadSprite(unit.art+'.webp'));
+for(const unit of secretUnits)unitSheets.push(loadSprite(unit.art+'-eight.webp'));
 function rosterId(u) {
   if (u.t !== undefined) return 136 + u.t;
   return u.adv >= 0 ? 16 + u.adv : u.s * 4 + u.k;
@@ -95,6 +108,46 @@ function drawCatapultRig(c,angle,loaded,travel){
   if(loaded)c.drawImage(sheet,150,45,40,34,-32,-9,11,9);
   c.restore();
 }
+// Effects follow the actual impact point. Stones retain the modular rig's flight time.
+const siegeImpactStyles=new Map([
+  ...[12,40,55,56,77,86,102,124,132,134].map(id=>[id,'crush']),
+  ...[20,44,93,123,128,129].map(id=>[id,'fire']),
+  ...[21,26,31,68,76,101,107,113,131,133].map(id=>[id,'pierce']),
+  [13,'crush']
+]);
+function launchSiegeImpact(u,v){
+  const id=rosterId(u),style=siegeImpactStyles.get(id);
+  if(!style)return;
+  const duration=style==='crush'?.38:.31;
+  g.shots.push({siege:style,to:v.x,ty:v.structure?buildingAimY(v):bodyY(v),
+    time:duration+(id===12?stoneFlight:.03),duration});
+}
+function paintSiegeImpact(c,p){
+  const t=1-p.time/p.duration;
+  if(t<0||t>1)return;
+  const calm=trailMotionPreference.matches;
+  const ramp=1-(1-t)**2;
+  const count=calm?3:7;
+  c.save();c.translate(p.to,p.ty);c.globalAlpha*=1-t*t;
+  for(let i=0;i<count;i++){
+    const a=i*Math.PI*2/count-.55,d=(i%2?22:15)*ramp;
+    const x=Math.cos(a)*d,y=Math.sin(a)*d;
+    if(p.siege==='crush'){
+      c.fillStyle=i%2?'#f1cb89':'#a87559';
+      c.beginPath();c.moveTo(x,y+t*6);c.lineTo(x+3,y-3+t*6);c.lineTo(x+5,y+1+t*6);c.lineTo(x+1,y+3+t*6);c.fill();
+    }else if(p.siege==='fire'){
+      c.fillStyle=i%2?'#ffac48':'#fa7957';c.beginPath();c.moveTo(x*1.35,y*1.35);
+      c.quadraticCurveTo(x*.2-3,y*.5-3,x*.45,y*.45);c.lineTo(x*.74+2,y*.75+2);c.fill();
+    }else{
+      c.strokeStyle=i%2?'#99defb':'#fff3ae';c.lineWidth=1.5;c.beginPath();c.moveTo(x*.63,y*.63);c.lineTo(x+3,y);c.stroke();
+    }
+  }
+  if(p.siege==='crush'){
+    c.strokeStyle='#ffe2ab';c.lineWidth=2*(1-t)+.25;c.beginPath();c.ellipse(0,4,4+18*ramp,2+6*ramp,0,0,2*Math.PI);c.stroke();
+  }
+  c.restore();
+}
+
 function paintCatapult(c,u,x,y,r){
   const elapsed=g.elapsed-(u.stoneReleasedAt??-10);
   const ready=-.42, cocked=-.72, raised=1.58;
@@ -111,7 +164,10 @@ function paintCatapult(c,u,x,y,r){
   const recoil=elapsed>=0&&elapsed<.16?2*(1-elapsed/.16):0;
   c.save();c.translate(x-recoil,y+r);
   if(u.death){c.globalAlpha=Math.min(1,u.death*2);c.rotate(.55-u.death)}
-  drawCatapultRig(c,angle,loaded,u.x);c.restore();
+  drawCatapultRig(c,angle,loaded,u.x);
+  const pose=elapsed>=0&&elapsed<.32?3:u.aim!=null&&u.strike>0?1:0;
+  drawSiegeOperator(c,12,pose,-26,0,35);
+  c.restore();
 }
 function drawStone(c,p){
   const t=Math.max(0,Math.min(1,1-p.time/stoneFlight));
@@ -200,19 +256,19 @@ function paintUnit(c,u,x,y,r,phase,afterimage=false) {
   if(id===12&&catapultParts.naturalWidth){paintCatapult(c,u,x,y,r);return true}
   if (!sheet?.naturalWidth) return false;
   let pose = u.death ? 4 : u.strike > 0 ? Math.min(4,Math.floor((1-u.strike/.38)*5)) : 0;
-  if(u.adv===firstSecretRecipe+3&&!u.death&&!u.strike){
-    pose=[0,1,0,4][Math.floor(g.elapsed*3+u.id)%4];
-  }
+  const secret=secretUnits[u.adv-firstSecretRecipe];
+  if(secret)pose=secretAttackPose(u);
   if(g.warning&&(u===g.boss||u.name==='祭壇蛇后'))pose=g.warning.time>1?1:2;
   if(g.spellImpact&&(u===g.boss||u.name==='祭壇蛇后'))pose=g.spellImpact.life>.3?3:4;
   const ride = !afterimage && u.s===0 && u.k===2 && u.chargeHit && u.moving;
   c.save();
   const direction = u.t !== undefined ? -1 : 1;
   const stride = u.moving ? Math.sin(phase) : 0;
-  c.translate(x,y+r+stride*1.4);
+  const glide=secret?.base===14&&!u.death&&!u.aim&&g.elapsed-(u.secretRelease??-10)>.5
+    ?Math.sin(phase*.68)*2:0;
+  c.translate(x,y+r+stride*1.4+glide);
   if (u.death) {c.globalAlpha=Math.min(1,u.death*2);c.rotate(direction*(.55-u.death));}
-  const secret=secretUnits[u.adv-firstSecretRecipe];
-  const [center,foot,height]=secret?spriteBounds[id]:spriteBounds[legacySheetIds[id]??id];
+  const [center,foot,height]=updatedHeights[id]?[64,122,updatedHeights[id]]:spriteBounds[legacySheetIds[id]??id];
   const scale=(secret?.size??40)/height,size=128*scale;
   const left=-center*scale,top=-foot*scale;
   if(u.ambushBand!=null){
@@ -266,7 +322,7 @@ function paintBulletTrails(c){
   g.enemies.forEach(soldier);
   c.globalAlpha=1;
   for(const p of g.shots){
-    if(p.stone||p.magic)continue;
+    if(p.siege||p.stone||p.magic||p.dragon||p.secret!=null)continue;
     const t=1-p.time/.24,dx=p.to-p.x,dy=p.ty-p.y;
     const slope=dy-9*Math.PI*Math.cos(Math.PI*t);
     const speed=Math.hypot(dx,slope);
@@ -281,7 +337,11 @@ function paintBulletTrails(c){
 }
 function motionGallery(id) {
   const tile=document.createElement('div');tile.className='motionPortrait';
-  if(id>=48&&id<136){tile.style.backgroundSize='500% 800%';tile.style.setProperty('--row',sheetRow(id)*100/7+'%');}
+  if(id>=141){tile.classList.add('secretPortrait');tile.style.backgroundSize='800% 100%'}
+  else if(id!==12&&siegeRows.has(id)){
+    const {row,rows}=siegeRows.get(id);tile.style.backgroundSize='500% '+(100*rows)+'%';
+    tile.style.setProperty('--row',100*row/(rows-1)+'%');
+  }else if(id>=48&&id<136){tile.style.backgroundSize='500% 800%';tile.style.setProperty('--row',sheetRow(id)*100/7+'%');}
   tile.style.backgroundImage=unitSheets[id]===firstFusionSheet?'var(--first-fusion-sheet)':'url('+unitSheets[id].src+')';return tile;
 }
 function enemyTechnique(u,v) {
