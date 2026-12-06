@@ -111,7 +111,7 @@ function fieldObjective(){
 function spawnArrival(order){
  const spec=encounter(g.wave);
  const concealed=!!(order.ambush||order.commander&&spec?.ambushCommander);
- const u=enemy(order.type,concealed);
+ const u=g.wave>20?spawnChapterMember(order,chapterBand(order)):enemy(order.type,concealed);
  if(order.lane!==undefined)u.lane=order.lane;
  leaveGate(u,u.lane);
  if(order.assault){
@@ -254,7 +254,7 @@ function defendKeep(base,troops,dt,hostile){
 }
 function setupStage(){
  const spec=encounter(g.wave),w=stageType(g.wave),scale=1+.14*(campaignDifficulty()-1);
- g.ambushCalls=[];
+ g.ambushCalls=[];g.detachmentStrength={};
  Object.assign(g,{mode:'battle',controlTime:0,envoysDefeated:0,envoyEscaped:false,elapsed:0,enemies:[],spawn:[],structures:[],fallen:[],shots:[],fx:[],bolts:[],spellImpact:null,reserve:'ready',reserveClock:0,route:null,cart:null,boss:null,ramFieldDownAt:null,pulse:8,warning:null,warningCount:0,barrackReward:false,pendingReward:false,reinforce:7});
  function add(type,name,x,hp,lane=-1){const t=structure(name,x,hp*scale,type==='tower'?17*scale:0,165,type);t.lane=lane;g.structures.push(t);return t}
  if(!spec?.duel&&![4,7].includes(w))add('castle',w===9?'魔翼王座':'敵方主城',916,950);
@@ -277,7 +277,7 @@ function setupStage(){
  if(spec){
    spec.attacks.forEach(([time,lane,types,ambush],band)=>types.forEach((type,i)=>{
      const commander=spec.duel&&band===spec.attacks.length-1&&i===types.length-1;
-     g.spawn.push({time:time+i*.9,type,lane,ambush,courier:spec.couriers?.includes(band)&&i===types.length-1,commander:commander?(spec.commander||(g.wave===10?'玄甲虎將':'斷橋蛇將')):null});
+     g.spawn.push({time:time+i*.9,type,lane,ambush,detachment:g.wave>20?band:undefined,courier:spec.couriers?.includes(band)&&i===types.length-1,commander:commander?(spec.commander||(g.wave===10?'玄甲虎將':'斷橋蛇將')):null});
    }));
  }else if(g.wave===7){g.spawn=seventhOrders();g.seventhPlan=true}
  else for(let band=0;band<waves;band++)for(let i=0;i<6+w;i++)g.spawn.push({time:2+band*(w===7?24:13)+i*.72,type:(i+band)%((w<3)?3:4)});
@@ -326,6 +326,7 @@ function containSiegeLines(){
 }
 function campaignDifficulty(){return g.wave>20?g.wave-16:g.wave}
 function stageTick(dt){
+ if(g.wave>20){updateChapterFormations();resolveChapterThunder(dt)}
  const spec=encounter(g.wave);
  if(spec?.hold&&spec.hold.every(lane=>g.units.some(u=>u.hp>0&&u.lane===lane&&u.x>=480)&&!g.enemies.some(u=>u.hp>0&&u.lane===lane&&u.x<=480)))g.controlTime+=dt;
  if(spec?.couriers&&g.enemies.some(u=>u.envoy&&u.hp>0&&u.x<=250))g.envoyEscaped=true;

@@ -1,4 +1,4 @@
-# 少女唔鋤鋤大DEE V3.4.57
+# 少女唔鋤鋤大DEE V3.4.58
 
 將整個目錄放上靜態網站主機，入口為 index.html 或 game.html。手機請橫向遊玩。點擊主畫面後啟動音樂。
 
@@ -17,3 +17,5 @@
 - VOICEVOX Nemo 女声1 至女声6依次使用亜咲比 凛、透川ナナ、ゆう、ぬっぴぃ、たけだまり及藤田昌代嘅聲源。[聲源名單](https://voicevox.hiroshiba.jp/nemo/) · [利用規約](https://voicevox.hiroshiba.jp/nemo/term/)
 - VOICEVOX:四国めたん（田中小雪）、VOICEVOX:ずんだもん（伊藤ゆいな）、VOICEVOX:九州そら（西田望見）。[聲源名單](https://zunko.jp/) · [音源利用規約](https://zunko.jp/con_ongen_kiyaku.html)
 - Piper Plus:つくよみちゃん（夢前黎）。音声合成には、フリー素材キャラクター「つくよみちゃん」（© Rei Yumesaki）が無料公開している音声データを使用しています。つくよみちゃんコーパス（CV.夢前黎）。配音僅供遊戲演出及鑑賞。語料條款 https://tyc.rei-yumesaki.net/material/corpus/ ・ 模型及生成音聲條款 https://huggingface.co/ayousanz/piper-plus-tsukuyomi-chan 。
+
+第二章敵軍小隊在出場時計算我方有效兵力。隊員同路而且相距 75 以內時攻擊加成 10%，高兵力可令每隊額外帶一名護衛。

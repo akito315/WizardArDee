@@ -97,6 +97,9 @@ const runSaves=(()=>{
  }
  function restore(row){
    g=row.state;sel=row.selected;first=row.first;uid=row.uid;g.dealing=false;legionSquads.clear();placeLaneDefenses();restoreSeventhOrders();
+   if(g.wave>20){
+     for(const u of g.enemies)if(!u.chapterTroop)equipChapterTroop(u,u.envoy||u===g.boss||u.name==='祭壇蛇后');
+   }
    for(const unit of g.units){
      if(airborneRecipes.has(unit.adv)&&(unit.route!==2||unit.lane!==2)){
        unit.route=unit.lane=2;unit.aim=null;unit.strike=0;

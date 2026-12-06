@@ -252,7 +252,9 @@ function paintUnit(c,u,x,y,r,phase,afterimage=false) {
     c.drawImage(sprite,frame*frameSize,0,frameSize,frameSize,-size/2,-size/2,size,size);
     c.restore();return true;
   }
-  const id=rosterId(u), sheet=unitSheets[id], row=sheetRow(id)*128;
+  const id=rosterId(u),chapter=u.chapterTroop;
+  const sheet=chapter?loadSprite('chapter-two-enemies.webp'):unitSheets[id];
+  const row=(chapter?u.t:sheetRow(id))*128;
   if(id===12&&catapultParts.naturalWidth){paintCatapult(c,u,x,y,r);return true}
   if (!sheet?.naturalWidth) return false;
   let pose = u.death ? 4 : u.strike > 0 ? Math.min(4,Math.floor((1-u.strike/.38)*5)) : 0;
@@ -268,7 +270,7 @@ function paintUnit(c,u,x,y,r,phase,afterimage=false) {
     ?Math.sin(phase*.68)*2:0;
   c.translate(x,y+r+stride*1.4+glide);
   if (u.death) {c.globalAlpha=Math.min(1,u.death*2);c.rotate(direction*(.55-u.death));}
-  const [center,foot,height]=updatedHeights[id]?[64,122,updatedHeights[id]]:spriteBounds[legacySheetIds[id]??id];
+  const [center,foot,height]=chapter?[64,122,chapterTroops[u.t].height]:updatedHeights[id]?[64,122,updatedHeights[id]]:spriteBounds[legacySheetIds[id]??id];
   const scale=(secret?.size??40)/height,size=128*scale;
   const left=-center*scale,top=-foot*scale;
   if(u.ambushBand!=null){
@@ -296,6 +298,10 @@ function paintUnit(c,u,x,y,r,phase,afterimage=false) {
   if (ride){c.strokeStyle='#ffe2a1';for(let j=0;j<3;j++){c.globalAlpha=.5-j*.1;c.beginPath();c.moveTo(-r-j*3,-5-j*6);c.lineTo(-r-9-j*5,-5-j*6);c.stroke();}c.globalAlpha=1;}
 
   if(ride){for(let i=3;i>0;i--){c.globalAlpha=.07*i;c.drawImage(sheet,0,row,128,128,left-i*6,top,size,size);}c.globalAlpha=1;}
+  if(chapter&&u.detachment!=null&&!afterimage&&!u.death){
+    c.fillStyle=chapterTroops[u.t].color;
+    for(let i=0;i<2;i++){c.beginPath();c.moveTo(-7+7*i,1);c.lineTo(-4+7*i,-2);c.lineTo(-1+7*i,1);c.lineTo(-4+7*i,4);c.fill()}
+  }
   c.drawImage(sheet,pose*128,row,128,128,left,top,size,size);
   c.restore();return true;
 }
@@ -322,7 +328,7 @@ function paintBulletTrails(c){
   g.enemies.forEach(soldier);
   c.globalAlpha=1;
   for(const p of g.shots){
-    if(p.siege||p.stone||p.magic||p.dragon||p.secret!=null)continue;
+    if(p.chapter||p.siege||p.stone||p.magic||p.dragon||p.secret!=null)continue;
     const t=1-p.time/.24,dx=p.to-p.x,dy=p.ty-p.y;
     const slope=dy-9*Math.PI*Math.cos(Math.PI*t);
     const speed=Math.hypot(dx,slope);
@@ -345,6 +351,7 @@ function motionGallery(id) {
   tile.style.backgroundImage=unitSheets[id]===firstFusionSheet?'var(--first-fusion-sheet)':'url('+unitSheets[id].src+')';return tile;
 }
 function enemyTechnique(u,v) {
+  if(u.chapterTroop)return chapterTechnique(u,v);
   if (u.t===undefined || (u.hit||0)%4!==3 || v.structure) return 1;
   u.signature=.38;
   if(u.t===0){u.x=Math.max(45,u.x-10);return 1.25;}
