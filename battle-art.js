@@ -75,6 +75,7 @@ const unitSheets = Array.from({length:141}, (_, id) => {
   const fileId = id >= 136 ? id - 88 : legacySheetIds[id];
   return loadSprite('u' + String(fileId).padStart(2, '0') + '.webp');
 });
+for(const unit of secretUnits)unitSheets.push(loadSprite(unit.art+'.webp'));
 function rosterId(u) {
   if (u.t !== undefined) return 136 + u.t;
   return u.adv >= 0 ? 16 + u.adv : u.s * 4 + u.k;
@@ -137,7 +138,8 @@ const spriteBounds=[
   [64,124,84],[64,124,79],[63,123,105],[63,124,95],[64,124,83],[64,124,83],[64,124,78],[63,124,85],[64,124,88],[63,124,76],
   [63,124,88],[63,124,84],[64,124,84],[63,124,77],[64,124,74],[64,124,67],[64,124,84],[64,124,78],[64,124,78],[64,124,91],
   [64,124,74],[63,124,74],[64,124,88],[63,124,75],[63,124,66],[59,124,76],[60,109,93],[60,117,93],[56,115,83],[64,121,95],
-  [62,122,87]
+  [62,122,87],
+  [64,122,94],[64,122,106],[64,122,101],[64,122,86]
 ];
 // Ground debris or feathers mark the actual lane. The slash leads left, towards the player.
 function paintAmbushBurst(c,u,t){
@@ -198,6 +200,9 @@ function paintUnit(c,u,x,y,r,phase,afterimage=false) {
   if(id===12&&catapultParts.naturalWidth){paintCatapult(c,u,x,y,r);return true}
   if (!sheet?.naturalWidth) return false;
   let pose = u.death ? 4 : u.strike > 0 ? Math.min(4,Math.floor((1-u.strike/.38)*5)) : 0;
+  if(u.adv===firstSecretRecipe+3&&!u.death&&!u.strike){
+    pose=[0,1,0,4][Math.floor(g.elapsed*3+u.id)%4];
+  }
   if(g.warning&&(u===g.boss||u.name==='祭壇蛇后'))pose=g.warning.time>1?1:2;
   if(g.spellImpact&&(u===g.boss||u.name==='祭壇蛇后'))pose=g.spellImpact.life>.3?3:4;
   const ride = !afterimage && u.s===0 && u.k===2 && u.chargeHit && u.moving;
@@ -206,8 +211,9 @@ function paintUnit(c,u,x,y,r,phase,afterimage=false) {
   const stride = u.moving ? Math.sin(phase) : 0;
   c.translate(x,y+r+stride*1.4);
   if (u.death) {c.globalAlpha=Math.min(1,u.death*2);c.rotate(direction*(.55-u.death));}
-  const [center,foot,height]=spriteBounds[legacySheetIds[id]??id];
-  const scale=40/height,size=128*scale;
+  const secret=secretUnits[u.adv-firstSecretRecipe];
+  const [center,foot,height]=secret?spriteBounds[id]:spriteBounds[legacySheetIds[id]??id];
+  const scale=(secret?.size??40)/height,size=128*scale;
   const left=-center*scale,top=-foot*scale;
   if(u.ambushBand!=null){
     if(u.ambushReveal==null)c.globalAlpha*=.65;

@@ -70,19 +70,20 @@ const soundStage=(()=>{
     loadBank(intro(id).bank);
     pending={id,priority,expires:ctx.currentTime+(priority>0?2.2:.8)};
   }
+  function voiceId(u){return secretUnits[u.adv-firstSecretRecipe]?.base??rosterId(u)}
   function deploy(u,withTone=true){
     if(!ctx||muted)return;
     if(withTone)tone(u.t===undefined?440:160,u.t===undefined?660:115,.12,.035);
-    call(rosterId(u),1);
+    call(voiceId(u),1);
   }
   function enemyCue(t){call(136+t,3)}
-  function heal(u){call(rosterId(u),2)}
-  function technique(u){call(rosterId(u),2)}
+  function heal(u){call(voiceId(u),2)}
+  function technique(u){call(voiceId(u),2)}
   function strike(u){
     if(!ctx)return;
     if(!u.familiar){
       const wounded=u.hp<=u.max/2;
-      call(combatCue(rosterId(u),wounded),wounded?2:0);
+      call(combatCue(voiceId(u),wounded),wounded?2:0);
     }
     if(ctx.currentTime<lastHit)return;
     lastHit=ctx.currentTime+.09;

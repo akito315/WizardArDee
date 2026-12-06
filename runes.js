@@ -11,7 +11,7 @@ const links=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
 function requirements(i){if(i<4)return [];if(i>=20)return links[i-20];let s=(i-4)>>2;return [(i-4)%2?i-1:s]}
 function starCost(i){return i>=20||(i>=4&&i%2===1)?2:1}
 function readyRecipe(i,p){return recipeMaterials(i).every(k=>p.basics.includes(k))}
-function recipeMaterials(i){const a=ADV[i];return [a[2]*4+a[3],a[6]*4+a[4]]}
+function recipeMaterials(i){const a=fusionEntry(i);return [a[2]*4+a[3],a[6]*4+a[4]]}
 function basicKind(s,k){return !g.basics||g.practice||g.basics.includes(s*4+k)?k:0}
 function learnt(i){return g.practice||g.recipes?.includes(i)}
 function houseUnit(){const pool=g.practice?ADV.map((_,i)=>i):g.recipes||[],star=g.mods.has('house')?1+random(3):random(4);if(pool.length){const i=pool[random(pool.length)],a=ADV[i];return make(a[2],a[3],star,i)}const basic=g.basics||starters,id=basic[random(basic.length)];return make(id>>2,id%4,star)}

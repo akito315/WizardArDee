@@ -10,6 +10,8 @@ const legionSquads=(()=>{
   const spacing=6, slack=2;
   let byMember=new WeakMap(), formations=new WeakMap(), groups=[],signature=[],lastWave=-1;
   function role(u){
+    const secret=secretUnits[u.adv-firstSecretRecipe];
+    if(secret)return secret.role;
     return u.adv>=0?(originalRoles[u.adv]||styleRoles[styles[u.adv-12]]):basicRoles[u.s][u.k];
   }
   function clear(){byMember=new WeakMap();formations=new WeakMap();groups=[];signature=[];lastWave=-1}

@@ -9,15 +9,16 @@ function fusionStock() {
 }
 
 function matchingStars(ids,stock){
+  if(ids[0]===ids[1])return stock[ids[0]][3].length>=2?[3]:[];
   return [0,1,2,3].filter(star=>ids.every(id=>stock[id][star].length>0));
 }
 
 function readyFusionCount() {
-  if (!g.practice && !g.recipes?.length) return 0;
+
   const stock = fusionStock();
   const ready = i => matchingStars(recipeMaterials(i),stock).length>0;
-  return g.practice ? ADV.reduce((sum, _, i) => sum + Number(ready(i)), 0)
-                    : g.recipes.filter(ready).length;
+  const regular=g.practice?ADV.reduce((n,_,i)=>n+Number(ready(i)),0):(g.recipes||[]).filter(ready).length;
+  return regular+secretUnits.filter(unit=>stock[unit.base][3].length>=2).length;
 }
 
 function fuseMenu(){
@@ -29,7 +30,16 @@ function fuseMenu(){
   const recipes=ADV.map((recipe,i)=>{
     const ids=recipeMaterials(i),learned=learnt(i),stars=matchingStars(ids,stock);
     return {i,recipe,ids,learned,stars,ready:learned&&stars.length>0};
-  }).sort((a,b)=>Number(b.ready)-Number(a.ready)||Number(b.learned)-Number(a.learned)||a.i-b.i);
+  });
+  const discovered=new Set([...profile().discoveries,...(g.discoveries||[])]);
+  for(const [index,unit] of secretUnits.entries()){
+    const i=firstSecretRecipe+index,ids=[unit.base,unit.base],stars=matchingStars(ids,stock);
+    const known=discovered.has(i);
+    if(known||stars.length)recipes.push({i,recipe:fusionEntry(i),ids,learned:known,stars,ready:!!stars.length,secret:true});
+  }
+  recipes.sort((a,b)=>Number(b.ready)-Number(a.ready)||Number(!!b.secret)-Number(!!a.secret)||Number(b.learned)-Number(a.learned)||a.i-b.i);
+  const mystery=r=>r.secret&&!r.learned;
+  const label=r=>mystery(r)?'未知融合 · '+names[r.ids[0]]+' ×2':r.recipe[0];
   const ready=recipes.filter(r=>r.ready).length,learned=recipes.filter(r=>r.learned).length;
   state.replaceChildren(new Option('全部配方 · '+recipes.length,'all'),new Option('已學 · '+learned,'learned'),new Option('可融合 · '+ready,'ready'));
   state.value=ready?'ready':learned?'learned':'all';
@@ -40,7 +50,7 @@ function fuseMenu(){
     if(lastButton)lastButton.setAttribute('aria-pressed','false');
     lastButton=row;row.setAttribute('aria-pressed','true');
     detail.hidden=false;info.replaceChildren();info.scrollTop=0;
-    const title=document.createElement('h3');title.textContent=r.recipe[0];title.prepend(portrait(16+r.i));
+    const title=document.createElement('h3');title.textContent=label(r);if(!mystery(r))title.prepend(portrait(16+r.i));
     const materials=document.createElement('div');materials.className='recipeIngredients';
     for(const id of r.ids){
       const ingredient=document.createElement('div'),name=document.createElement('strong'),held=document.createElement('small');
@@ -48,10 +58,10 @@ function fuseMenu(){
       held.textContent=ranks.length?'在場 '+ranks.join('、'):'未上陣';
       ingredient.append(portrait(id),name,held);materials.append(ingredient);
     }
-    const skill=document.createElement('p');skill.textContent=r.recipe[5];
+    const skill=document.createElement('p');skill.textContent=mystery(r)?'兩名滿星同袍產生共鳴。':r.recipe[5];
     info.append(title,materials,skill);
     const note=document.createElement('p');note.className='recipeNote';
-    note.textContent=!r.learned?'未解鎖 · 可到軍團符文學習':r.ready?'消耗兩名同星材料兵，成品繼承星數。':'需要兩種材料兵各一名，並達到相同星數。';
+    note.textContent=r.secret?'消耗兩名同款 3★ 基礎兵。':!r.learned?'未解鎖 · 可到軍團符文學習':r.ready?'消耗兩名同星材料兵，成品繼承星數。':'需要兩種材料兵各一名，並達到相同星數。';
     info.append(note);
     star.replaceChildren(...r.stars.map(n=>new Option(n+'★',n)));star.hidden=!r.ready;
     confirm.disabled=!r.ready;confirm.textContent=r.ready?'融合出陣':r.learned?'等待同星材料':'配方未解鎖';
@@ -61,7 +71,7 @@ function fuseMenu(){
     for(const r of recipes){
       if(material.value!=='-1'&&!r.ids.includes(Number(material.value)))continue;
       if(state.value==='ready'&&!r.ready||state.value==='learned'&&!r.learned)continue;
-      const row=button(r.recipe[0],()=>selectRecipe(r,row)),status=document.createElement('small');
+      const row=button(label(r),()=>selectRecipe(r,row)),status=document.createElement('small');
       row.setAttribute('aria-pressed','false');
       status.textContent=r.ready?'可融合':r.learned?'已學':'未解鎖';row.append(status);list.append(row);
       if(!current)selectRecipe(r,row);
