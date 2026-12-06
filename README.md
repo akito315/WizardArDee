@@ -1,4 +1,4 @@
-# 少女唔鋤鋤大DEE V3.4.6
+# 少女唔鋤鋤大DEE V3.4.49
 
 將整個目錄放上靜態網站主機，入口為 index.html 或 game.html。手機請橫向遊玩。點擊主畫面後啟動音樂。
 
@@ -8,4 +8,10 @@
 
 戰場融合圖鑑可按配方狀態及材料篩選，有材料時會優先顯示可立即融合嘅配方。
 
-全軍 141 個角色嘅日語配音使用 **Piper Plus:つくよみちゃん** 合成。音声合成には、フリー素材キャラクター「つくよみちゃん」（© Rei Yumesaki）が無料公開している音声データを使用しています。つくよみちゃんコーパス（CV.夢前黎）。配音僅供遊戲演出及鑑賞。語料條款 https://tyc.rei-yumesaki.net/material/corpus/ ・ 模型及生成音聲條款 https://huggingface.co/ayousanz/piper-plus-tsukuyomi-chan 。
+## 日語配音
+
+十個真人聲源分配到 141 個角色，每個角色嘅三句台詞固定使用同一聲源。「軍團圖鑑」可以點播三句並查看該角色嘅配音來源。「設定 → 日語配音名單」列出全體聲源。
+
+- VOICEVOX Nemo 女声1 至女声6依次使用亜咲比 凛、透川ナナ、ゆう、ぬっぴぃ、たけだまり及藤田昌代嘅聲源。[聲源名單](https://voicevox.hiroshiba.jp/nemo/) · [利用規約](https://voicevox.hiroshiba.jp/nemo/term/)
+- VOICEVOX:四国めたん（田中小雪）、VOICEVOX:ずんだもん（伊藤ゆいな）、VOICEVOX:九州そら（西田望見）。[聲源名單](https://zunko.jp/) · [音源利用規約](https://zunko.jp/con_ongen_kiyaku.html)
+- Piper Plus:つくよみちゃん（夢前黎）。音声合成には、フリー素材キャラクター「つくよみちゃん」（© Rei Yumesaki）が無料公開している音声データを使用しています。つくよみちゃんコーパス（CV.夢前黎）。配音僅供遊戲演出及鑑賞。語料條款 https://tyc.rei-yumesaki.net/material/corpus/ ・ 模型及生成音聲條款 https://huggingface.co/ayousanz/piper-plus-tsukuyomi-chan 。

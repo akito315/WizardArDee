@@ -137,14 +137,35 @@ function titleScreen(){g.mode='title';const p=profile(),b=shell('少女唔鋤鋤
  b.addEventListener('click',e=>{if(skipClick&&e.detail){skipClick=false;e.stopPropagation();e.preventDefault()}},true);
  $('screen').querySelector('.screenHead').append(button('⚙ 設定',settings))}
 function launch(practice,wave=1){reset();const p=profile();g.wave=wave;g.practice=practice;g.basics=p.basics;g.recipes=p.recipes;g.runId=crypto.randomUUID();g.talents=p.owned.slice();g.interval=practice?1.5:2;g.charge=5;g.speed=p.speed;$('speed').textContent=g.speed+'×';$('hint').hidden=!p.hint;beginWave();$('screen').hidden=true;if(practice){[[0,0],[0,1],[1,2],[3,0]].forEach(([s,k])=>make(s,k,3))}ui()}
-function settings(){const p=profile(),b=shell('設定','',titleScreen);function opt(label,key,val){b.append(button(label,async()=>{if(await updateProfile(now=>{now[key]=val}))settings();else b.append(document.createTextNode(saveWarning))}))}opt('遊戲聲音　'+(p.sound?'開':'關'),'sound',!p.sound);opt('找牌型輔助　'+(p.hint?'開':'關'),'hint',!p.hint);opt('起始戰速　'+p.speed+'×','speed',3-p.speed);const practice=button('融合練習',()=>runSaves.enter(true));b.append(practice);runSaves.label(practice,true);const credit=document.createElement('small');credit.textContent='日語演出　音枝優日、藤堂れんげ、IC、瀬戸ちとせ、アズミ（効果音ラボ）';b.append(credit)}
+const castCredits = [
+  "Piper Plus:つくよみちゃん（CV.夢前黎）",
+  "VOICEVOX Nemo 女声1（亜咲比 凛）",
+  "VOICEVOX Nemo 女声2（透川ナナ）",
+  "VOICEVOX Nemo 女声3（ゆう）",
+  "VOICEVOX Nemo 女声4（ぬっぴぃ）",
+  "VOICEVOX Nemo 女声5（たけだまり）",
+  "VOICEVOX Nemo 女声6（藤田昌代）",
+  "VOICEVOX:四国めたん（田中小雪）",
+  "VOICEVOX:ずんだもん（伊藤ゆいな）",
+  "VOICEVOX:九州そら（西田望見）"
+];
+function settings(){const p=profile(),b=shell('設定','',titleScreen);function opt(label,key,val){b.append(button(label,async()=>{if(await updateProfile(now=>{now[key]=val}))settings();else b.append(document.createTextNode(saveWarning))}))}opt('遊戲聲音　'+(p.sound?'開':'關'),'sound',!p.sound);opt('找牌型輔助　'+(p.hint?'開':'關'),'hint',!p.hint);opt('起始戰速　'+p.speed+'×','speed',3-p.speed);const practice=button('融合練習',()=>runSaves.enter(true));b.append(practice);runSaves.label(practice,true);b.append(button('日語配音名單',voiceCredits))}
+function voiceCredits(){
+  const b=shell('日語配音名單','141 個角色 · 10 個聲源',settings);
+  for(const credit of castCredits){
+    const line=document.createElement('div');line.textContent=credit;b.append(line);
+  }
+  const original=document.createElement('small');
+  original.textContent='早期日語語音素材　音枝優日、藤堂れんげ、IC、瀬戸ちとせ、アズミ（効果音ラボ）';
+  b.append(original);
+}
 function portrait(id){const tile=motionGallery(id);tile.classList.add('still','portrait');return tile}
 function gallery(back,chosenId=0){const b=shell('軍團圖鑑','16 基礎　／　120 進階　／　5 敵將',()=>{soundStage.clear();back()});b.className='gallery';const view=document.createElement('div'),list=document.createElement('div');list.className='galleryList';b.append(view,list);function select(i){view.replaceChildren();view.append(motionGallery(i));const name=document.createElement('h2');name.textContent=galleryNames[i];view.append(name);
  const calls=document.createElement('div');calls.className='galleryCalls';view.append(calls);
  for(const [cue,label] of [[i,'出陣'],[soundStage.combatCue(i,false),'迎敵'],[soundStage.combatCue(i,true),'負傷反擊']]){
    calls.append(button('▶ '+label+'　'+soundStage.intro(cue).line,()=>soundStage.audition(cue)));
  }
- const credit=document.createElement('small');credit.textContent='合成音声　Piper Plus:つくよみちゃん（CV.夢前黎）';view.append(credit);
+ const credit=document.createElement('small');credit.textContent='合成音声　'+castCredits[voiceCues[i].speaker];view.append(credit);
 const d=document.createElement('p');d.textContent=i>=136?'敵方部隊':i<16?'融合路線 · '+ADV.filter(a=>a[2]*4+a[3]===i||a[6]*4+a[4]===i).map(a=>a[0]).join('、'):ADV[i-16][5];view.append(d)};const galleryNames=[...N.flat(),...ADV.map(a=>a[0]),'狼女斥候','牛魔戰姬','赤羽鷹女','蛇槍妖姬','魔翼女皇'];galleryNames.forEach((name,i)=>{let item=button(name,()=>{select(i);soundStage.audition(i)});const thumb=motionGallery(i);thumb.classList.add('still');item.prepend(thumb);list.append(item)});select(chosenId)}
 function chooseVanguard(){legionSquads.clear();g.mode='vanguard';const all=g.units.filter(u=>u.hp>0&&!u.familiar).sort((a,b)=>b.star-a.star||Number(b.adv>=0)-Number(a.adv>=0)||a.id-b.id),selected=new Set(g.vanguardIds?all.filter(u=>g.vanguardIds.includes(u.id)):all.length<=3?all:[]),b=shell('戰勝 · 挑選先鋒',stages[g.wave-1][0]+'　｜　最多帶三名生還者進入下一關');const next=button('',()=>{g.units=[...selected];delete g.vanguardIds;$('screen').hidden=true;g.wave++;beginWave()});b.append(next);const grid=document.createElement('div');grid.className='picks';b.append(grid);function refresh(){g.vanguardIds=[...selected].map(u=>u.id);runSaves.save(true);next.textContent='進軍第 '+(g.wave+1)+' 關　'+selected.size+'/3';[...grid.children].forEach((btn,i)=>{btn.classList.toggle('equipped',selected.has(all[i]));btn.disabled=selected.size===3&&!selected.has(all[i])})}all.forEach(u=>{let item=button(u.name+' '+u.star+'★　HP '+Math.ceil(u.hp),()=>{if(selected.has(u))selected.delete(u);else if(selected.size<3)selected.add(u);refresh()});item.prepend(portrait(u.adv>=0?16+u.adv:u.s*4+u.k));grid.append(item)});refresh()}
 async function results(reason){g.mode='end';g.endReason=reason;await runSaves.save(true);const msg=await settle();if(msg!==saveWarning)await runSaves.finish().catch(()=>{});const b=shell(reason,'第 '+g.wave+' 關 · '+stages[g.wave-1][0]+'　｜　擊殺 '+g.kills+'　｜　'+msg);b.append(button('返回主畫面',titleScreen),button(profile().chapter1Cleared?'選擇章節':'再開戰役',()=>runSaves.campaign()))}

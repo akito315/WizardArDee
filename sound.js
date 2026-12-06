@@ -10,7 +10,7 @@ const soundStage=(()=>{
     }
     if(loading.has(key))return;
     loading.add(key);
-    const path=key==='sword'?'art/sword-jp.mp3':'art/cast-'+key+'.mp3?v=3447';
+    const path=key==='sword'?'art/sword-jp.mp3':'art/cast-'+key+'.mp3?v=3449';
     fetch(path).then(r=>{if(!r.ok)throw Error('Voice bank '+r.status);return r.arrayBuffer()})
       .then(b=>ctx.decodeAudioData(b)).then(b=>{
         banks.set(key,b);
