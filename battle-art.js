@@ -9,6 +9,59 @@ function loadSprite(path) {
   return sheetCache.get(path);
 }
 function sheetRow(id) { return id >= 48 && id < 136 ? (id - 48) % 8 : 0; }
+// The first eight expansion units share an atlas with a pale matte in every pose.
+// Prepare it once, then use the same texture for canvas units and CSS portraits.
+function loadFirstFusionSheet() {
+  const source = new Image(), sheet = new Image();
+  function useTexture(url) {
+    sheet.src = url;
+    document.documentElement.style.setProperty('--first-fusion-sheet', 'url("' + url + '")');
+  }
+  source.onload = () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = source.naturalWidth;
+    canvas.height = source.naturalHeight;
+    const ctx = canvas.getContext('2d');
+    try {
+      ctx.drawImage(source, 0, 0);
+      const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const rgba = pixels.data;
+      const ramp = new Uint8Array(256);
+      for (let a = 0; a < 256; a++) {
+        const t = Math.max(0, Math.min(1, (a - 48) / 104));
+        ramp[a] = Math.round(a * t * t * (3 - 2 * t));
+      }
+      // A few spell glows also end on the straight top edge of their source crop.
+      // Feather translucent pixels along that edge without trimming solid weapons.
+      for (let tileY = 0; tileY < canvas.height; tileY += 128) {
+        for (let tileX = 0; tileX < canvas.width; tileX += 128) {
+          let top = -1;
+          for (let y = 0; y < 128; y++) {
+            const start = 4 * ((tileY + y) * canvas.width + tileX) + 3;
+            for (let x = 0; x < 128; x++) {
+              const i = start + 4 * x, a = rgba[i];
+              if (top < 0 && a > 4) top = y;
+              let value = ramp[a];
+              if (top >= 0 && y - top < 5 && a < 230) {
+                const edge = (y - top) / 5;
+                const solid = Math.max(0, (a - 165) / 65);
+                value *= edge + solid * (1 - edge);
+              }
+              rgba[i] = value;
+            }
+          }
+        }
+      }
+      ctx.putImageData(pixels, 0, 0);
+      canvas.toBlob(blob => useTexture(blob ? URL.createObjectURL(blob) : source.src));
+    } catch {
+      useTexture(source.src);
+    }
+  };
+  source.src = 'art/fusion0.webp';
+  return sheet;
+}
+const firstFusionSheet = loadFirstFusionSheet();
 // The first two atlas exports use production sheet numbers, not catalogue order.
 const legacySheetIds = [
   0,1,2,3,4,5,18,31,32,33,34,35,12,13,14,15,
@@ -17,6 +70,7 @@ const legacySheetIds = [
 ];
 const unitSheets = Array.from({length:141}, (_, id) => {
   if (id === 12) return loadSprite('catapult34.webp?v=3415');
+  if (id >= 48 && id < 56) return firstFusionSheet;
   if (id >= 48 && id < 136) return loadSprite('fusion' + Math.floor((id-48)/8) + '.webp');
   const fileId = id >= 136 ? id - 88 : legacySheetIds[id];
   return loadSprite('u' + String(fileId).padStart(2, '0') + '.webp');
@@ -164,7 +218,7 @@ function paintBulletTrails(c){
 function motionGallery(id) {
   const tile=document.createElement('div');tile.className='motionPortrait';
   if(id>=48&&id<136){tile.style.backgroundSize='500% 800%';tile.style.setProperty('--row',sheetRow(id)*100/7+'%');}
-  tile.style.backgroundImage='url('+unitSheets[id].src+')';return tile;
+  tile.style.backgroundImage=unitSheets[id]===firstFusionSheet?'var(--first-fusion-sheet)':'url('+unitSheets[id].src+')';return tile;
 }
 function enemyTechnique(u,v) {
   if (u.t===undefined || (u.hit||0)%4!==3 || v.structure) return 1;
