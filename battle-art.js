@@ -11,7 +11,7 @@ function loadSprite(path) {
 // Each siege company page shares one texture between combat and the gallery.
 const siegePages=[[12,13,200,15],[20,21,26,31],[40,44,55,56],[68,76,77,86],
   [93,101,102,107],[113,123,124,128],[129,131,132,133],[134,14]];
-const updatedHeights={"141":91,"142":101,"143":101,"144":95,"12":94,"13":76,"200":86,"15":75,"20":67,"21":60,"26":65,"31":63,"40":59,"44":50,"55":50,"56":55,"68":54,"76":55,"77":55,"86":60,"93":71,"101":62,"102":72,"107":72,"113":80,"123":73,"124":78,"128":73,"129":66,"131":63,"132":73,"133":63,"134":48,"14":54};
+const updatedHeights={"141":91,"142":101,"143":101,"144":81,"12":94,"13":76,"200":86,"15":75,"20":67,"21":60,"26":65,"31":63,"40":59,"44":50,"55":50,"56":55,"68":54,"76":55,"77":55,"86":60,"93":71,"101":62,"102":72,"107":72,"113":80,"123":73,"124":78,"128":73,"129":66,"131":63,"132":73,"133":63,"134":48,"14":54};
 const siegeRows=new Map(siegePages.flatMap((ids,page)=>ids.map((id,row)=>[id,{page,row,rows:ids.length}])));
 function siegeSheet(id){return loadSprite('siege-company-'+siegeRows.get(id).page+'.webp')}
 function sheetRow(id){return siegeRows.get(id)?.row??(id>=48&&id<136?(id-48)%8:0)}
@@ -88,7 +88,7 @@ const unitSheets = Array.from({length:141}, (_, id) => {
   const fileId = id >= 136 ? id - 88 : legacySheetIds[id];
   return loadSprite('u' + String(fileId).padStart(2, '0') + '.webp');
 });
-for(const unit of secretUnits)unitSheets.push(loadSprite(unit.art+'-eight.webp'));
+for(const unit of secretUnits)unitSheets.push(loadSprite(unit.art+'-eight.webp?v=3457'));
 function rosterId(u) {
   if (u.t !== undefined) return 136 + u.t;
   return u.adv >= 0 ? 16 + u.adv : u.s * 4 + u.k;

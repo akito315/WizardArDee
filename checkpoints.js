@@ -97,6 +97,11 @@ const runSaves=(()=>{
  }
  function restore(row){
    g=row.state;sel=row.selected;first=row.first;uid=row.uid;g.dealing=false;legionSquads.clear();placeLaneDefenses();restoreSeventhOrders();
+   for(const unit of g.units){
+     if(airborneRecipes.has(unit.adv)&&(unit.route!==2||unit.lane!==2)){
+       unit.route=unit.lane=2;unit.aim=null;unit.strike=0;
+     }
+   }
    if(g.cart){g.cart.lane=1;if(stageType(g.wave)===8)g.cart.x=Math.min(g.cart.x,ramGateX)}
    containSiegeLines();
    $('screen').hidden=true;$('overlay').hidden=true;$('flags').hidden=false;

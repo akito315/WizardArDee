@@ -67,15 +67,21 @@ function secretAttackPose(u) {
   if(release>=0 && release<.49)return 4+Math.min(3,Math.floor(release/.1225));
   return 0;
 }
+// Muzzle anchors in the approved dragon sheet, relative to the rendered body centre.
+const dragonMuzzle=[[42,-13],[42,-13],[37,-32],[40,-11],[41,-9],[30,-14],[32,-9],[40,-14]];
+function dragonBreathOrigin(u){
+  const [dx,dy]=dragonMuzzle[secretAttackPose(u)];
+  return [u.x+(u.id%3-1)*2+dx,bodyY(u)+dy];
+}
 function secretShot(u,v) {
   const kind=secretUnits[u.adv-firstSecretRecipe].base;
   const empowered=u.hit%3===0;
   const duration=kind===14?(empowered?.76:.54):kind===8?.62:.46;
   u.secretRelease=g.elapsed;
   const shot={secret:kind,empowered,duration,time:duration,
-    x:u.x+(kind===14?33:5),y:bodyY(u)-(kind===14?9:7),
+    x:u.x+5,y:bodyY(u)-7,
     to:v.x,ty:v.structure?buildingAimY(v):bodyY(v)};
-  if(kind===14){shot.dragon=true;shot.source=u.id}
+  if(kind===14){shot.dragon=true;shot.source=u.id;[shot.x,shot.y]=dragonBreathOrigin(u)}
   g.shots.push(shot);
   return shot;
 }
@@ -132,9 +138,7 @@ function paintSecretShot(c,p){
 function paintDragonBreath(c,p){
   const t=Math.max(0,Math.min(1,1-p.time/(p.duration||.24)));
   const rider=p.source!=null?g.units.find(u=>u.id===p.source):null;
-  const openJaw=rider&&secretAttackPose(rider)===5;
-  const x=rider?rider.x+(rider.id%3-1)*2+(openJaw?27:33):p.x;
-  const y=rider?bodyY(rider)-(openJaw?13:9):p.y;
+  const [x,y]=rider?dragonBreathOrigin(rider):[p.x,p.y];
   const dx=p.to-x,dy=p.ty-y,length=Math.max(.1,Math.hypot(dx,dy));
   const front=Math.min(1,.09+t*3.3), back=Math.max(0,(t-.66)/.34);
   const head=length*front,tail=length*back,heavy=p.empowered,detail=!trailMotionPreference.matches;

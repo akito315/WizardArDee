@@ -224,5 +224,9 @@ const d=document.createElement('p');d.textContent=secret?'隱藏融合 · 3★�
 }
 function chooseVanguard(){legionSquads.clear();g.mode='vanguard';const all=g.units.filter(u=>u.hp>0&&!u.familiar).sort((a,b)=>b.star-a.star||Number(b.adv>=0)-Number(a.adv>=0)||a.id-b.id),selected=new Set(g.vanguardIds?all.filter(u=>g.vanguardIds.includes(u.id)):all.length<=3?all:[]),b=shell('戰勝 · 挑選先鋒',stages[g.wave-1][0]+'　｜　最多帶三名生還者進入下一關');const next=button('',()=>{g.units=[...selected];delete g.vanguardIds;$('screen').hidden=true;g.wave++;beginWave()});b.append(next);const grid=document.createElement('div');grid.className='picks';b.append(grid);function refresh(){g.vanguardIds=[...selected].map(u=>u.id);runSaves.save(true);next.textContent='進軍第 '+(g.wave+1)+' 關　'+selected.size+'/3';[...grid.children].forEach((btn,i)=>{btn.classList.toggle('equipped',selected.has(all[i]));btn.disabled=selected.size===3&&!selected.has(all[i])})}all.forEach(u=>{let item=button(u.name+' '+u.star+'★　HP '+Math.ceil(u.hp),()=>{if(selected.has(u))selected.delete(u);else if(selected.size<3)selected.add(u);refresh()});item.prepend(portrait(rosterId(u)));grid.append(item)});refresh()}
 async function results(reason){g.mode='end';g.endReason=reason;await runSaves.save(true);const msg=await settle();if(msg!==saveWarning)await runSaves.finish().catch(()=>{});const b=shell(reason,'第 '+g.wave+' 關 · '+stages[g.wave-1][0]+'　｜　擊殺 '+g.kills+'　｜　'+msg);b.append(button('返回主畫面',titleScreen),button(profile().chapter1Cleared?'選擇章節':'再開戰役',()=>runSaves.campaign()))}
-function flying(u){return u.t===2||u.t===4||u.familiar||[5,6,11,15,21,27,31].includes(u.adv)||(u.adv>=32&&recipeMaterials(u.adv).some(n=>n>=14))||(u.adv===-1&&u.s===3&&u.k>=2)}
+function flying(u){
+ if(u.t!==undefined)return u.t===2||u.t===4;
+ if(u.familiar)return true;
+ return u.adv===-1?airborneBasics.has(u.s*4+u.k):airborneRecipes.has(u.adv);
+}
 function bodyY(u){return u.leavingGate?gateBodyY(u):flying(u)?92:u.lane===1?244:174}
