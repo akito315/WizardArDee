@@ -56,8 +56,9 @@ header b,#preview,.reserve b{color:#f3d59a}header button,#actions button,.reserv
 
 #screen.arcade{background:linear-gradient(0deg,#0f1022e6,transparent 60%),url(art/court34.webp) center 40%/cover}
 #screen:not(.arcade){background:linear-gradient(100deg,#0b1022bf,#13132173),url(art/archive.webp) center/cover}
-#screen:has(.runeLayout){background:linear-gradient(100deg,#0b10227d,#14132c77),url(art/observatory.webp) center/cover}
-.skyMap{width:1360px;height:1000px;background:linear-gradient(#10142ea3,#15162b99),url(art/observatory.webp) center/cover}
+#screen:has(.runeLayout){--rune-backdrop:url(art/observatory.webp);background:linear-gradient(100deg,#0b10227d,#14132c77),var(--rune-backdrop) center/cover}
+#screen:has(.skyMap){--rune-backdrop:url(art/starfield.webp)}
+.skyMap{width:1360px;height:1000px;background:#090f1e var(--rune-backdrop) center/cover}
 .mapCore{left:680px;top:500px}
 .skyMap button{height:34px;min-width:84px;justify-content:center}
 #flags{left:8%;top:17%;height:72%;justify-content:space-around}
