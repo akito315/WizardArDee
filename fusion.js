@@ -82,7 +82,7 @@ function fuseMenu(){
   state.onchange=material.onchange=filter;
   confirm.onclick=()=>{if(current?.ready&&fuseUnit(current.i,Number(star.value)))book.close()};
   $('fusionBack').onclick=()=>book.close();
-  book.onclose=()=>{g.mode=prior;ui();$('fuse').focus({preventScroll:true})};
+  book.onclose=()=>{g.mode=prior;ui();if(!discoveryDialog)$('fuse').focus({preventScroll:true})};
   filter();book.showModal();ui();
 }
 
@@ -108,4 +108,45 @@ function showSkillRite(kind,materials,result,count=1){
   outcome.append(portrait(rosterId(result)),label);field.append(outcome);rite.append(field);
   $('fieldbox').append(rite);soundStage.skillRite(kind);
   setTimeout(()=>rite.remove(),1530);
+}
+
+// The gallery and the discovery ceremony share the same silhouette and seal.
+function makeLockedPortrait(id,revealing=false){
+  const tile=document.createElement('span');tile.className='lockedPortrait';
+  tile.style.setProperty('--secret-sheet','url("'+unitSheets[id].src+'")');
+  tile.setAttribute('aria-hidden','true');
+  function layer(className){
+    const part=document.createElement('span');part.className=className;tile.append(part);
+    return part;
+  }
+  if(revealing){
+    layer('revealColor');
+    layer('mysterySeal sealLeft');layer('mysterySeal sealRight');
+    const sparks=layer('sealSparks');
+    for(let i=0;i<8;i++){
+      const spark=document.createElement('i');spark.style.setProperty('--ray',(i*45+15)+'deg');sparks.append(spark);
+    }
+  }else layer('mysterySeal');
+  return tile;
+}
+
+let discoveryDialog=null;
+function revealSecret(unit){
+  const panel=document.createElement('dialog');
+  panel.id='secretReveal';panel.setAttribute('aria-label','隱藏武將解鎖');
+  const stage=document.createElement('div');stage.className='revealStage';
+  stage.append(makeLockedPortrait(rosterId(unit),true));
+  const caption=document.createElement('div');caption.className='revealCaption';
+  const label=document.createElement('small');label.textContent='隱藏武將解鎖';
+  const name=document.createElement('strong');name.textContent=unit.name;
+  caption.append(label,name);
+  const close=button('×',()=>panel.close());close.className='revealDismiss';
+  close.setAttribute('aria-label','略過解鎖動畫');
+  panel.append(stage,caption,close);document.body.append(panel);
+  discoveryDialog=panel;panel.showModal();soundStage.skillRite('fusion');
+  const timer=setTimeout(()=>{if(panel.open)panel.close()},3000);
+  panel.onclose=()=>{
+    clearTimeout(timer);panel.remove();discoveryDialog=null;
+    if($('screen').hidden)$('fuse').focus({preventScroll:true});
+  };
 }

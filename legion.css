@@ -487,12 +487,38 @@ header .stat{color:#c7c4b6}header .stat strong{color:#fff2d8;font-variant-numeri
 
 .galleryHeading{grid-column:1/-1;margin:3px 0;text-align:left;color:#f2dfb6}
 
-.lockedPortrait{display:inline-grid;position:relative;isolation:isolate;place-items:center;width:min(24vh,150px);aspect-ratio:1;vertical-align:middle}
-.lockedPortrait::before{content:"";position:absolute;inset:0;background:#10131b;-webkit-mask:var(--secret-sheet) 0 0 / 800% 100% no-repeat;mask:var(--secret-sheet) 0 0 / 800% 100% no-repeat}
-.lockedPortrait{filter:drop-shadow(1px 0 0 #afa387) drop-shadow(-1px 0 0 #afa387)}
-.lockedPortrait b{position:relative;margin-top:18%;color:#f5e5bd;font:bold min(7vh,46px)/1 system-ui;text-shadow:0 1px 3px #111}
-.galleryLock{position:absolute;left:58%;top:65%;width:17%;height:15%;background:#e9c77e;border:1px solid #392d21;border-radius:20%}
-.galleryLock::before{content:"";position:absolute;bottom:85%;left:16%;width:68%;height:77%;box-sizing:border-box;border:2px solid #e9c77e;border-bottom:0;border-radius:55% 55% 0 0}
-.galleryLock::after{content:"";position:absolute;left:43%;top:32%;width:15%;height:40%;background:#453422}
+.lockedPortrait{position:relative;isolation:isolate;display:inline-grid;place-items:center;width:min(25vh,152px);aspect-ratio:1;vertical-align:middle}
+.lockedPortrait::before{content:"";position:absolute;inset:0;background:#080c15;-webkit-mask:var(--secret-sheet) 0 0 / 800% 100% no-repeat;mask:var(--secret-sheet) 0 0 / 800% 100% no-repeat}
+.lockedPortrait{filter:drop-shadow(0 1px 0 #b59975) drop-shadow(0 -1px 0 #8b7967)}
+.mysterySeal{display:block;position:absolute;width:46%;aspect-ratio:100/108;left:27%;top:32%;background:url(art/mystery-seal.svg) center/contain no-repeat;filter:drop-shadow(0 2px 2px #080814)}
 #screen .lockedSlot{display:grid;place-items:center;padding:0;background:radial-gradient(ellipse at 50% 70%,#41414a,#172229 80%)}
-.lockedSlot .lockedPortrait{width:54px}.lockedSlot .lockedPortrait b{font-size:20px}
+.lockedSlot .lockedPortrait{width:60px}.lockedSlot .mysterySeal{width:53%;left:23.5%}
+
+#secretReveal{--gold:#efd197;--glow:#f8a566;width:min(420px,86vw);height:min(310px,82dvh);overflow:hidden;box-sizing:border-box;padding:0;border:1px solid #b0925c;border-radius:4px;color:#fff3d0;text-align:center;
+  background:radial-gradient(ellipse at 50% 44%,#393040 0%,#1d1c2d 49%,#0e1822 83%);box-shadow:0 12px 48px #05070bcc}
+#secretReveal::backdrop{background:#060b14d9}
+#secretReveal::before{content:"";position:absolute;inset:5px;pointer-events:none;border:1px solid #ac8c5259;background:linear-gradient(135deg,var(--gold) 4px,transparent 4px) top left,linear-gradient(-45deg,var(--gold) 4px,transparent 4px) bottom right;background-size:14px 14px;background-repeat:no-repeat}
+#secretReveal .revealDismiss{position:absolute;top:8px;right:8px;width:38px;height:38px;z-index:3;border:0;background:transparent;color:#d6c39f;font:24px/1 system-ui}
+.revealStage{position:absolute;inset:3% 0 19%;display:grid;place-items:center}
+.revealStage::before{content:"";width:min(47dvh,180px);aspect-ratio:1;border:1px solid #c5a76b66;outline:1px dashed #c5a76b47;outline-offset:6px;transform:rotate(45deg) scale(.77);position:absolute}
+.revealStage::after{content:"";position:absolute;bottom:2%;width:48%;height:5%;border:1px solid #c5a76b66;border-radius:50%;background:radial-gradient(ellipse,#dfaa6455,transparent 67%)}
+.revealStage .lockedPortrait{width:min(56dvh,210px);filter:none;z-index:1}
+.revealStage .lockedPortrait::before{background:#080c15;filter:drop-shadow(0 0 1px #ffdca6)}
+.revealColor{position:absolute;inset:0;background:var(--secret-sheet) 0 0 / 800% 100% no-repeat;image-rendering:pixelated;animation:unsealColor .64s .84s ease-out both}
+.sealLeft{clip-path:polygon(0 0,51% 0,45% 28%,58% 40%,48% 52%,77% 74%,70% 86%,81% 100%,0 100%);animation:sealLeft .55s .64s ease-in both}
+.sealRight{clip-path:polygon(51% 0,100% 0,100% 100%,81% 100%,70% 86%,77% 74%,48% 52%,58% 40%,45% 28%);animation:sealRight .55s .64s ease-in both}
+.sealSparks{position:absolute;inset:0;pointer-events:none}
+.sealSparks i{position:absolute;left:52%;top:58%;width:3px;height:7px;background:#ffe6a3;animation:sealSpark .56s .7s ease-out both}
+.revealCaption{position:absolute;inset:auto 12% 5%;animation:unsealName .4s 1.48s ease-out both}
+.revealCaption small{display:block;color:#dec18b;letter-spacing:.24em;font-size:11px}
+.revealCaption strong{display:block;margin-top:1px;color:#fff2d5;font:700 clamp(20px,6dvh,30px)/1.3 serif;letter-spacing:.16em;text-shadow:0 2px 4px #080b11}
+@keyframes sealLeft{0%{transform:none}18%{transform:translate(-3%,1%) rotate(-4deg)}100%{transform:translate(-90%,45%) rotate(-42deg);opacity:0}}
+@keyframes sealRight{0%{transform:none}18%{transform:translate(3%,-1%) rotate(4deg)}100%{transform:translate(95%,-32%) rotate(49deg);opacity:0}}
+@keyframes sealSpark{0%{opacity:0;transform:rotate(var(--ray)) translateY(0)}12%{opacity:1}100%{opacity:0;transform:rotate(var(--ray)) translateY(-64px) scale(.35)}}
+@keyframes unsealColor{0%{clip-path:inset(100% 0 0);filter:brightness(1.8)}70%{clip-path:inset(0);filter:brightness(1.25)}100%{clip-path:inset(0);filter:brightness(1)}}
+@keyframes unsealName{from{opacity:0;transform:translateY(8px) scale(.92)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+ .sealLeft,.sealRight{animation:sealFade .2s .28s both}.sealSparks{display:none}
+ .revealColor{animation:sealFade .26s .4s reverse both}.revealCaption{animation:sealFade .2s .75s reverse both}
+}
+@keyframes sealFade{from{opacity:1}to{opacity:0}}

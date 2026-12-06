@@ -198,16 +198,8 @@ const d=document.createElement('p');d.textContent=secret?'隱藏融合 · 3★�
    const item=button(name,()=>{select(id);soundStage.audition(secretUnits[id-16-firstSecretRecipe]?.base??id)});
    const thumb=motionGallery(id);thumb.classList.add('still');item.prepend(thumb);list.append(item);
  }
- function lockedPortrait(id){
-   const tile=document.createElement('span');tile.className='lockedPortrait';
-   tile.style.setProperty('--secret-sheet','url("'+unitSheets[id].src+'")');
-   tile.setAttribute('aria-hidden','true');
-   const mark=document.createElement('b');mark.textContent='？';
-   const lock=document.createElement('i');lock.className='galleryLock';tile.append(mark,lock);
-   return tile;
- }
  function showLocked(id){
-   view.replaceChildren(lockedPortrait(id));
+   view.replaceChildren(makeLockedPortrait(id));
    const name=document.createElement('h2');name.textContent='未解鎖';
    const info=document.createElement('p');info.textContent='首次成功融合呢位武將後解鎖。';
    view.append(name,info);
@@ -220,7 +212,7 @@ const d=document.createElement('p');d.textContent=secret?'隱藏融合 · 3★�
      addEntry(unit.name,id);
    }else{
      const slot=button('',()=>showLocked(id));slot.className='lockedSlot';
-     slot.append(lockedPortrait(id));
+     slot.append(makeLockedPortrait(id));
      slot.setAttribute('aria-label','隱藏武將 '+(i+1)+'，成功融合後解鎖');list.append(slot);
    }
  });

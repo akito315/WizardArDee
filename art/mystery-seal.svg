@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 108">
+<defs>
+  <linearGradient id="rim" x2=".7" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff4c6"/><stop offset=".32" stop-color="#dcae67"/><stop offset=".58" stop-color="#936039"/><stop offset=".84" stop-color="#f4d89c"/><stop offset="1" stop-color="#b58046"/></linearGradient>
+  <linearGradient id="ink" x2="0" y2="1"><stop stop-color="#373349"/><stop offset="1" stop-color="#171827"/></linearGradient>
+  <path id="glyph" d="M31 39Q32 25 48 23Q62 21 68 31Q74 42 64 51L56 57Q51 61 51 68L45 70L42 64Q41 57 48 51L55 44Q60 39 56 34Q53 30 47 32Q41 33 39 42Z M49 72L56 78L49 85L42 79Z"/>
+</defs>
+<path d="M50 4L85 20L90 44L83 73L67 88L50 100L33 88L17 73L10 44L15 20Z" fill="#13111d" stroke="#251827" stroke-width="4"/>
+<path d="M50 4L85 20L90 44L83 73L67 88L50 100L33 88L17 73L10 44L15 20Z" fill="url(#ink)" stroke="url(#rim)" stroke-width="3"/>
+<path d="M50 10L80 24L84 44L78 69L66 82M34 82L22 69L16 44L20 24Z" fill="none" stroke="#b19262" stroke-width="1.25"/>
+<path d="M10 44L17 39L22 44L16 49ZM90 44L83 39L78 44L84 49ZM50 5L54 10L50 14L46 10Z" fill="#f7dc92"/>
+<use href="#glyph" transform="translate(0 2)" fill="#79462c"/><use href="#glyph" fill="url(#rim)"/>
+<g transform="translate(62 68) rotate(-10 15 15)" stroke-linejoin="round">
+<path d="M6 12V7a9 9 0 0 1 18 0v5" fill="none" stroke="#271e28" stroke-width="7"/><path d="M6 12V7a9 9 0 0 1 18 0v5" fill="none" stroke="url(#rim)" stroke-width="4"/>
+<path d="M1 11H29V27L15 35L1 27Z" fill="url(#rim)" stroke="#392736" stroke-width="2"/><path d="M15 16a3.4 3.4 0 0 0-1.5 6.4L12 27h6l-1.5-4.6A3.4 3.4 0 0 0 15 16Z" fill="#372638"/>
+</g></svg>
