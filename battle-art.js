@@ -79,7 +79,7 @@ const spriteBounds=[
   [64,124,74],[63,124,74],[64,124,88],[63,124,75],[63,124,66],[59,124,76],[60,109,93],[60,117,93],[56,115,83],[64,121,95],
   [62,122,87]
 ];
-function paintUnit(c,u,x,y,r,phase) {
+function paintUnit(c,u,x,y,r,phase,afterimage=false) {
   if(u.familiar){
     const sprite=loadSprite('moon-familiar.webp');
     if(!sprite.naturalWidth)return false;
@@ -100,7 +100,7 @@ function paintUnit(c,u,x,y,r,phase) {
   let pose = u.death ? 4 : u.strike > 0 ? Math.min(4,Math.floor((1-u.strike/.38)*5)) : 0;
   if(g.warning&&(u===g.boss||u.name==='祭壇蛇后'))pose=g.warning.time>1?1:2;
   if(g.spellImpact&&(u===g.boss||u.name==='祭壇蛇后'))pose=g.spellImpact.life>.3?3:4;
-  const ride = u.s===0 && u.k===2 && u.chargeHit && u.moving;
+  const ride = !afterimage && u.s===0 && u.k===2 && u.chargeHit && u.moving;
   c.save();
   const direction = u.t !== undefined ? -1 : 1;
   const stride = u.moving ? Math.sin(phase) : 0;
@@ -109,7 +109,7 @@ function paintUnit(c,u,x,y,r,phase) {
   const [center,foot,height]=spriteBounds[id];
   const scale=40/height,size=128*scale;
   const left=-center*scale,top=-foot*scale;
-  if(u.t!==undefined&&u.aim!=null&&(u.hit||0)%4===3){
+  if(!afterimage&&u.t!==undefined&&u.aim!=null&&(u.hit||0)%4===3){
     c.strokeStyle=['#f4c2ff','#ffd382','#cff7ff','#bae88c','#edbeff'][u.t];c.lineWidth=2;
     c.beginPath();c.arc(0,-r, r+4, -2.7,-.4);c.stroke();
   }
@@ -118,6 +118,42 @@ function paintUnit(c,u,x,y,r,phase) {
   if(ride){for(let i=3;i>0;i--){c.globalAlpha=.07*i;c.drawImage(sheet,0,row,128,128,left-i*6,top,size,size);}c.globalAlpha=1;}
   c.drawImage(sheet,pose*128,row,128,128,left,top,size,size);
   c.restore();return true;
+}
+// Sample movement in battle time so a held formation never leaves a silhouette.
+const trailMotionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+let trailOrigins=null;
+function paintBulletTrails(c){
+  if(!choosingCards()||trailMotionPreference.matches){trailOrigins=null;return}
+  if(!trailOrigins)trailOrigins=new WeakMap();
+  c.save();
+  c.imageSmoothingEnabled=false;
+  c.globalAlpha=.21;
+  function soldier(u){
+    const x=u.x,y=bodyY(u),last=trailOrigins.get(u);
+    if(!last){trailOrigins.set(u,{x,y});return}
+    const dx=x-last.x,dy=y-last.y;
+    last.x=x;last.y=y;
+    const step=Math.hypot(dx,dy);
+    if(!u.moving||u.hp<=0||!step||step>8)return;
+    const offset=7/step;
+    paintUnit(c,u,x+((u.id%3)-1)*2-dx*offset,y-dy*offset,21.25,g.elapsed*10+u.id-.5,true);
+  }
+  g.units.forEach(soldier);
+  g.enemies.forEach(soldier);
+  c.globalAlpha=1;
+  for(const p of g.shots){
+    if(p.stone||p.magic)continue;
+    const t=1-p.time/.24,dx=p.to-p.x,dy=p.ty-p.y;
+    const slope=dy-9*Math.PI*Math.cos(Math.PI*t);
+    const speed=Math.hypot(dx,slope);
+    if(!speed||t<=0)continue;
+    const x=p.x+dx*t,y=p.y+dy*t-9*Math.sin(Math.PI*t);
+    const length=Math.min(27,t*speed),tx=x-length*dx/speed,ty=y-length*slope/speed;
+    const ink=c.createLinearGradient(tx,ty,x,y);
+    ink.addColorStop(0,'transparent');ink.addColorStop(1,p.enemy?'#ffafa289':'#ffe7ac99');
+    c.strokeStyle=ink;c.lineWidth=2;c.beginPath();c.moveTo(tx,ty);c.lineTo(x,y);c.stroke();
+  }
+  c.restore();
 }
 function motionGallery(id) {
   const tile=document.createElement('div');tile.className='motionPortrait';

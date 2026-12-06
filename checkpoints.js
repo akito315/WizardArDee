@@ -31,16 +31,16 @@ const runSaves=(()=>{
  let entering=false;
  async function campaign(){
    if(!profile().chapter1Cleared)return enter(false);
-   const b=shell('第一章 · 自由選關','揀關後重新派牌，部隊要重新召喚。上一局嘅增幅會清空，永久符文同已解鎖兵種照用。',titleScreen);
+   const b=shell('戰役 · 選擇章節','揀關後重新派牌，部隊要重新召喚。上一局嘅增幅會清空，永久符文同已解鎖兵種照用。',titleScreen);
    const actions=document.createElement('div');actions.className='chapterChoices';b.append(actions);
-   actions.append(button('原戰役存檔',()=>enter(false)));
+   actions.append(button('第二章 · 出陣／續戰',()=>enter(false,'chapter2',21)),button('第一章 · 原戰役存檔',()=>enter(false)));
    let replay;
    try{replay=await access(replayKey,'readonly',row=>row&&({id:row.state.runId,wave:row.state.wave}))}
    catch{b.append(document.createTextNode('未能讀取重玩存檔，請返回再試。'));return}
    if(!b.isConnected)return;
    if(replay)actions.append(button('繼續重玩 · 第 '+replay.wave+' 關',()=>enter(false,'resumeReplay')));
    const list=document.createElement('div');list.className='chapterStages';b.append(list);
-   stages.forEach(([name],i)=>{
+   stages.slice(0,profile().chapter2Cleared?40:20).forEach(([name],i)=>{
      const wave=i+1;
      const pick=button(name,()=>{
        if(replay&&!confirm('由第 '+wave+' 關重新出陣，取代第 '+replay.wave+' 關嘅重玩進度？'))return;
@@ -53,11 +53,14 @@ const runSaves=(()=>{
  async function enter(practice,choice,wave=1,previousId){
    if(entering)return;
    const replay=choice==='newReplay'||choice==='resumeReplay';
-   if(replay&&(!profile().chapter1Cleared||!Number.isInteger(wave)||wave<1||wave>stages.length))return;
+   if(replay&&(!profile().chapter1Cleared||!Number.isInteger(wave)||wave<1||wave>(profile().chapter2Cleared?40:20)))return;
    entering=true;
-   const slot=replay?replayKey:key(practice);
+   const second=choice==='chapter2'||choice==='midpoint2'||choice==='fresh2';
+   if(second&&!profile().chapter1Cleared){entering=false;return}
+   const slot=second?'chapter2-campaign':replay?replayKey:key(practice);
+   const checkpoint=second?'chapter2-after-30':midpointKey;
    try{
-     const midpoint=practice||replay?null:await access(midpointKey,'readonly',saved=>saved);
+     const midpoint=practice||replay?null:await access(checkpoint,'readonly',saved=>saved);
      const row=await access(slot,'readwrite',(old,store)=>{
        if(old && old.format!==1)throw new Error('Unsupported run format');
        if(choice==='newReplay'){
@@ -66,20 +69,20 @@ const runSaves=(()=>{
        }
        if(choice==='resumeReplay'&&!old)return 'refresh';
        if(old){old.owner=owner;store.put(old,slot);return old}
-       if(midpoint&&!choice)return 'choose';
-       if(midpoint&&choice==='midpoint'){
+       if(midpoint&&(!choice||choice==='chapter2'))return 'choose';
+       if(midpoint&&(choice==='midpoint'||choice==='midpoint2')){
          midpoint.owner=owner;midpoint.state.runId=crypto.randomUUID();
          midpoint.state.earned=0; // The previous attempt's EXP was settled when it ended.
          store.put(midpoint,slot);return midpoint;
        }
-       launch(practice);
+       launch(practice,second?21:1);
        store.put(snapshot(),slot);
        return null;
      });
      if(row==='refresh'){await campaign();return}
      if(row==='choose'){
-       const b=shell('第一章 · 中途存檔','玄甲虎將已擊破。可從戰後選增幅、帶先鋒進入第 11 關。',titleScreen);
-       b.append(button('繼續 · 第 10 關戰後',()=>enter(false,'midpoint')),button('由第 1 關重新出陣',()=>enter(false,'fresh')));
+       const n=second?30:10;const b=shell('戰役 · 中途存檔','可從第 '+n+' 關戰後選增幅、帶先鋒進入下一關。',titleScreen);
+       b.append(button('繼續 · 第 '+n+' 關戰後',()=>enter(false,second?'midpoint2':'midpoint')),button('由第 '+(second?21:1)+' 關重新出陣',()=>enter(false,second?'fresh2':'fresh')));
        return;
      }
      activeSlot=slot;
@@ -94,7 +97,8 @@ const runSaves=(()=>{
  }
  function restore(row){
    g=row.state;sel=row.selected;first=row.first;uid=row.uid;g.dealing=false;legionSquads.clear();placeLaneDefenses();restoreSeventhOrders();
-   if(g.cart)g.cart.lane=1;
+   if(g.cart){g.cart.lane=1;if(stageType(g.wave)===8)g.cart.x=Math.min(g.cart.x,ramGateX)}
+   containSiegeLines();
    $('screen').hidden=true;$('overlay').hidden=true;$('flags').hidden=false;
    const p=profile();
    // An active campaign or midpoint can predate purchases made at the rune board.
@@ -117,8 +121,8 @@ const runSaves=(()=>{
    return access(slot,'readwrite',(old,store)=>{
      if(old?.owner!==owner||old.state.runId!==row.state.runId)return;
      store.put(row,slot);
-     if(slot==='campaign'&&row.state.wave===10&&row.state.mode==='reward'&&row.state.rewardOffer?.after==='vanguard'){
-       store.put(row,midpointKey);
+     if(((slot==='campaign'&&row.state.wave===10)||(slot==='chapter2-campaign'&&row.state.wave===30))&&row.state.mode==='reward'&&row.state.rewardOffer?.after==='vanguard'){
+       store.put(row,slot==='campaign'?midpointKey:'chapter2-after-30');
      }
    }).catch(failed);
  }

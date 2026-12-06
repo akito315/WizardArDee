@@ -35,6 +35,7 @@ function readStoredProfile(){
   }
   // Unlocks only grow. Preserve purchases present in either verified profile copy.
   for(const record of valid.slice(1)){
+    if(record.chapter2Cleared===true)p.chapter2Cleared=true;
     if(record.chapter1Cleared===true)p.chapter1Cleared=true;
     p.recipes=[...new Set([...p.recipes,...(record.recipes||[])])];
     p.basics=[...new Set([...p.basics,...(record.basics||[])])];
@@ -68,11 +69,12 @@ function threshold(l){return 100+40*(l-1)}
 async function settle(){
   if(g.practice)return '練習戰 · 不計軍團經驗';
   const {runId,earned}=g;
-  const cleared=g.wave===stages.length&&g.endReason===chapterVictory;
+  const chapterKey=g.wave===40?'chapter2Cleared':'chapter1Cleared';
+  const cleared=(g.wave===20&&g.endReason===chapterVictory)||(g.wave===40&&g.endReason===secondVictory);
   let message='本局已結算';
   const ok=await updateProfile(p=>{
-    const unlock=cleared&&!p.chapter1Cleared;
-    if(unlock)p.chapter1Cleared=true;
+    const unlock=cleared&&!p[chapterKey];
+    if(unlock)p[chapterKey]=true;
     if(p.paid[runId])return unlock;
     const before=p.level;p.xp+=earned;
     while(p.xp>=threshold(p.level)){p.xp-=threshold(p.level);p.level++;p.ap++}
@@ -97,7 +99,7 @@ function titleScreen(){g.mode='title';const p=profile(),b=shell('少女唔鋤鋤
    const entry=button(name,()=>{if(i===selectedMode)actions[i]();else select(i)}),meta=document.createElement('small');
    entry.className='modeCard';entry.style.setProperty('--art','url(menu'+i+'.webp)');
    meta.textContent=['第一章 · 20 關',saveWarning||('Lv.'+p.level+'　'+p.ap+' AP'),'136 位女將'][i];
-   entry.append(meta);b.append(entry);if(i===0){if(p.chapter1Cleared)meta.textContent='第一章 · 自由選關';else runSaves.label(meta,false)}
+   entry.append(meta);b.append(entry);if(i===0){if(p.chapter1Cleared)meta.textContent='第二章 · 戰役選擇';else runSaves.label(meta,false)}
    return entry;
  });
  function select(index){
@@ -140,6 +142,6 @@ function art(i){return i<28?['legion.webp',6,i]:['fusions.webp',4,i-28]}
 function portrait(i){if(i===12||i>=48){const tile=motionGallery(i);tile.classList.add('still','portrait');return tile}const [src,cols,n]=art(i),el=document.createElement('span');el.className='portrait';el.style.backgroundImage='url('+src+')';el.style.backgroundSize=(cols*100)+'% '+(cols===6?600:500)+'%';el.style.backgroundPosition=(n%cols/(cols-1)*100)+'% '+(Math.floor(n/cols)/(cols===6?5:4)*100)+'%';return el}
 function gallery(back,chosenId=0){const b=shell('軍團圖鑑','16 基礎　／　120 進階　／　5 敵將',back);b.className='gallery';const view=document.createElement('div'),list=document.createElement('div');list.className='galleryList';b.append(view,list);function select(i){view.replaceChildren();view.append(motionGallery(i));const name=document.createElement('h2');name.textContent=galleryNames[i];view.append(name,button('▶　'+soundStage.intro(i).line,()=>soundStage.audition(i)));const d=document.createElement('p');d.textContent=i>=136?soundStage.intro(i).line:i<16?'融合路線 · '+ADV.filter(a=>a[2]*4+a[3]===i||a[6]*4+a[4]===i).map(a=>a[0]).join('、'):ADV[i-16][5];view.append(d)};const galleryNames=[...N.flat(),...ADV.map(a=>a[0]),'狼女斥候','牛魔戰姬','赤羽鷹女','蛇槍妖姬','魔翼女皇'];galleryNames.forEach((name,i)=>{let item=button(name,()=>select(i));const thumb=motionGallery(i);thumb.classList.add('still');item.prepend(thumb);list.append(item)});select(chosenId)}
 function chooseVanguard(){legionSquads.clear();g.mode='vanguard';const all=g.units.filter(u=>u.hp>0&&!u.familiar).sort((a,b)=>b.star-a.star||Number(b.adv>=0)-Number(a.adv>=0)||a.id-b.id),selected=new Set(g.vanguardIds?all.filter(u=>g.vanguardIds.includes(u.id)):all.length<=3?all:[]),b=shell('戰勝 · 挑選先鋒',stages[g.wave-1][0]+'　｜　最多帶三名生還者進入下一關');const next=button('',()=>{g.units=[...selected];delete g.vanguardIds;$('screen').hidden=true;g.wave++;beginWave()});b.append(next);const grid=document.createElement('div');grid.className='picks';b.append(grid);function refresh(){g.vanguardIds=[...selected].map(u=>u.id);runSaves.save(true);next.textContent='進軍第 '+(g.wave+1)+' 關　'+selected.size+'/3';[...grid.children].forEach((btn,i)=>{btn.classList.toggle('equipped',selected.has(all[i]));btn.disabled=selected.size===3&&!selected.has(all[i])})}all.forEach(u=>{let item=button(u.name+' '+u.star+'★　HP '+Math.ceil(u.hp),()=>{if(selected.has(u))selected.delete(u);else if(selected.size<3)selected.add(u);refresh()});item.prepend(portrait(u.adv>=0?16+u.adv:u.s*4+u.k));grid.append(item)});refresh()}
-async function results(reason){g.mode='end';g.endReason=reason;await runSaves.save(true);const msg=await settle();if(msg!==saveWarning)await runSaves.finish().catch(()=>{});const b=shell(reason,'第 '+g.wave+' 關 · '+stages[g.wave-1][0]+'　｜　擊殺 '+g.kills+'　｜　'+msg);b.append(button('返回主畫面',titleScreen),button(profile().chapter1Cleared?'第一章 · 自由選關':'再開戰役',()=>runSaves.campaign()))}
+async function results(reason){g.mode='end';g.endReason=reason;await runSaves.save(true);const msg=await settle();if(msg!==saveWarning)await runSaves.finish().catch(()=>{});const b=shell(reason,'第 '+g.wave+' 關 · '+stages[g.wave-1][0]+'　｜　擊殺 '+g.kills+'　｜　'+msg);b.append(button('返回主畫面',titleScreen),button(profile().chapter1Cleared?'選擇章節':'再開戰役',()=>runSaves.campaign()))}
 function flying(u){return u.t===2||u.t===4||u.familiar||[5,6,11,15,21,27,31].includes(u.adv)||(u.adv>=32&&recipeMaterials(u.adv).some(n=>n>=14))||(u.adv===-1&&u.s===3&&u.k>=2)}
 function bodyY(u){return u.leavingGate?gateBodyY(u):flying(u)?92:u.lane===1?244:174}
