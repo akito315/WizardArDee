@@ -31,6 +31,25 @@ const soundStage=(()=>{
     gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(volume,now+.008);gain.gain.exponentialRampToValueAtTime(.0001,now+len);
     o.connect(gain).connect(ctx.destination);o.start(now);o.stop(now+len+.01);
   }
+  let bladeNoise;
+  function ambush(){
+    if(!ctx||ctx.state!=='running'||muted||document.hidden||!profile().sound)return;
+    if(!bladeNoise){
+      bladeNoise=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*.19),ctx.sampleRate);
+      const samples=bladeNoise.getChannelData(0);
+      for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1;
+    }
+    const now=ctx.currentTime,blade=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
+    blade.buffer=bladeNoise;filter.type='bandpass';filter.Q.value=1.2;
+    filter.frequency.setValueAtTime(780,now);filter.frequency.exponentialRampToValueAtTime(4100,now+.075);
+    filter.frequency.exponentialRampToValueAtTime(1450,now+.18);
+    gain.gain.setValueAtTime(.001,now);gain.gain.exponentialRampToValueAtTime(.22,now+.045);
+    gain.gain.exponentialRampToValueAtTime(.001,now+.18);
+    blade.connect(filter);filter.connect(gain);gain.connect(ctx.destination);blade.start(now);
+    tone(164,54,.23,.14,'sine',.048);
+    tone(372,114,.11,.065,'triangle',.05);
+    tone(1820,1300,.12,.026,'sine',.065);
+  }
   function skillRite(kind){
     if(!profile().sound)return;
     if(kind==='fusion'){
@@ -51,9 +70,9 @@ const soundStage=(()=>{
     loadBank(intro(id).bank);
     pending={id,priority,expires:ctx.currentTime+(priority>0?2.2:.8)};
   }
-  function deploy(u){
+  function deploy(u,withTone=true){
     if(!ctx||muted)return;
-    tone(u.t===undefined?440:160,u.t===undefined?660:115,.12,.035);
+    if(withTone)tone(u.t===undefined?440:160,u.t===undefined?660:115,.12,.035);
     call(rosterId(u),1);
   }
   function enemyCue(t){call(136+t,3)}
@@ -101,5 +120,5 @@ const soundStage=(()=>{
   }
   document.addEventListener('pointerdown',activate,{once:true});document.addEventListener('keydown',activate,{once:true});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){tracks.forEach(a=>a.pause());clear();}});
-  return {intro,combatCue,enemyCue,skillRite,deploy,strike,technique,heal,tone,clear,update,audition};
+  return {intro,combatCue,enemyCue,skillRite,ambush,deploy,strike,technique,heal,tone,clear,update,audition};
 })();

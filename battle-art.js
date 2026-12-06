@@ -139,6 +139,46 @@ const spriteBounds=[
   [64,124,74],[63,124,74],[64,124,88],[63,124,75],[63,124,66],[59,124,76],[60,109,93],[60,117,93],[56,115,83],[64,121,95],
   [62,122,87]
 ];
+// Ground debris or feathers mark the actual lane. The slash leads left, towards the player.
+function paintAmbushBurst(c,u,t){
+  c.save();
+  if(trailMotionPreference.matches){
+    c.globalAlpha*=1-t;
+    c.strokeStyle='#ffcf84';c.lineWidth=2;
+    c.beginPath();c.moveTo(-13,-4);c.lineTo(-21,-8);c.lineTo(-13,-12);c.stroke();
+  }else{
+    const air=flying(u),spread=1-(1-t)**3;
+    c.globalAlpha*=1-t*t;
+    if(!air){
+      c.save();c.globalAlpha*=.62*(1-t);
+      for(let i=0;i<6;i++){
+        const dir=i%2?1:-1, flank=Math.floor(i/2);
+        const x=dir*(5+(16+7*flank)*spread),y=-2-(4-flank)*Math.sin(t*Math.PI);
+        c.fillStyle=flank===0?'#514135':flank===1?'#ae8d61':'#e0c79c';
+        c.beginPath();c.ellipse(x,y,(5+flank*2)*(.55+spread),2+4*Math.sin(t*Math.PI),dir*.17,0,Math.PI*2);c.fill();
+      }
+      c.restore();
+    }
+    for(let i=0;i<8;i++){
+      const dir=i%2?1:-1;
+      const distance=9+(i*13+u.id)%28, rise=8+(i*7)%18;
+      const dx=dir*(6+distance*spread),dy=(air?-13:-2)-4*rise*t*(1-t);
+      const width=air?8:4+i%3;
+      c.fillStyle=air?(i%2?'#eee4ca':'#9c86b0'):(i%2?'#d6b67d':'#725438');
+      c.beginPath();c.moveTo(dx,dy);c.lineTo(dx+dir*width,dy-3);
+      c.lineTo(dx+dir*(width-2),dy+1);c.lineTo(dx+dir*2,dy+2);c.fill();
+    }
+    if(t<.65){
+      const p=t/.65,tip=-9-46*Math.min(1,p*3),tail=35-27*p,y=-23;
+      c.globalAlpha*=1-p;
+      c.fillStyle='#992e37';c.beginPath();c.moveTo(tail,y-18);
+      c.quadraticCurveTo(-5,y-8,tip,y+11);c.quadraticCurveTo(-3,y+6,tail+8,y-15);c.fill();
+      c.strokeStyle='#fff0be';c.lineWidth=2;c.beginPath();c.moveTo(tail,y-15);
+      c.quadraticCurveTo(-7,y-2,tip,y+10);c.stroke();
+    }
+  }
+  c.restore();
+}
 function paintUnit(c,u,x,y,r,phase,afterimage=false) {
   if(u.familiar){
     const sprite=loadSprite('moon-familiar.webp');
@@ -169,6 +209,24 @@ function paintUnit(c,u,x,y,r,phase,afterimage=false) {
   const [center,foot,height]=spriteBounds[legacySheetIds[id]??id];
   const scale=40/height,size=128*scale;
   const left=-center*scale,top=-foot*scale;
+  if(u.ambushBand!=null){
+    if(u.ambushReveal==null)c.globalAlpha*=.65;
+    else if(!afterimage){
+      const t=(g.elapsed-u.ambushReveal)/.72;
+      if(t>=0&&t<1){
+        paintAmbushBurst(c,u,t);
+        if(!u.death&&!trailMotionPreference.matches){
+          if(t<.36){
+            c.save();c.globalAlpha*=.42*(1-t/.36);
+            c.drawImage(sheet,2*128,row,128,128,left+14+14*t,top,size,size);
+            c.restore();
+          }
+          c.translate(12*(1-t)**3-9*Math.sin(Math.PI*t),-5*Math.sin(Math.PI*t));
+          if(!u.strike)pose=t<.28?2:t<.65?3:4;
+        }
+      }
+    }
+  }
   if(!afterimage&&u.t!==undefined&&u.aim!=null&&(u.hit||0)%4===3){
     c.strokeStyle=['#f4c2ff','#ffd382','#cff7ff','#bae88c','#edbeff'][u.t];c.lineWidth=2;
     c.beginPath();c.arc(0,-r, r+4, -2.7,-.4);c.stroke();
