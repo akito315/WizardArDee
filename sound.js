@@ -4,11 +4,18 @@ const soundStage=(()=>{
   let scene=0;
   const banks=new Map(),loading=new Set();
   function loadBank(key){
-    if(banks.has(key)||loading.has(key))return;
+    if(banks.has(key)){
+      const bank=banks.get(key);banks.delete(key);banks.set(key,bank);
+      return;
+    }
+    if(loading.has(key))return;
     loading.add(key);
     const path=key==='sword'?'art/sword-jp.mp3':'art/cast-'+key+'.mp3?v=3447';
     fetch(path).then(r=>{if(!r.ok)throw Error('Voice bank '+r.status);return r.arrayBuffer()})
-      .then(b=>ctx.decodeAudioData(b)).then(b=>banks.set(key,b))
+      .then(b=>ctx.decodeAudioData(b)).then(b=>{
+        banks.set(key,b);
+        if(banks.size>8)banks.delete(banks.keys().next().value);
+      })
       .catch(()=>{}).finally(()=>loading.delete(key));
   }
   function activate(){
@@ -26,7 +33,7 @@ const soundStage=(()=>{
   }
   function skillRite(kind){
     if(!profile().sound)return;
-    if(kind==='promotion'){
+    if(kind==='fusion'){
       tone(138,470,.48,.065,'triangle');tone(196,620,.43,.05,'sine',.17);
       tone(554,554,.32,.06,'triangle',.68);tone(831,831,.48,.046,'sine',.76);
     }else{
@@ -35,6 +42,8 @@ const soundStage=(()=>{
     }
   }
   function intro(id){return voiceCues[id]}
+  // IDs 0–140 are deployments; the original sword cues keep IDs 141–142 in saves.
+  function combatCue(id,wounded){return 141+2*id+Number(wounded)}
   function call(id,priority){
     if(!ctx||muted||document.hidden||!voiceCues[id]||g.spokenLines?.includes(id))return;
     if(pending&&priority<=pending.priority)return;
@@ -45,17 +54,19 @@ const soundStage=(()=>{
   function deploy(u){
     if(!ctx||muted)return;
     tone(u.t===undefined?440:160,u.t===undefined?660:115,.12,.035);
-    if(u.t===undefined)call(rosterId(u),1);
+    call(rosterId(u),1);
   }
   function enemyCue(t){call(136+t,3)}
   function heal(u){call(rosterId(u),2)}
   function technique(u){call(rosterId(u),2)}
-  function strike(u){if(!ctx||ctx.currentTime<lastHit)return;lastHit=ctx.currentTime+.09;
-    if(u.t===undefined&&!u.familiar){
-      const id=rosterId(u);
-      if(id===0)call(u.hp<=u.max/2?142:141,u.hp<=u.max/2?2:0);
-      else if(u.hit%3===0)call(id,0);
+  function strike(u){
+    if(!ctx)return;
+    if(!u.familiar){
+      const wounded=u.hp<=u.max/2;
+      call(combatCue(rosterId(u),wounded),wounded?2:0);
     }
+    if(ctx.currentTime<lastHit)return;
+    lastHit=ctx.currentTime+.09;
     if(u.s===0&&u.k===2)tone(115,40,.19,.1);
     else if(u.range<80)tone(320,55,.095,.055,'sawtooth');
     else if(u.s===2)tone(490,880,.19,.045,'sine');
@@ -90,5 +101,5 @@ const soundStage=(()=>{
   }
   document.addEventListener('pointerdown',activate,{once:true});document.addEventListener('keydown',activate,{once:true});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){tracks.forEach(a=>a.pause());clear();}});
-  return {intro,enemyCue,skillRite,deploy,strike,technique,heal,tone,clear,update,audition};
+  return {intro,combatCue,enemyCue,skillRite,deploy,strike,technique,heal,tone,clear,update,audition};
 })();

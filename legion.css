@@ -415,20 +415,20 @@ header .stat{color:#c7c4b6}header .stat strong{color:#fff2d8;font-variant-numeri
 
 .skillRite{position:absolute;z-index:6;width:clamp(112px,19vw,175px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
 .riteField{position:absolute;inset:0;isolation:isolate;animation:riteLife 1.5s linear both;--light:#ffd66b}
-.skillRite.fusion .riteField{--light:#92ffea}
+.skillRite.promotion .riteField{--light:#92ffea}
 .riteBand,.riteBurst,.riteMaterial,.riteResult{position:absolute;inset:0}
-.promotion .riteBand{
+.fusion .riteBand{
   inset:calc(4% + var(--n)*6%);border-radius:50%;
   background:conic-gradient(from 25deg,transparent 0 9%,#ffd56c 19%,transparent 32% 52%,#b184f0 67%,transparent 80%);
   -webkit-mask:radial-gradient(transparent 35%,#000 59%,transparent 72%);mask:radial-gradient(transparent 35%,#000 59%,transparent 72%);
   animation:riteSpiral 900ms ease-in both;animation-delay:calc(var(--n)*45ms);
 }
-.fusion .riteBand{inset:28% 4%;border:3px solid #a2ffe8;border-radius:50%;box-shadow:0 0 7px #2ee5ca,inset 0 0 5px #65f7e5;animation:riteRing .91s ease-in-out both}
+.promotion .riteBand{inset:28% 4%;border:3px solid #a2ffe8;border-radius:50%;box-shadow:0 0 7px #2ee5ca,inset 0 0 5px #65f7e5;animation:riteRing .91s ease-in-out both}
 .riteMaterial{display:grid;place-items:center;animation:riteIn .84s ease-in both}
-.promotion .riteMaterial{animation-name:riteOrbit}
+.fusion .riteMaterial{animation-name:riteOrbit}
 .skillRite .portrait{display:block;width:40%;height:auto;aspect-ratio:1;margin:0;filter:drop-shadow(0 1px 3px #172429)}
 .riteBurst{background:radial-gradient(ellipse,var(--light),transparent 65%);animation:riteFlare 1.24s linear both}
-.fusion .riteBurst{inset:-20% 32%;background:linear-gradient(90deg,transparent,#51e6d9,#f6fff6,#51e6d9,transparent)}
+.promotion .riteBurst{inset:-20% 32%;background:linear-gradient(90deg,transparent,#51e6d9,#f6fff6,#51e6d9,transparent)}
 .riteResult{display:grid;align-content:center;justify-items:center;animation:riteReveal 1.5s ease-out both}
 .riteResult .portrait{width:48%}
 .riteResult b{white-space:nowrap;padding:2px 7px;border-bottom:2px solid var(--light);background:#122026eb;color:#fff1d0;font:700 clamp(12px,1.65vw,18px)/1.25 system-ui}
@@ -464,3 +464,6 @@ header .stat{color:#c7c4b6}header .stat strong{color:#fff2d8;font-variant-numeri
   .bulletFocus {transition:none}
   #battleHud.choosing + #arena .bulletFocus::before {content:none}
 }
+
+.galleryCalls{display:grid;gap:3px;margin:5px 0}.galleryCalls button{text-align:start;white-space:normal}
+.gallery>div:first-child{max-height:66dvh;overflow:auto;box-sizing:border-box}
