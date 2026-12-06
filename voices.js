@@ -1,13 +1,9 @@
 const voiceCues = [
  {
-  "line": "守る！",
+  "line": "前列へ。盾は私が持ちます。",
   "start": 0.0,
-  "duration": 0.72675,
-  "cast": [
-   "jf_alpha",
-   "jf_alpha",
-   1.0
-  ]
+  "duration": 1.97574,
+  "bank": "sword"
  },
  {
   "line": "貫け！",
@@ -1408,5 +1404,17 @@ const voiceCues = [
    "af_sky",
    0.5
   ]
+ },
+ {
+  "line": "来る！　盾を上げて！",
+  "start": 2.22571,
+  "duration": 1.82268,
+  "bank": "sword"
+ },
+ {
+  "line": "まだ立てる。今だ、押し返せ！",
+  "start": 4.29837,
+  "duration": 2.47057,
+  "bank": "sword"
  }
 ];

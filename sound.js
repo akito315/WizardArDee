@@ -1,11 +1,20 @@
 const soundStage=(()=>{
-  let ctx,bank,loading,voice,pending=null,muted=false,nextLine=0,lastHit=0;
+  let ctx,voice,pending=null,muted=false,nextLine=0,lastHit=0;
   const tracks=['court','battle'].map(name=>{const a=new Audio('art/'+name+'.mp3');a.loop=true;a.volume=0;return a;});
   let scene=0;
+  const banks=new Map(),loading=new Set();
+  function loadBank(key,path){
+    if(banks.has(key)||loading.has(key))return;
+    loading.add(key);
+    fetch(path).then(r=>{if(!r.ok)throw Error('Voice bank '+r.status);return r.arrayBuffer()})
+      .then(b=>ctx.decodeAudioData(b)).then(b=>banks.set(key,b))
+      .catch(()=>{}).finally(()=>loading.delete(key));
+  }
   function activate(){
     if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();window.battleAudio=ctx;}
     ctx.resume().catch(()=>{});
-    if(!loading)loading=fetch('art/voices34.mp3?v=3444').then(r=>{if(!r.ok)throw new Error('Voice bank '+r.status);return r.arrayBuffer()}).then(b=>ctx.decodeAudioData(b)).then(b=>bank=b).catch(()=>{loading=null;});
+    loadBank('cast','art/voices34.mp3?v=3444');
+    loadBank('sword','art/sword-jp.mp3');
     if(profile().sound)tracks[scene].play().catch(()=>{});
   }
   function tone(f,to,len,volume,wave='triangle',delay=0){
@@ -41,7 +50,11 @@ const soundStage=(()=>{
   function heal(u){call(rosterId(u),2)}
   function technique(u){call(rosterId(u),2)}
   function strike(u){if(!ctx||ctx.currentTime<lastHit)return;lastHit=ctx.currentTime+.09;
-    if(u.t===undefined && !u.familiar && u.hit%3===0)call(rosterId(u),0);
+    if(u.t===undefined&&!u.familiar){
+      const id=rosterId(u);
+      if(id===0)call(u.hp<=u.max/2?142:141,u.hp<=u.max/2?2:0);
+      else if(u.hit%3===0)call(id,0);
+    }
     if(u.s===0&&u.k===2)tone(115,40,.19,.1);
     else if(u.range<80)tone(320,55,.095,.055,'sawtooth');
     else if(u.s===2)tone(490,880,.19,.045,'sine');
@@ -61,11 +74,13 @@ const soundStage=(()=>{
       a.volume=Math.max(0,Math.min(1,a.volume+Math.sign(target-a.volume)*Math.min(.04,Math.abs(target-a.volume))));
       if(target&&a.paused)a.play().catch(()=>{});if(!target&&!a.volume&&!a.paused)a.pause();});
     if(muted){clear();return;}
-    if(!bank||voice)return;
+    if(voice)return;
     if(pending && ctx.currentTime>pending.expires)pending=null;
     if(!preview && (!pending || mode!=='battle' || ctx.currentTime<nextLine))return;
     const id=preview?null:pending.id;
-    const cue=preview || intro(id),source=ctx.createBufferSource(),gain=ctx.createGain();
+    const cue=preview || intro(id),bank=banks.get(cue.bank||'cast');
+    if(!bank)return;
+    const source=ctx.createBufferSource(),gain=ctx.createGain();
     pending=null;
     preview=null;voice=source;source.buffer=bank;gain.gain.value=.94;source.connect(gain).connect(ctx.destination);
     source.onended=()=>{if(voice===source)voice=null;};source.start(0,cue.start,cue.duration);
