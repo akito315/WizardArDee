@@ -180,7 +180,7 @@ function voiceCredits(){
   b.append(original);
 }
 function portrait(id){const tile=motionGallery(id);tile.classList.add('still','portrait');return tile}
-function gallery(back,chosenId=0){const b=shell('軍團圖鑑','16 基礎　／　120 進階　／　5 敵將',()=>{soundStage.clear();back()});b.className='gallery';const view=document.createElement('div'),list=document.createElement('div');list.className='galleryList';b.append(view,list);function select(i){view.replaceChildren();view.append(motionGallery(i));const name=document.createElement('h2');name.textContent=galleryNames[i];view.append(name);
+function gallery(back,chosenId=0){const b=shell('武將圖鑑','16 基礎　／　120 進階　／　5 敵將',()=>{soundStage.clear();back()});b.className='gallery';const view=document.createElement('div'),list=document.createElement('div');list.className='galleryList';b.append(view,list);function select(i){view.replaceChildren();view.append(motionGallery(i));const name=document.createElement('h2');name.textContent=galleryNames[i];view.append(name);
  const secret=secretUnits[i-16-firstSecretRecipe],voiceId=secret?.base??i;
  const calls=document.createElement('div');calls.className='galleryCalls';view.append(calls);
  for(const [cue,label] of [[voiceId,'出陣'],[soundStage.combatCue(voiceId,false),'迎敵'],[soundStage.combatCue(voiceId,true),'負傷反擊']]){
@@ -188,11 +188,48 @@ function gallery(back,chosenId=0){const b=shell('軍團圖鑑','16 基礎　／�
  }
  const credit=document.createElement('small');credit.textContent='合成音声　'+castCredits[voiceCues[voiceId].speaker];view.append(credit);
 const d=document.createElement('p');d.textContent=secret?'隱藏融合 · 3★　'+secret.skill:i>=136?'敵方部隊':i<16?'融合路線 · '+ADV.filter(a=>a[2]*4+a[3]===i||a[6]*4+a[4]===i).map(a=>a[0]).join('、'):ADV[i-16][5];view.append(d)};const galleryNames=[...N.flat(),...ADV.map(a=>a[0]),'狼女斥候','牛魔戰姬','赤羽鷹女','蛇槍妖姬','魔翼女皇'];
- for(const id of profile().discoveries){
-   const secret=secretUnits[id-firstSecretRecipe];
-   if(secret)galleryNames[16+id]=secret.name;
+ const discovered=new Set([...profile().discoveries,...(g.discoveries||[])]);
+ const section=document.createElement('h3');
+ section.className='galleryHeading';
+ const count=secretUnits.filter((_,i)=>discovered.has(firstSecretRecipe+i)).length;
+ section.textContent='隱藏武將　'+count+'／'+secretUnits.length;
+ list.append(section);
+ function addEntry(name,id){
+   const item=button(name,()=>{select(id);soundStage.audition(secretUnits[id-16-firstSecretRecipe]?.base??id)});
+   const thumb=motionGallery(id);thumb.classList.add('still');item.prepend(thumb);list.append(item);
  }
- galleryNames.forEach((name,i)=>{let item=button(name,()=>{select(i);soundStage.audition(secretUnits[i-16-firstSecretRecipe]?.base??i)});const thumb=motionGallery(i);thumb.classList.add('still');item.prepend(thumb);list.append(item)});select(chosenId)}
+ function lockedPortrait(id){
+   const tile=document.createElement('span');tile.className='lockedPortrait';
+   tile.style.setProperty('--secret-sheet','url("'+unitSheets[id].src+'")');
+   tile.setAttribute('aria-hidden','true');
+   const mark=document.createElement('b');mark.textContent='？';
+   const lock=document.createElement('i');lock.className='galleryLock';tile.append(mark,lock);
+   return tile;
+ }
+ function showLocked(id){
+   view.replaceChildren(lockedPortrait(id));
+   const name=document.createElement('h2');name.textContent='未解鎖';
+   const info=document.createElement('p');info.textContent='首次成功融合呢位武將後解鎖。';
+   view.append(name,info);
+ }
+ const standardCount=galleryNames.length;
+ secretUnits.forEach((unit,i)=>{
+   const recipe=firstSecretRecipe+i,id=16+recipe;
+   if(discovered.has(recipe)){
+     galleryNames[id]=unit.name;
+     addEntry(unit.name,id);
+   }else{
+     const slot=button('',()=>showLocked(id));slot.className='lockedSlot';
+     slot.append(lockedPortrait(id));
+     slot.setAttribute('aria-label','隱藏武將 '+(i+1)+'，成功融合後解鎖');list.append(slot);
+   }
+ });
+ const hint=document.createElement('small');hint.className='galleryHeading';
+ hint.textContent='每位武將首次融合成功後解鎖';list.append(hint);
+ galleryNames.slice(0,standardCount).forEach(addEntry);
+ if(chosenId>=standardCount&&chosenId<standardCount+secretUnits.length&&!galleryNames[chosenId])showLocked(chosenId);
+ else select(galleryNames[chosenId]?chosenId:0);
+}
 function chooseVanguard(){legionSquads.clear();g.mode='vanguard';const all=g.units.filter(u=>u.hp>0&&!u.familiar).sort((a,b)=>b.star-a.star||Number(b.adv>=0)-Number(a.adv>=0)||a.id-b.id),selected=new Set(g.vanguardIds?all.filter(u=>g.vanguardIds.includes(u.id)):all.length<=3?all:[]),b=shell('戰勝 · 挑選先鋒',stages[g.wave-1][0]+'　｜　最多帶三名生還者進入下一關');const next=button('',()=>{g.units=[...selected];delete g.vanguardIds;$('screen').hidden=true;g.wave++;beginWave()});b.append(next);const grid=document.createElement('div');grid.className='picks';b.append(grid);function refresh(){g.vanguardIds=[...selected].map(u=>u.id);runSaves.save(true);next.textContent='進軍第 '+(g.wave+1)+' 關　'+selected.size+'/3';[...grid.children].forEach((btn,i)=>{btn.classList.toggle('equipped',selected.has(all[i]));btn.disabled=selected.size===3&&!selected.has(all[i])})}all.forEach(u=>{let item=button(u.name+' '+u.star+'★　HP '+Math.ceil(u.hp),()=>{if(selected.has(u))selected.delete(u);else if(selected.size<3)selected.add(u);refresh()});item.prepend(portrait(rosterId(u)));grid.append(item)});refresh()}
 async function results(reason){g.mode='end';g.endReason=reason;await runSaves.save(true);const msg=await settle();if(msg!==saveWarning)await runSaves.finish().catch(()=>{});const b=shell(reason,'第 '+g.wave+' 關 · '+stages[g.wave-1][0]+'　｜　擊殺 '+g.kills+'　｜　'+msg);b.append(button('返回主畫面',titleScreen),button(profile().chapter1Cleared?'選擇章節':'再開戰役',()=>runSaves.campaign()))}
 function flying(u){return u.t===2||u.t===4||u.familiar||[5,6,11,15,21,27,31].includes(u.adv)||(u.adv>=32&&recipeMaterials(u.adv).some(n=>n>=14))||(u.adv===-1&&u.s===3&&u.k>=2)}

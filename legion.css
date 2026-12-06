@@ -484,3 +484,15 @@ header .stat{color:#c7c4b6}header .stat strong{color:#fff2d8;font-variant-numeri
 
 .galleryCalls{display:grid;gap:3px;margin:5px 0}.galleryCalls button{text-align:start;white-space:normal}
 .gallery>div:first-child{max-height:66dvh;overflow:auto;box-sizing:border-box}
+
+.galleryHeading{grid-column:1/-1;margin:3px 0;text-align:left;color:#f2dfb6}
+
+.lockedPortrait{display:inline-grid;position:relative;isolation:isolate;place-items:center;width:min(24vh,150px);aspect-ratio:1;vertical-align:middle}
+.lockedPortrait::before{content:"";position:absolute;inset:0;background:#10131b;-webkit-mask:var(--secret-sheet) 0 0 / 800% 100% no-repeat;mask:var(--secret-sheet) 0 0 / 800% 100% no-repeat}
+.lockedPortrait{filter:drop-shadow(1px 0 0 #afa387) drop-shadow(-1px 0 0 #afa387)}
+.lockedPortrait b{position:relative;margin-top:18%;color:#f5e5bd;font:bold min(7vh,46px)/1 system-ui;text-shadow:0 1px 3px #111}
+.galleryLock{position:absolute;left:58%;top:65%;width:17%;height:15%;background:#e9c77e;border:1px solid #392d21;border-radius:20%}
+.galleryLock::before{content:"";position:absolute;bottom:85%;left:16%;width:68%;height:77%;box-sizing:border-box;border:2px solid #e9c77e;border-bottom:0;border-radius:55% 55% 0 0}
+.galleryLock::after{content:"";position:absolute;left:43%;top:32%;width:15%;height:40%;background:#453422}
+#screen .lockedSlot{display:grid;place-items:center;padding:0;background:radial-gradient(ellipse at 50% 70%,#41414a,#172229 80%)}
+.lockedSlot .lockedPortrait{width:54px}.lockedSlot .lockedPortrait b{font-size:20px}
